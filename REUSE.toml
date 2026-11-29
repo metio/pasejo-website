@@ -1,0 +1,23 @@
+# SPDX-FileCopyrightText: The pasejo Authors
+# SPDX-License-Identifier: 0BSD
+
+version = 1
+SPDX-PackageName = "pasejo-website"
+SPDX-PackageSupplier = "Sebastian Hoß <seb@xn--ho-hia.de>"
+SPDX-PackageDownloadLocation = "https://github.com/metio/pasejo-website"
+
+# The pages, including those adopted from the pasejo repository, and the
+# images rendered from the pasejo mark. The themes/metio submodule is a separate
+# repository with its own licensing.
+[[annotations]]
+path = ["content/**", "static/**"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "The pasejo Authors"
+SPDX-License-Identifier = "0BSD"
+
+# .gitmodules registers the theme submodule and has no comment syntax.
+[[annotations]]
+path = ".gitmodules"
+precedence = "override"
+SPDX-FileCopyrightText = "The pasejo Authors"
+SPDX-License-Identifier = "0BSD"

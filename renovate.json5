@@ -1,0 +1,24 @@
+// SPDX-FileCopyrightText: The pasejo Authors
+// SPDX-License-Identifier: 0BSD
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>metio/renovate-config"
+  ],
+  "git-submodules": {
+    "enabled": true
+  },
+  "customManagers": [
+    {
+      "description": "The pasejo release whose command pages scripts/pasejo-docs.sh fetches: the release tag and the commit it names, bumped together.",
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^scripts/pasejo-docs\\.sh$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+pasejo_version=\"(?<currentValue>[^\"]+)\"\\s+pasejo_commit=\"(?<currentDigest>[0-9a-f]{40})\""
+      ],
+      "versioningTemplate": "loose"
+    }
+  ]
+}

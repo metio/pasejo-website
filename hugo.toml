@@ -1,0 +1,228 @@
+# SPDX-FileCopyrightText: The pasejo Authors
+# SPDX-License-Identifier: 0BSD
+
+baseURL = "https://pasejo.org/"
+locale = "en"
+defaultContentLanguage = "en"
+theme = "metio"
+title = "pasejo"
+
+enableGitInfo = true
+enableRobotsTXT = true
+pygmentsUseClasses = true
+
+[outputs]
+  home = ["HTML", "RSS", "ATOM", "HUMANS", "FOAF", "LLMS", "LLMSINDEX"]
+  section = ["HTML", "RSS", "ATOM"]
+  term = ["HTML", "RSS", "ATOM"]
+
+[params]
+  # The metio project pages design of the theme. The theme README lists its params.
+  design = "pages"
+  shortName = "pasejo"
+  # The key tip of the pasejo mark, the one node in the project's accent.
+  projectAccent = "lilac"
+  mainSections = ["get-started", "installation", "clients", "guides", "commands", "self-hosting", "migrations"]
+  author = "metio.wtf"
+  # The header's GitHub link and the "Edit this page" and "History" links of
+  # every page share this repository, which holds the site's sources. The
+  # pasejo repositories are linked from the pages about each of them.
+  github = "metio/pasejo-website"
+  logo = "/images/logo.svg"
+  favicons = true
+  # 1200x630 link-preview card, generated from the mark by scripts/icons.sh.
+  socialImage = "/og-image.png"
+  fediverseCreator = "@sebhoss@mastodon.online"
+  editContentPath = "content"
+  editBranch = "main"
+  work = "pasejo.org"
+  description = "age-encrypted password stores for people and teams, with a command line, an Android app, a browser extension and a server you run yourself"
+
+  [params.hero]
+    description = "Keep passwords in age-encrypted stores on your own machines, share them with your team through a server you run yourself, and read them from the command line, your phone or your browser."
+    [[params.hero.actions]]
+      name = "Get started"
+      url = "/get-started/"
+    [[params.hero.actions]]
+      name = "Self-hosting"
+      url = "/self-hosting/"
+    [params.hero.example]
+      title = "Show a secret"
+      command = "pasejo secret show example.com"
+      output = """correct-horse-battery-staple
+username: alice
+url: https://example.com"""
+
+# Navigation: one group per content section, in the order a reader meets them.
+# Each group heading links to its section landing page.
+[menu]
+  [[menu.main]]
+    identifier = "get-started"
+    name = "Get started"
+    url = "/get-started/"
+    weight = 10
+  [[menu.main]]
+    parent = "get-started"
+    name = "Concepts"
+    url = "/get-started/concepts/"
+    weight = 1
+  [[menu.main]]
+    parent = "get-started"
+    name = "Quickstart"
+    url = "/get-started/quickstart/"
+    weight = 2
+  [[menu.main]]
+    identifier = "installation"
+    name = "Installation"
+    url = "/installation/"
+    weight = 20
+  [[menu.main]]
+    parent = "installation"
+    name = "Install the CLI"
+    url = "/installation/cli/"
+    weight = 1
+  [[menu.main]]
+    parent = "installation"
+    name = "Upgrading"
+    url = "/installation/upgrading/"
+    weight = 2
+  [[menu.main]]
+    identifier = "clients"
+    name = "Clients"
+    url = "/clients/"
+    weight = 30
+  [[menu.main]]
+    parent = "clients"
+    name = "Command line"
+    url = "/clients/cli/"
+    weight = 1
+  [[menu.main]]
+    parent = "clients"
+    name = "Android app"
+    url = "/clients/android/"
+    weight = 2
+  [[menu.main]]
+    parent = "clients"
+    name = "Browser extension"
+    url = "/clients/browser-extension/"
+    weight = 3
+  [[menu.main]]
+    parent = "clients"
+    name = "fnox plugin"
+    url = "/clients/fnox-plugin/"
+    weight = 4
+  [[menu.main]]
+    identifier = "guides"
+    name = "Guides"
+    url = "/guides/"
+    weight = 40
+  [[menu.main]]
+    parent = "guides"
+    name = "Add a store"
+    url = "/guides/how-to-add-store/"
+    weight = 1
+  [[menu.main]]
+    parent = "guides"
+    name = "Create age identities"
+    url = "/guides/how-to-create-age-identity/"
+    weight = 2
+  [[menu.main]]
+    parent = "guides"
+    name = "Create age recipients"
+    url = "/guides/how-to-create-age-recipient/"
+    weight = 3
+  [[menu.main]]
+    parent = "guides"
+    name = "Add identities"
+    url = "/guides/how-to-add-identity/"
+    weight = 4
+  [[menu.main]]
+    parent = "guides"
+    name = "Add recipients"
+    url = "/guides/how-to-add-recipient/"
+    weight = 5
+  [[menu.main]]
+    parent = "guides"
+    name = "Add secrets"
+    url = "/guides/how-to-add-secret/"
+    weight = 6
+  [[menu.main]]
+    parent = "guides"
+    name = "Add one-time passwords"
+    url = "/guides/how-to-add-otp/"
+    weight = 7
+  [[menu.main]]
+    parent = "guides"
+    name = "Show secrets"
+    url = "/guides/how-to-show-secret/"
+    weight = 8
+  [[menu.main]]
+    parent = "guides"
+    name = "Enable shell completions"
+    url = "/guides/how-to-enable-shell-completions/"
+    weight = 9
+  [[menu.main]]
+    parent = "guides"
+    name = "Use hooks"
+    url = "/guides/how-to-use-hooks/"
+    weight = 10
+  [[menu.main]]
+    parent = "guides"
+    name = "Use pasejo with Git"
+    url = "/guides/how-to-use-pasejo-with-git/"
+    weight = 11
+  [[menu.main]]
+    parent = "guides"
+    name = "Use pasejo with systemd"
+    url = "/guides/how-to-use-pasejo-with-systemd/"
+    weight = 12
+  [[menu.main]]
+    parent = "guides"
+    name = "Use YubiKeys"
+    url = "/guides/how-to-use-yubikeys/"
+    weight = 13
+  [[menu.main]]
+    identifier = "commands"
+    name = "Commands"
+    url = "/commands/"
+    weight = 50
+  [[menu.main]]
+    identifier = "self-hosting"
+    name = "Self-hosting"
+    url = "/self-hosting/"
+    weight = 60
+  [[menu.main]]
+    parent = "self-hosting"
+    name = "pasejo-server"
+    url = "/self-hosting/server/"
+    weight = 1
+  [[menu.main]]
+    parent = "self-hosting"
+    name = "External Secrets bridge"
+    url = "/self-hosting/external-secrets/"
+    weight = 2
+  [[menu.main]]
+    identifier = "migrations"
+    name = "Migrations"
+    url = "/migrations/"
+    weight = 70
+  [[menu.main]]
+    parent = "migrations"
+    name = "From pass"
+    url = "/migrations/migrate-from-pass/"
+    weight = 1
+  [[menu.main]]
+    parent = "migrations"
+    name = "From passage"
+    url = "/migrations/migrate-from-passage/"
+    weight = 2
+  [[menu.main]]
+    parent = "migrations"
+    name = "From gopass"
+    url = "/migrations/migrate-from-gopass/"
+    weight = 3
+  [[menu.main]]
+    parent = "migrations"
+    name = "To Bitwarden"
+    url = "/migrations/migrate-to-bitwarden/"
+    weight = 4

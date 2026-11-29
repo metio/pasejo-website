@@ -1,0 +1,17 @@
+# SPDX-FileCopyrightText: The pasejo Authors
+# SPDX-License-Identifier: 0BSD
+
+# htmltest config for the built site. Run from the repository root after a
+# build has produced public/:
+#   breto run website
+#   htmltest
+DirectoryPath: public
+# External links stay unchecked so the gate is deterministic and offline.
+CheckExternal: false
+CheckInternal: true
+CheckMailto: true
+# Missing alt text is an accessibility defect and fails.
+IgnoreAltMissing: false
+# An empty alt marks a decorative image (the header tile, the hero mark, the
+# icons beside "Edit this page" and "History"), which a screen reader skips.
+IgnoreAltEmpty: true
