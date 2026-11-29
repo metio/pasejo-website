@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: The pasejo Authors
+# SPDX-License-Identifier: 0BSD
+
+name: Website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  website:
+    name: Website
+    uses: metio/ci/.github/workflows/hugo.yml@ea51f93c544bfae83c8aaa180ea6c5ff2e8da2b3 # 2026.11.29225659
+    # hugo.yml's gh-pages job asks for contents: write and stays skipped here;
+    # the build job and the Cloudflare deploy run with contents: read.
+    permissions:
+      contents: write
+    with:
+      prepare: bash -euo pipefail scripts/pasejo-docs.sh
+      cloudflare-project: pasejo
+    secrets:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

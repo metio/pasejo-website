@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: The pasejo Authors
+# SPDX-License-Identifier: 0BSD
+
+[default]
+extend-ignore-re = []
+
+[files]
+extend-exclude = ["LICENSES/", "themes/", "static/"]
+
+[default.extend-identifiers]
+OTPs = "OTPs"

@@ -1,0 +1,72 @@
+# SPDX-FileCopyrightText: The pasejo Authors
+# SPDX-License-Identifier: 0BSD
+
+name: Verify
+on:
+  merge_group:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: metio/ci/breto@ea51f93c544bfae83c8aaa180ea6c5ff2e8da2b3 # 2026.11.29225659
+        with:
+          registries: github:metio/toolchains
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: breto run ci-lint
+  prose:
+    # Vale against the shared metio/vale-config style. Fails on error-level
+    # findings; inclusive-language findings are warnings and only annotate.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: vale-cli/vale-action@518a9136acc6e6668ce7c00d367051e0941e87ff # v3.0.0
+        with:
+          files: content
+          fail_on_error: true
+  docs-lint:
+    # Builds the site with the command pages of the pinned pasejo release and
+    # checks the rendered HTML with htmltest: dead internal links, missing alt
+    # text, broken anchors. A command page linking to a page this site lacks
+    # fails here.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          submodules: recursive
+          persist-credentials: false
+      - uses: metio/ci/breto@ea51f93c544bfae83c8aaa180ea6c5ff2e8da2b3 # 2026.11.29225659
+        with:
+          registries: github:metio/toolchains
+      - name: Build the site
+        run: breto run website
+      - name: Lint rendered HTML (htmltest)
+        run: htmltest
+  verify:
+    # The single required check: it passes only when every job above
+    # succeeded or was skipped.
+    name: Verify
+    needs: [lint, prose, docs-lint]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify every job succeeded or skipped
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          bad=$(echo "$NEEDS" | jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key)=\(.value.result)"')
+          [ -z "$bad" ] || { echo "::error::$bad"; exit 1; }

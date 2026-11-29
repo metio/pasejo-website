@@ -1,0 +1,10 @@
+;; SPDX-FileCopyrightText: The pasejo Authors
+;; SPDX-License-Identifier: 0BSD
+
+{:packages ["@docs" "@lint"]
+ :commands {"commands" {:run ["bash" "-euo" "pipefail" "scripts/pasejo-docs.sh"]
+                        :description "Write the command pages of the pinned pasejo release into content/commands"}
+            "website" {:run ["bash" "-euo" "pipefail" "scripts/website.sh"]
+                       :description "Build the site into public"}
+            "serve" {:run ["bash" "-euo" "pipefail" "scripts/serve.sh"]
+                     :description "Serve the site with live reload"}}}
