@@ -118,7 +118,8 @@ The bridge signs in with a token for its own ServiceAccount, issued for the
 audience `pasejo-server` and rotated by the kubelet. The server maps that token to
 a machine name through a workload issuer whose `issuer` is the cluster's
 service-account issuer, with the cluster's JWKS (`kubectl get --raw /openid/v1/jwks`)
-passed to the server through `files`:
+passed to the server through `files` (see [Machine sign-in](machine-sign-in.md) for
+the issuer's fields):
 
 ```jsonnet
 settings={
