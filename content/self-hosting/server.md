@@ -87,7 +87,7 @@ podman exec pasejo-server pasejo-server break-glass create
 podman exec pasejo-server pasejo-server audit prune --days 400
 ```
 
-`break-glass create` prints the account's password and TOTP secret once. The account is independent of your identity provider and signs in on `<public_url>/console/break-glass.html` from the networks `[break_glass]` allows.
+`break-glass create` prints the account's password and TOTP secret once. The account is independent of your identity provider and signs in on `<public_url>/console/break-glass.html` from the networks `[break_glass]` allows. [Operations](operations.md) describes what the account can do, the emergency sign-in window and running several replicas.
 
 ## Next steps
 
