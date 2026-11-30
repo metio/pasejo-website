@@ -202,6 +202,11 @@ url: https://example.com"""
     url = "/self-hosting/external-secrets/"
     weight = 2
   [[menu.main]]
+    parent = "self-hosting"
+    name = "Kubernetes with kurly"
+    url = "/self-hosting/kubernetes/"
+    weight = 3
+  [[menu.main]]
     identifier = "migrations"
     name = "Migrations"
     url = "/migrations/"
