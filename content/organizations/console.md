@@ -18,7 +18,7 @@ Every request the console sends is signed with the browser's key, like the reque
 
 **Sign in** sends you to your organization's identity provider. Afterwards the console lists the organizations you belong to; **Open** enrolls the browser as a device of that organization.
 
-The first time a browser opens an organization, it shows the organization's fingerprint. Compare it with the one an admin shows you, for example in the output of `pasejo org list`, and continue with **The fingerprints match** only when both are equal. The browser pins the organization's first log entry from then on and refuses a log that does not start with it. On its first visit it also pins the server's checkpoint key, and later refuses a server presenting a different one.
+The first time a browser opens an organization, it shows the organization's fingerprint. Compare it with the one an admin gives you, for example the fingerprint `pasejo org create` printed when the organization was created, and continue with **The fingerprints match** only when both are equal. The browser pins the organization's first log entry from then on and refuses a log that does not start with it. On its first visit it also pins the server's checkpoint key, and later refuses a server presenting a different one.
 
 A new browser then waits for approval like any other device. The waiting screen shows the browser's device fingerprint and the command to approve it from the CLI:
 
