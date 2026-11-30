@@ -51,7 +51,7 @@ The other tables are optional:
 
 | Table | Purpose |
 |---|---|
-| `[[workload]]` | Workload token issuers, such as a Kubernetes cluster, with rules mapping subjects to machine users |
+| `[[workload]]` | Workload token issuers, such as a Kubernetes cluster or GitHub Actions, with rules mapping subjects to machine users; see [Machine sign-in](machine-sign-in.md) |
 | `[break_glass]` | `enabled` and the `networks` the [break-glass account](operations.md#break-glass-account) may sign in from (loopback by default) |
 | `[audit]` | [Checkpoint cadence](audit.md#checkpoints), [`retention_days`](audit.md#retention), a [copy of every event on stdout](audit.md#export-to-stdout), and a [signed webhook](audit.md#webhook) |
 | `[orgs]` | [Who may create organizations](../organizations/members.md#organization-creation): `anyone`, `nobody` or the `listed` `creators` |
@@ -94,4 +94,4 @@ podman exec pasejo-server pasejo-server audit prune --days 400
 
 ## Next steps
 
-Register a device with `pasejo server login <public_url>` and create an organization with `pasejo org create`; see [pasejo server](../commands/pasejo-cmd-server.md) and [pasejo org](../commands/pasejo-cmd-org.md). The [browser console](../organizations/console.md) is served at `<public_url>/console/`. [Members and roles](../organizations/members.md) describes who may do what in an organization, and [Devices](../organizations/devices.md) how devices are approved. To serve secrets to Kubernetes, see [External Secrets bridge](external-secrets.md).
+Register a device with `pasejo server login <public_url>` and create an organization with `pasejo org create`; see [pasejo server](../commands/pasejo-cmd-server.md) and [pasejo org](../commands/pasejo-cmd-org.md). The [browser console](../organizations/console.md) is served at `<public_url>/console/`. To sign in CI jobs and other machines without a person, see [Machine sign-in](machine-sign-in.md). [Members and roles](../organizations/members.md) describes who may do what in an organization, and [Devices](../organizations/devices.md) how devices are approved. To serve secrets to Kubernetes, see [External Secrets bridge](external-secrets.md).
