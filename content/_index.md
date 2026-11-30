@@ -25,8 +25,9 @@ ever seeing a secret.
 - [Guides](/guides/): stores, identities, recipients, secrets, hooks, Git and
   YubiKeys.
 - [Commands](/commands/): every subcommand with its help output.
-- [Self-hosting](/self-hosting/): run pasejo-server and serve secrets to
-  Kubernetes through External Secrets Operator.
+- [Self-hosting](/self-hosting/): run pasejo-server, serve secrets to
+  Kubernetes through External Secrets Operator, and deploy both with
+  [kurly](/self-hosting/kubernetes/).
 - [Migrations](/migrations/): move from pass, passage or gopass, or export to
   Bitwarden.
 
