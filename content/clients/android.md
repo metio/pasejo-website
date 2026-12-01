@@ -1,13 +1,14 @@
 ---
 title: "Android app"
-description: "Read the stores of a pasejo server and edit store files on Android, with autofill in apps and browsers."
+description: "Read the stores of a pasejo server and edit store files on Android, with autofill in apps and browsers and saving typed logins into store files."
 weight: 2
 ---
 
 The Android app opens the stores of a [pasejo server](../self-hosting/server.md)
 and the store files of the pasejo CLI. It lists stores and entries, reveals
 secrets, shows TOTP codes, and fills logins in apps and browsers through
-Android's autofill framework. The interface is translated into the same eight
+Android's autofill framework. Logins typed into apps and browsers can be
+[saved](#saving-logins) into store files. The interface is translated into the same eight
 languages as the CLI.
 
 The app needs Android 13 (API 33) or later and a secure lock screen. Its source is
@@ -85,6 +86,14 @@ one the Git host publishes. The store file must already exist on the branch.
 
 ## Autofill
 
+The app fills logins in apps and browsers and saves logins typed into them.
+Both work only while pasejo is the phone's autofill service. Until it is, the
+stores screen shows a "Use pasejo for autofill" button that opens Android's
+setting for it. Chrome needs "Autofill using another service" selected in its
+own settings as well.
+
+### Filling logins
+
 - The app trusts a web domain only when a browser from Google's list of
   privileged browsers reports it, matched by package name and signing
   certificate.
@@ -93,6 +102,64 @@ one the Git host publishes. The store file must already exist on the branch.
   `androidapp://<package>` together with an `android-cert` field holding the
   app's certificate fingerprint.
 - The chosen credential is released only when it still matches.
+
+### Saving logins
+
+The app saves a login typed into a form with a password field as a secret in a
+[store file](#store-files) on the phone. Stores on a server cannot take saved
+logins yet; saving into them is planned and not implemented.
+
+> Saving logins is on the main branch of pasejo-android and is not part of
+> release 2026.11.29011503, the latest release at the time of writing. It
+> arrives with the first release after it.
+
+Android decides when to offer the save. pasejo asks it to offer one once every
+field of the form has left the screen or the screen closes, because many apps
+and sites submit a login without leaving the screen. Accepting the offer opens
+pasejo's save screen, after an unlock when the stores are locked. The screen
+shows the username and the address, suggests the site's domain or the app's
+package name as the secret's name, and lists the store files to save into.
+Nothing is written until you confirm.
+
+The save screen offers only store files this phone can write. A store file that
+lists a recipient the phone cannot encrypt to is left out, and so is a store
+file that an organization's
+[`file_stores_allowed`](../organizations/policies.md) policy locks, because the
+app does not open it. Without any store file, the app asks you to open or create
+one first.
+
+A new secret holds the password on its first line and these fields after it:
+
+| Field | Value |
+|---|---|
+| `username` | The typed username; left out when the form had none. |
+| `url` | `https://<domain>` in a browser from the list of privileged browsers, `androidapp://<package>` in any other app. |
+| `android-cert` | For an app, the SHA-256 fingerprint of each certificate it is signed with, spelled `AB:CD:…`, one field per certificate. |
+
+These are the fields the [filling](#filling-logins) above reads, so a saved
+login fills the same site, or the same app signed by the same certificates, and
+no app that merely uses the same package name. A browser outside the list is
+treated as an app: its secret names the browser's package, never the site it
+showed. pasejo offers no save for a form without a password, for a password that
+spans more than one line, or when it cannot tell which site or app the form
+belongs to.
+
+When the chosen store file already holds a secret of that name, the app asks
+before changing it. Changing it replaces the first line with the new password,
+writes the new username into the first `username`, `user`, `login` or `email`
+field (or adds a `username` field), and adds the `url` and `android-cert` fields
+unless they are present already. Every other line stays as it was, including
+notes, other fields and one-time password settings.
+
+The save writes the file the way an edit in the app does. When the file changed
+elsewhere, the app merges three ways; when the same entries changed on both
+sides, it names the conflicting entries and writes nothing. You can then save
+again, or discard the phone's unsaved changes, which reopens the store from its
+file.
+
+The typed password reaches the save screen through the app's memory, never
+through an intent that Android keeps. Only the most recent login waits there,
+and none once the app's process ends.
 
 ## Managed configuration
 
