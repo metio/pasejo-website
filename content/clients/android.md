@@ -71,6 +71,14 @@ file path, then the new deploy key, which you add to the repository with write
 access, and then the SSH host key, whose SHA256 fingerprint you compare with the
 one the Git host publishes. The store file must already exist on the branch.
 
+### Google Password Manager
+
+The app imports the CSV file that Google Password Manager exports into a store
+file, and writes a store file back as a CSV file in Google's format.
+[Migrate from Google Password Manager](../migrations/migrate-from-google-password-manager.md)
+describes both, including what the import leaves out. Neither is part of release
+2026.12.1070357, the latest release at the time of writing.
+
 ## Keys and unlocking
 
 - On phones whose key store supports Curve25519 (KeyMint 2), the signing key
