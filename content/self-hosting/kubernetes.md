@@ -29,7 +29,8 @@ cluster named `pasejo-db` from kurly's `cnpg-cluster` workload: the rendered
 `config.toml` names the host, port, database and `sslmode`, and the server reads
 the user and password from the `username` and `password` keys of the
 `pasejo-db-app` Secret CloudNativePG creates. It applies its migrations on start
-and runs as a rolling Deployment of two replicas.
+and runs as a rolling Deployment of
+[two replicas](operations.md#several-replicas).
 
 ```jsonnet {title="main.jsonnet"}
 local kurly = import 'github.com/metio/kurly/main.libsonnet';
@@ -57,7 +58,8 @@ kubectl create secret generic pasejo-server --from-file=master-key --from-litera
 
 Register `<publicUrl>/auth/callback` as the redirect URI at the identity provider.
 Behind a gateway, list its networks in `trusted_proxies`, so audit events, sign-in
-rate limits and the break-glass networks see the client's address.
+rate limits and the break-glass networks see the client's address; see
+[Limits](operations.md#limits).
 
 | Parameter | Default | Meaning |
 |---|---|---|
@@ -72,13 +74,14 @@ rate limits and the break-glass networks see the client's address.
 | `oidc` | none | `{ issuer, clientId, scopes? }` of the identity provider; without it only workload identities and the break-glass account sign in |
 | `settings` | `{}` | Further tables of `config.toml`: `workload`, `break_glass`, `audit`, `orgs`, `trusted_proxies`, `limits`, `apps` |
 | `files` | `{}` | Further files in `/etc/pasejo-server`, such as the JWKS a `[[workload]]` issuer reads through `jwks_file` |
-| `metricsPort` | none | Port that serves `/metrics` apart from the main listener |
+| `metricsPort` | none | Port that serves [`/metrics`](operations.md#metrics) apart from the main listener |
 | `logLevel` | `warn` | `RUST_LOG` filter |
 | `resources` | 50m CPU and 64Mi requested, 256Mi memory limit | Container resources |
 
 `verify-full` as `dbSslMode` also checks the database's certificate and needs the
 CA in `sslrootcert`, which you pass through `settings.database_url`. The
-administrative commands run in the same image:
+administrative commands run in the same image; [Operations](operations.md#break-glass-account)
+describes the break-glass account:
 
 ```shell
 kubectl exec deploy/pasejo-server -- pasejo-server break-glass create

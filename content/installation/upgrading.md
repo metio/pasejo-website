@@ -11,7 +11,7 @@ releases below change something you have to act on.
 ## 2026.12.3
 
 The browser host speaks protocol version 3, which adds the `policy_forbidden` error
-the host answers when an organization policy refuses a request. A copy of the
+the host answers when an [organization policy](../organizations/policies.md) refuses a request. A copy of the
 [browser extension](../clients/browser-extension.md) built from
 pasejo-web-extension before commit
 [`27dc9a2`](https://github.com/metio/pasejo-web-extension/commit/27dc9a2)

@@ -23,15 +23,15 @@ pasejo-server break-glass create [USERNAME]
 pasejo-server break-glass disable [USERNAME]
 ```
 
-`disable` keeps the account and refuses its sign-ins until `create` replaces it. Both commands record an audit event. The server stores the password as an Argon2id hash and the TOTP secret encrypted with a key derived from the master key, so a server with a different master key cannot verify the account's codes.
+`disable` keeps the account and refuses its sign-ins until `create` replaces it. Both commands record an audit event. The server stores the password as an Argon2id hash and the TOTP secret encrypted with a key derived from the [master key](server.md#master-key), so a server with a different master key cannot verify the account's codes.
 
-Sign in on `<public_url>/console/break-glass.html`. The CLI has no break-glass commands; the page is the client for everything below.
+Sign in on `<public_url>/console/break-glass.html`, which the [browser console](../organizations/console.md#break-glass-access) links from its sign-in screen. The CLI has no break-glass commands; the page is the client for everything below.
 
 - **Codes.** The TOTP codes have six digits and a 30-second period. The server accepts the code of the current period and of the periods on either side, and each code works once.
 - **Lockout.** Five failed sign-ins in a row lock the account for 15 minutes. The failure count and the lock live in the database, so they hold across replicas. An unknown or disabled account answers like wrong credentials.
 - **Rate limit.** Break-glass sign-ins also count against `[limits] auth_per_minute` per client address.
 - **Session.** A break-glass session lasts 15 minutes. Sign in again when it ends.
-- **Audit.** Every sign-in, refused or not, and every action is an audit event in the server-wide chain. The audit webhook marks a batch with `"alert": true` when it holds a successful break-glass sign-in.
+- **Audit.** Every sign-in, refused or not, and every action is an audit event in the [server-wide chain](audit.md#chains-and-events). The [audit webhook](audit.md#webhook) marks a batch with `"alert": true` when it holds a successful break-glass sign-in.
 
 The signed-in page lists every user and machine on the server and every organization by name and identifier, and offers these actions per user:
 
@@ -41,7 +41,7 @@ The signed-in page lists every user and machine on the server and every organiza
 | Reactivate | Marks the user active again. They sign in anew; revoked sessions stay revoked. |
 | End sessions | Revokes all of the user's sessions without suspending them, so they have to sign in again. |
 
-The page also verifies the server-wide audit trail against the server's checkpoint key.
+The page also [verifies](audit.md#verification) the server-wide audit trail against the server's checkpoint key.
 
 ## Emergency sign-in window
 
@@ -55,16 +55,16 @@ People sign in from a device registered earlier:
 pasejo server login https://pasejo.example.com --emergency
 ```
 
-The CLI checks that the server still signs with the checkpoint key pinned at registration before it signs in. An emergency session lasts at most one hour and never past the window's end; sign in again for more time while the window stays open. Each emergency sign-in counts against the sign-in rate limit and is audited, and a sign-in while the window is closed is audited as refused. On pasejo's main branch, arriving with the first release after 2026.11.26, emergency sign-ins also honour an organization's allowed networks.
+The CLI checks that the server still signs with the checkpoint key pinned at registration before it signs in. An emergency session lasts at most one hour and never past the window's end; sign in again for more time while the window stays open. Each emergency sign-in counts against the sign-in rate limit and is audited, and a sign-in while the window is closed is audited as refused. On pasejo's main branch, arriving with the first release after 2026.11.26, emergency sign-ins also honour an organization's [allowed networks](../organizations/policies.md#policies-the-server-enforces).
 
 ## Several replicas
 
 Run several replicas only on PostgreSQL; a SQLite database is a file on one host. Every replica reads the same configuration and master key, so all of them sign with the same checkpoint key. A load balancer needs no session affinity:
 
-- Sessions, request nonces, sign-in flows, the break-glass account and its lockout, and the emergency window are rows in the database. A session created on one replica works on all of them, and a request proof replayed against another replica is refused.
+- Sessions, request nonces, sign-in flows, the break-glass account and its lockout, and the emergency window are rows in the database. A session created on one replica works on all of them, and a [request proof](audit.md#request-proofs) replayed against another replica is refused.
 - Each replica caches the replayed membership logs and refreshes an organization's log when the stored head has moved. Two replicas appending to the same log at once cannot both win: the database's key on the sequence number refuses the second, and the client retries.
 - Audit events of a chain are serialized through a row lock on the chain's head.
-- Each replica runs the maintenance round every minute: due audit checkpoints, removal of expired sessions, nonces and sign-in flows, and audit pruning when `retention_days` is set. A checkpoint for the same position is written once, because the database's key refuses a second one; the replica that lost logs a failed maintenance round and continues a minute later.
+- Each replica runs the maintenance round every minute: due audit checkpoints, removal of expired sessions, nonces and sign-in flows, and audit pruning when [`retention_days`](audit.md#retention) is set. A checkpoint for the same position is written once, because the database's key refuses a second one; the replica that lost logs a failed maintenance round and continues a minute later.
 - Each replica also runs the audit webhook delivery. Replicas do not divide the work between them, so the receiver can get a batch more than once and should deduplicate events by chain and sequence number.
 - On start, each replica applies outstanding migrations under a PostgreSQL advisory lock, so replicas starting together apply each migration once.
 - The sign-in rate limit and the metrics counters live in each process. A client spread over N replicas can make up to N times `auth_per_minute` sign-in attempts per minute, and each replica reports its own counters.
@@ -106,4 +106,4 @@ Metrics are served only when `metrics_listen` names an address, such as `metrics
 
 ## Logs
 
-The server writes JSON log lines to stderr, one per request with method, path without the query string, and status, at the level `RUST_LOG` selects (`info` by default). The audit trail, not the log, is the record of who did what.
+The server writes JSON log lines to stderr, one per request with method, path without the query string, and status, at the level `RUST_LOG` selects (`info` by default). The [audit trail](audit.md), not the log, is the record of who did what.

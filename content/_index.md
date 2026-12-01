@@ -7,7 +7,7 @@ pasejo keeps secrets in stores encrypted with [age](https://age-encryption.org/)
 A store is a single file that you keep wherever you like, in a Git repository for
 example, and that everyone whose key is one of its recipients can open. For a team,
 a pasejo server you run yourself holds remote stores, signs people in through your
-identity provider and records every read in a tamper-evident audit trail, without
+identity provider and records every read in a tamper-evident [audit trail](/self-hosting/audit/), without
 ever seeing a secret.
 
 > [!IMPORTANT]
@@ -25,6 +25,8 @@ ever seeing a secret.
 - [Guides](/guides/): stores, identities, recipients, secrets, hooks, Git and
   YubiKeys.
 - [Commands](/commands/): every subcommand with its help output.
+- [Organizations](/organizations/): members and roles, policies, devices and the
+  browser console of an organization on a pasejo server.
 - [Self-hosting](/self-hosting/): run pasejo-server, serve secrets to
   Kubernetes through External Secrets Operator, and deploy both with
   [kurly](/self-hosting/kubernetes/).
