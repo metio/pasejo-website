@@ -133,7 +133,8 @@ describes both, including what the import leaves out. Neither is part of release
 - Store keys stay in memory for five minutes after an unlock, or less when
   managed configuration says so, and are dropped when the screen turns off.
 - Screens are excluded from screenshots and the recents list. Copied passwords
-  are marked sensitive and cleared after 45 seconds.
+  are marked sensitive and cleared after 45 seconds, or sooner under
+  [managed configuration](#policy-keys).
 
 ## Autofill
 
@@ -223,6 +224,53 @@ and none once the app's process ends.
 
 ## Managed configuration
 
-A device policy controller can set `server_url`, `organization`,
-`genesis_hash`, `checkpoint_key`, `max_unlock_seconds` and `allow_copy`. Set
-values lock the matching fields of the set-up screen.
+A device policy controller configures the app through Android's managed
+configuration. The app reads the keys when it starts and again whenever they
+change while it runs. A key left unset leaves the choice to the person, or to
+the organization's policy. A value of the wrong type is ignored, and so is a
+number of seconds of zero or less.
+
+### Set-up keys
+
+| Key | Type | Effect |
+|---|---|---|
+| `server_url` | string | The `https` URL of the pasejo server. While the phone has neither a server nor a store file, the app opens on the set-up screen instead of the welcome screen. |
+| `organization` | string | The identifier of the organization the phone joins. |
+| `genesis_hash` | string | The organization fingerprint, pinned when the phone joins. |
+| `checkpoint_key` | string | The server's checkpoint key, pinned when the phone joins. |
+
+Each key that is set fills the matching field of the set-up screen, marks it as
+set by your organization and locks it. Surrounding spaces are removed, and an
+empty value counts as unset.
+
+### Policy keys
+
+The other keys restrict the app. Where a key shares its meaning with an
+[organization policy](../organizations/policies.md#policy-keys), the app also
+passes it to the organization's policy as the phone's
+[device layer](../organizations/policies.md#policy-layers), so the strictest of
+the organization's value, the server operator's and the phone's is in force for
+a server's stores. The device layer stays on the phone: the server neither
+receives nor enforces it. A value the organization's policy would not accept is
+left out of the layer, which keeps the organization's value in force.
+
+| Key | Type | Default | Effect |
+|---|---|---|---|
+| `max_unlock_seconds` | integer | unset | The longest the stores stay open after an unlock, store files included. The person chooses among 1, 5, 15 and 60 minutes, 5 by default; the app offers only the choices up to this value, or this value alone when it is below them, and never less than 10 seconds. Tightens the organization's `unlock_max_seconds`. |
+| `allow_copy` | bool | `true` | When `false`, the app copies no password or code to the clipboard, from a store file or a server's store, and refuses to edit secrets, because the edit field lets its value be copied. Tightens the organization's `clipboard_allowed`. |
+| `clipboard_clear_seconds` | integer | unset | Clears a copied value after this many seconds instead of the 45 seconds the app uses otherwise. A value below 5 counts as 5, and a value above 45 keeps the 45 seconds. Tightens the organization's `clipboard_clear_seconds`. |
+| `export_allowed` | bool | `true` | Tightens the organization's `export_allowed`. The app exports no value of a server's stores, so `false` changes nothing it does. |
+| `offline_reads` | bool | `true` | When `false`, the phone adds no value to its offline copy of a server's stores, does not open the copy it holds, and deletes it the next time it reaches the server. `true` allows the copy only where the organization's `offline_reads` setting allows it. |
+| `key_protection` | choice: `any`, `verified`, `hardware` | `any` | The least protection the phone's device keys need before the app releases a value of a server's stores. Sealed keys meet `verified`, hardware-backed keys meet `hardware`; see [Key protection](../organizations/policies.md#key-protection). Tightens the organization's `key_protection`. |
+| `min_client_version` | string, a release such as `2026.12.7` | unset | The oldest release that may release values of a server's stores. Tightens the organization's `min_client_version`. |
+
+The policy keys from `export_allowed` on govern a server's stores only. A store
+file belongs to no organization, so the app applies `max_unlock_seconds`,
+`allow_copy` and `clipboard_clear_seconds` to it directly and ignores the rest.
+
+The app compares `min_client_version` with the version of the pasejo core it is
+built with, not with its own release number. The core inside release
+2026.12.1070357 reports `1.0.0`, older than every release, so in that release
+any `min_client_version`, from managed configuration or from the organization,
+makes the app refuse every value of the organization's stores and show that
+the organization requires a newer release.
