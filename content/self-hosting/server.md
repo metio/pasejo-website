@@ -4,7 +4,7 @@ description: "Run the server that holds remote stores for teams, from its signed
 weight: 1
 ---
 
-`pasejo-server` holds remote stores for teams: it keeps encrypted objects, an encrypted index and the signed membership log of each organization, signs people in through your identity provider and records every access in a tamper-evident audit trail. It never sees a secret, a secret name or a store name. The server is licensed AGPL-3.0-or-later.
+`pasejo-server` holds remote stores for teams: it keeps encrypted objects, an encrypted index and the signed membership log of each organization, signs people in through your identity provider and records every access in a tamper-evident [audit trail](audit.md). It never sees a secret, a secret name or a store name. The server is licensed AGPL-3.0-or-later.
 
 Each release publishes the server as a signed container image, `ghcr.io/metio/pasejo-server`, and as statically linked Linux binaries for x86_64 and aarch64 on the [releases page](https://github.com/metio/pasejo/releases). The image runs as uid 65532 without a shell, reads its configuration from `/etc/pasejo-server/config.toml` and starts `pasejo-server serve`.
 
@@ -45,22 +45,25 @@ client_secret_file = "/etc/pasejo-server/oidc-secret"
 
 PostgreSQL works the same way with `database_url = "postgres://db.example.com/pasejo"`. Leave the user and password out of the URL and pass them in the environment as `PGUSER` and `PGPASSWORD`, which the [kurly workload](kubernetes.md) does, so no credential lands in the configuration file. The server applies its migrations on start; `pasejo-server migrate` applies them without serving.
 
-Register `<public_url>/auth/callback` as the redirect URI at your identity provider. The server listens on `0.0.0.0:8080` unless `listen` says otherwise, and terminates TLS itself when `[tls]` names a `certificate` and a `key`; behind a reverse proxy, list the proxy's networks in `trusted_proxies` so the server takes the client's address from the forwarded headers for audit events, sign-in rate limits and the break-glass networks.
+Register `<public_url>/auth/callback` as the redirect URI at your identity provider. The server listens on `0.0.0.0:8080` unless `listen` says otherwise, and terminates TLS itself when `[tls]` names a `certificate` and a `key`; behind a reverse proxy, list the proxy's networks in `trusted_proxies` so the server takes the client's address from the forwarded headers for audit events, sign-in rate limits and the break-glass networks; see [Limits](operations.md#limits).
 
 The other tables are optional:
 
 | Table | Purpose |
 |---|---|
 | `[[workload]]` | Workload token issuers, such as a Kubernetes cluster, with rules mapping subjects to machine users |
-| `[break_glass]` | `enabled` and the `networks` the break-glass account may sign in from (loopback by default) |
-| `[audit]` | Checkpoint cadence, `retention_days`, a copy of every event on stdout, and a signed webhook |
-| `[orgs]` | Who may create organizations: `anyone`, `nobody` or the `listed` `creators` |
-| `[limits]` | Sign-in attempts per minute and request body sizes |
+| `[break_glass]` | `enabled` and the `networks` the [break-glass account](operations.md#break-glass-account) may sign in from (loopback by default) |
+| `[audit]` | [Checkpoint cadence](audit.md#checkpoints), [`retention_days`](audit.md#retention), a [copy of every event on stdout](audit.md#export-to-stdout), and a [signed webhook](audit.md#webhook) |
+| `[orgs]` | [Who may create organizations](../organizations/members.md#organization-creation): `anyone`, `nobody` or the `listed` `creators` |
+| `[limits]` | [Sign-in attempts per minute and request body sizes](operations.md#limits) |
 | `[apps]` | `redirect_uris` the Android and iOS apps may return to after signing in (`wtf.metio.pasejo:/auth` by default) |
-| `[policy]` | Organization policies every organization on this server is held to, such as `key_protection = "verified"` or `device_approval = "manual"` |
-| `metrics_listen` | A separate address serving Prometheus metrics; the main listener never serves them |
+| `[policy]` | [Organization policies](../organizations/policies.md) every organization on this server is held to, such as `key_protection = "verified"` or `device_approval = "manual"` |
+| `metrics_listen` | A separate address serving [Prometheus metrics](operations.md#metrics); the main listener never serves them |
 
-The `[policy]` table takes the keys of `pasejo org policy set` plus `offline_reads` and `device_approval`. The server refuses to start with a key or value it does not know, publishes the table in `GET /v1/server` so clients merge it into every organization's policy, and refuses organization changes that would set a looser value. It enforces `key_protection` when devices enroll and `min_client_version` on every request from a pasejo client.
+The `[policy]` table takes the keys of `pasejo org policy set` plus `offline_reads` and `device_approval`. The server refuses to start with a key or value it does not know, publishes the table in `GET /v1/server` so clients merge it into every organization's policy, and refuses organization changes that would set a looser value. It enforces `key_protection` when devices enroll and `min_client_version` on every request from a pasejo client. [Policy layers](../organizations/policies.md#policy-layers) describes how the table combines with the organization's own policies and a computer's policy file.
+
+> [!NOTE]
+> The `[policy]` table is on pasejo's main branch and is not part of release 2026.11.26. It arrives with the first release after it; the 2026.11.26 server refuses to start with a configuration that contains the table, because it rejects keys it does not know.
 
 ## Run the container
 
@@ -91,4 +94,4 @@ podman exec pasejo-server pasejo-server audit prune --days 400
 
 ## Next steps
 
-Register a device with `pasejo server login <public_url>` and create an organization with `pasejo org create`; see [pasejo server](../commands/pasejo-cmd-server.md) and [pasejo org](../commands/pasejo-cmd-org.md). The browser console is served at `<public_url>/console/`. To serve secrets to Kubernetes, see [External Secrets bridge](external-secrets.md).
+Register a device with `pasejo server login <public_url>` and create an organization with `pasejo org create`; see [pasejo server](../commands/pasejo-cmd-server.md) and [pasejo org](../commands/pasejo-cmd-org.md). The [browser console](../organizations/console.md) is served at `<public_url>/console/`. [Members and roles](../organizations/members.md) describes who may do what in an organization, and [Devices](../organizations/devices.md) how devices are approved. To serve secrets to Kubernetes, see [External Secrets bridge](external-secrets.md).

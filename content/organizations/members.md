@@ -18,7 +18,7 @@ Access to secret values comes from store grants (`reader`, `writer` or `admin` o
 | Approve devices of any member | yes | yes | no | own devices only |
 | Revoke devices of other members | yes | no | no | no |
 | See every pending device enrollment | yes | yes | no | own only |
-| Read the organization's audit log | yes | no | yes | no |
+| Read the organization's [audit log](../self-hosting/audit.md#verification) | yes | no | yes | no |
 | See every store and the secret names in it, without values | yes | no | yes | no |
 | See every access review | yes | no | yes | reviews naming them as a reviewer, or of stores they administer |
 | List and co-sign changes waiting for a second admin | yes | no | no | no |
@@ -30,13 +30,13 @@ Every member may create a store and becomes its first store admin. A store admin
 
 An approver adds devices to the log. A member may approve a new device of their own from a device that is already active, which the log accepts because the author and the device's owner are the same person.
 
-Admin and auditor devices receive names-only keys for every store, so they see which secrets exist without being able to decrypt a value. A grant on a store gives them its full keys like anyone else.
+Admin and auditor devices receive [names-only keys](../self-hosting/audit.md#names-only-devices) for every store, so they see which secrets exist without being able to decrypt a value. A grant on a store gives them its full keys like anyone else.
 
-Pending actions follow the roles: admins see every action, approvers see device approvals, auditors see audit checkpoints waiting for a co-signature, store admins see key rotations and grant revocations of their stores, and anyone with a grant sees key wrappings for that store.
+[Pending actions](console.md#pending-actions) follow the roles: admins see every action, approvers see device approvals, auditors see audit checkpoints waiting for a co-signature, store admins see key rotations and grant revocations of their stores, and anyone with a grant sees key wrappings for that store.
 
 ## Role changes the log refuses
 
-The membership log refuses a role change that would leave the organization without an admin, so the last admin cannot demote or remove themselves. With `pasejo org settings --two-admin true`, granting the admin role, changing the role of an admin, changing settings and setting the recovery recipient each need the signatures of two admins: the first admin's change is recorded as a proposal and a second admin signs it with `pasejo org cosign`.
+The membership log refuses a role change that would leave the organization without an admin, so the last admin cannot demote or remove themselves. With `pasejo org settings --two-admin true`, granting the admin role, changing the role of an admin, changing settings and setting the recovery recipient each need the signatures of two admins: the first admin's change is recorded as a proposal and a second admin signs it with `pasejo org cosign`. Policy changes need the same two signatures; see [Changing policies](policies.md#changing-policies).
 
 Removing a person with `none` deactivates all their devices and removes them from every team and every store grant. The stores they could read then list a key rotation under `pasejo org actions`, which a store admin runs so that names added later stay hidden from the removed devices.
 
@@ -44,7 +44,7 @@ Removing a person with `none` deactivates all their devices and removes them fro
 
 With `pasejo org settings --auto-join true`, anybody who signs in to the server and runs `pasejo org join` for the organization is listed under `pasejo org actions` to be added as a `member`. Without auto-join, an admin adds each person with `pasejo org role EMAIL member`.
 
-Auto-join records the request when a person who is not yet a member enrolls a device. An admin's `pasejo org actions --run` then appends the role change. The device itself still needs approval: under `--device-approval manual` an approver compares its fingerprint and runs `pasejo org approve`, and under `--device-approval automatic` the next `pasejo org actions --run` approves it once its owner is a member. Joining and approving therefore take two runs of `org actions --run` in automatic mode.
+Auto-join records the request when a person who is not yet a member enrolls a device. An admin's `pasejo org actions --run` then appends the role change. The device itself still needs [approval](devices.md#fingerprints-and-approval): under `--device-approval manual` an approver compares its fingerprint and runs `pasejo org approve`, and under `--device-approval automatic` the next `pasejo org actions --run` approves it once its owner is a member. Joining and approving therefore take two runs of `org actions --run` in automatic mode.
 
 Auto-join admits everyone your identity provider lets sign in to the server. Combined with automatic device approval, `org actions --run` adds new members and their devices without anyone comparing a fingerprint, and those devices become entitled to the keys of every store their owner is granted.
 
@@ -105,4 +105,4 @@ creators = ["alice@example.com", "bob@example.com"]
 | `nobody` | No one |
 | `listed` | People whose email address appears in `creators`, compared without regard to case |
 
-A person whose identity provider sends no verified email address can never match `creators`. The server refuses other creations and records each refusal as a denied `org.create` event in its audit trail. The rest of the server configuration is described in [pasejo-server](../self-hosting/server.md).
+A person whose identity provider sends no verified email address can never match `creators`. The server refuses other creations and records each refusal as a denied `org.create` event in its [audit trail](../self-hosting/audit.md). The rest of the server configuration is described in [pasejo-server](../self-hosting/server.md).

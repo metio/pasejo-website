@@ -30,7 +30,8 @@ apksigner verify --print-certs pasejo-<version>.apk
 ## Stores on a server
 
 For a server, the app signs in through the system browser and enrolls the phone
-as a device that an admin of the organization approves. A server's stores are
+as a device that an admin of the organization
+[approves](../organizations/devices.md#fingerprints-and-approval). A server's stores are
 read-only on the phone, and approving devices from the phone is not implemented
 yet.
 

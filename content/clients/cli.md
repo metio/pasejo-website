@@ -19,8 +19,8 @@ pasejo server. Its main features:
   programs;
 - `pasejo browser host`, the native-messaging host behind the
   [browser extension](browser-extension.md);
-- sign-in to a [pasejo server](../self-hosting/server.md) and the organizations
-  on it.
+- sign-in to a [pasejo server](../self-hosting/server.md) and the
+  [organizations](../organizations/_index.md) on it.
 
 The interface is translated into eight languages: English, German, Spanish,
 French, Italian, Japanese, Korean and Chinese.

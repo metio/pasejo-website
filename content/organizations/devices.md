@@ -4,7 +4,7 @@ description: "Device keys, fingerprints, key protection levels and hardware atte
 weight: 3
 ---
 
-Every device in an organization holds two keys: a signing key that authenticates it to the server and signs its entries in the membership log, and an agreement key that store keys are wrapped to. Admins decide which devices receive store keys by approving and revoking devices, and can require that the keys are protected by a passphrase or secure hardware and that the hardware proves it with an attestation.
+Every device in an organization holds two keys: a signing key that authenticates it to the server and signs its entries in the membership log, and an agreement key that store keys are wrapped to. Admins decide which devices receive store keys by approving and revoking devices, and can require that the keys are protected by a passphrase or secure hardware and that the hardware proves it with an attestation. Approvers may approve devices as well, and members their own; see [Members and roles](members.md#roles).
 
 > [!NOTE]
 > Device enrollment, fingerprints, approval and revocation are part of pasejo 2026.11.26. Key protection levels, the protection a device declares, hardware attestation and `attestation_max_age_seconds` are on pasejo's main branch and arrive with the first release after 2026.11.26. The [command pages](../commands/_index.md) show 2026.11.26 and do not list them yet.
@@ -18,19 +18,19 @@ Every device in an organization holds two keys: a signing key that authenticates
 | Android app, sealed tier | Ed25519, sealed under a key of the phone's secure hardware | X25519, sealed to a key of the phone's secure hardware that needs an authentication for every use |
 | Browser console | a non-extractable WebCrypto key | an X25519 key for HPKE, which only ever receives names-only wrappings |
 
-A browser device never receives the key that decrypts secret values; it can read store and secret names for administration. The Android app chooses its tier when it enrolls: the hardware tier where the phone's key store generates Curve25519 keys in its trusted execution environment, the sealed tier on every other phone. Keys never leave the device, so a new computer or phone is a new device that needs approval again; see [Android app](../clients/android.md).
+A browser device never receives the key that decrypts secret values; it can read store and secret names for administration, as [Names-only devices](../self-hosting/audit.md#names-only-devices) and the [browser console](console.md#browser-keys) describe. The Android app chooses its tier when it enrolls: the hardware tier where the phone's key store generates Curve25519 keys in its trusted execution environment, the sealed tier on every other phone. Keys never leave the device, so a new computer or phone is a new device that needs approval again; see [Android app](../clients/android.md).
 
 ## Fingerprints and approval
 
 A device's fingerprint is the first 20 bytes of the SHA-256 of its key type, agreement key and signing key, printed as five groups of eight hexadecimal characters. `pasejo server login` prints it, `pasejo org devices` lists it for every active device and pending enrollment, and `pasejo org approve DEVICE --fingerprint F` admits a pending device only when its fingerprint is `F`. Compare the fingerprint the device's owner reads from their own screen over a channel other than the server: a server or identity provider under an attacker's control can enroll a device of its own, and the comparison is what catches it.
 
-With `pasejo org settings --device-approval automatic`, `org actions --run` adds devices without anyone comparing fingerprints.
+With `pasejo org settings --device-approval automatic`, `org actions --run` adds devices without anyone comparing fingerprints; [Auto-join](members.md#auto-join) describes what that admits. The policy [`approval_compare`](policies.md#policy-keys) makes approvers compare the fingerprint under manual approval.
 
 `pasejo org revoke DEVICE` removes a device. The server ends the device's sessions, `pasejo org actions` lists a rotation of the keys of every store the device held, and a revoked device never returns: enrolling again creates a new device.
 
 ## Key protection levels
 
-The policy `key_protection` sets the protection every person's device needs before it reads secret values:
+The [policy](policies.md) `key_protection` sets the protection every person's device needs before it reads secret values:
 
 | Level | Devices that meet it |
 |---|---|
@@ -63,7 +63,7 @@ The CLI declares the weakest of its global identities, since any of them opens t
 
 ## Hardware attestation
 
-The server-enforced policy `attestation_required` asks for proof that a person's device keys were generated in secure hardware:
+The [server-enforced policy](policies.md#policies-the-server-enforces) `attestation_required` asks for proof that a person's device keys were generated in secure hardware:
 
 | Value | A person's device enrolls only with |
 |---|---|
@@ -79,7 +79,7 @@ pasejo org policy set --server attestation_required=hardware
 
 The operator can set `attestation_required`, `attestation_boot_keys` and `attestation_max_age_seconds` for every organization in the server's `[policy]` table. The stricter level of the two layers applies, and boot keys listed in either layer are accepted.
 
-The server checks the attestation when a device enrolls and again when its addition to the log arrives. Approving clients check it before signing that addition: `pasejo org approve` refuses a device that falls short, `org actions --run` skips it in automatic approval, and the browser console warns not to approve it. These clients check against the organization's own setting. The server and every client verify chains against anchors bundled with the release: Google's Android Key Attestation roots and revocation list, and Yubico's PIV attestation anchors, all as fetched on 2026-11-29. The anchors and the revocation list age with the binary. A device of a machine user is exempt.
+The server checks the attestation when a device enrolls and again when its addition to the log arrives. Approving clients check it before signing that addition: `pasejo org approve` refuses a device that falls short, `org actions --run` skips it in automatic approval, and the [browser console](console.md#additions-on-the-main-branch) warns not to approve it. These clients check against the organization's own setting. The server and every client verify chains against anchors bundled with the release: Google's Android Key Attestation roots and revocation list, and Yubico's PIV attestation anchors, all as fetched on 2026-11-29. The anchors and the revocation list age with the binary. A device of a machine user is exempt.
 
 Devices that joined before the organization set `attestation_required` keep their access; replace them through `attestation_max_age_seconds` or revoke them.
 

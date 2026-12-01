@@ -56,7 +56,7 @@ The bridge signs in with a projected service-account token whose audience is `pa
 
 ## Approval and access
 
-On its first start the bridge enrolls itself and answers every read with 503 until it is approved. An admin then admits it like any device and grants it the stores it serves:
+On its first start the bridge enrolls itself and answers every read with 503 until it is approved. An admin then admits it like [any device](../organizations/devices.md#fingerprints-and-approval) and grants it the stores it serves:
 
 ```sh
 pasejo org role machine:cluster-1 member
