@@ -1,6 +1,6 @@
 ---
 title: "Android app"
-description: "Read the stores of a pasejo server and edit store files on Android, with autofill in apps and browsers and saving typed logins into store files."
+description: "Read the stores of a pasejo server and edit store files on Android, with autofill in apps and browsers and saving typed logins."
 weight: 2
 ---
 
@@ -8,7 +8,8 @@ The Android app opens the stores of a [pasejo server](../self-hosting/server.md)
 and the store files of the pasejo CLI. It lists stores and entries, reveals
 secrets, shows TOTP codes, and fills logins in apps and browsers through
 Android's autofill framework. Logins typed into apps and browsers can be
-[saved](#saving-logins) into store files. The interface is translated into the same eight
+[saved](#saving-logins) into store files, and with a later release into a
+server's stores as well. The interface is translated into the same eight
 languages as the CLI.
 
 The app needs Android 13 (API 33) or later and a secure lock screen. Its source is
@@ -32,9 +33,10 @@ apksigner verify --print-certs pasejo-<version>.apk
 
 For a server, the app signs in through the system browser and enrolls the phone
 as a device that an admin of the organization
-[approves](../organizations/devices.md#fingerprints-and-approval). A server's stores are
-read-only on the phone, and approving devices from the phone is not implemented
-yet.
+[approves](../organizations/devices.md#fingerprints-and-approval). In release
+2026.12.1070357 a server's stores are read-only on the phone; a later release
+[changes their secrets](#changes-to-a-servers-stores). Approving devices from the
+phone is not implemented yet.
 
 - Secret values are fetched per reveal, so the server records every read.
 - The app verifies every log, index and object against keys pinned on first use,
@@ -44,6 +46,47 @@ yet.
   (`pasejo org settings --offline-reads true`). The phone then keeps each value it
   fetched encrypted to its own age key, and reports reads from that copy on the
   next online unlock.
+
+### Changes to a server's stores
+
+The app adds, edits, renames and removes secrets in a server's store, each change
+a commit of its own that the server holds once the app shows it. Nothing waits on
+the phone to be saved, so the store offers no retry and has no recipients. A
+change needs a `writer` or `admin` grant on the store (see
+[Roles](../organizations/members.md#roles)) and a reachable server.
+
+> Changes to a server's stores are not part of pasejo-android release
+> 2026.12.1070357, the latest release at the time of writing. They arrive with a
+> later release.
+
+Every change builds on the store's index as the phone last fetched it. When
+another device committed since, the change is applied again on the newer index,
+at most three times, unless that device changed, created or removed a secret
+the change touches. The app reads a secret again before every edit, so an older read cannot
+hide a change made in between. When another device changed the secret, nothing is
+written: the form shows the secret's current value and says that nothing was
+saved, or closes when the secret was removed.
+
+The app does not know the person's grant before the first change. A store shows
+as writable until a change is refused for a missing grant; the store then says that the organization grants read access only, and offers no
+changes until the next lock. The app refuses changes, and says why, in these
+cases as well:
+
+- The stores are open from the offline copy, because the server cannot be
+  reached. Changes need the server.
+- The store's keys were rotated since the unlock. The app opens the stores again
+  and keeps the form; saving again writes the change.
+- The phone runs a release older than the organization's
+  [`min_client_version`](../organizations/policies.md#policy-keys).
+- The organization's plan refuses the request: its limit is reached, its
+  subscription lapsed and its stores can only be read, or it is disabled.
+- The store kept changing on other devices while the change was retried, or the
+  server refused the change as too large.
+
+Renaming a secret leaves a one-time password of the same name under the old
+name, in a server's store as in a store file. Autofill attaches a code only to
+the login of the same name, so the rename dialog says that the code no longer
+comes with the renamed login.
 
 ## Store files
 
@@ -114,27 +157,29 @@ own settings as well.
 ### Saving logins
 
 The app saves a login typed into a form with a password field as a secret in a
-[store file](#store-files) on the phone. Stores on a server cannot take saved
-logins yet; saving into them is planned and not implemented.
+[store file](#store-files) on the phone or in a
+[server's store](#changes-to-a-servers-stores).
 
-> Saving logins is on the main branch of pasejo-android and is not part of
-> release 2026.11.29011503, the latest release at the time of writing. It
-> arrives with the first release after it.
+> Saving into store files is part of release 2026.12.1070357. Saving into a
+> server's stores is not, and arrives with a later release.
 
 Android decides when to offer the save. pasejo asks it to offer one once every
 field of the form has left the screen or the screen closes, because many apps
 and sites submit a login without leaving the screen. Accepting the offer opens
 pasejo's save screen, after an unlock when the stores are locked. The screen
 shows the username and the address, suggests the site's domain or the app's
-package name as the secret's name, and lists the store files to save into.
-Nothing is written until you confirm.
+package name as the secret's name, and lists the stores to save into. For an
+app, it also lists the SHA-256 fingerprint of each certificate the app is signed
+with, which the secret will name. Nothing is written until you confirm.
 
-The save screen offers only store files this phone can write. A store file that
+The save screen offers only stores this phone can write. A store file that
 lists a recipient the phone cannot encrypt to is left out, and so is a store
 file that an organization's
 [`file_stores_allowed`](../organizations/policies.md) policy locks, because the
-app does not open it. Without any store file, the app asks you to open or create
-one first.
+app does not open it. A server's stores are left out while they are open from
+the offline copy, and a store whose server refused a change for a missing grant
+is left out until the next lock. Without any store file or server, the app asks
+you to open or create a store file, or to connect to a pasejo server, first.
 
 A new secret holds the password on its first line and these fields after it:
 
@@ -142,7 +187,7 @@ A new secret holds the password on its first line and these fields after it:
 |---|---|
 | `username` | The typed username; left out when the form had none. |
 | `url` | `https://<domain>` in a browser from the list of privileged browsers, `androidapp://<package>` in any other app. |
-| `android-cert` | For an app, the SHA-256 fingerprint of each certificate it is signed with, spelled `AB:CD:…`, one field per certificate. |
+| `android-cert` | For an app, the SHA-256 fingerprint of each certificate it is signed with, one field per certificate: spelled `AB:CD:…` in a store file, and as uppercase hex without colons in a server's store. |
 
 These are the fields the [filling](#filling-logins) above reads, so a saved
 login fills the same site, or the same app signed by the same certificates, and
@@ -152,7 +197,7 @@ showed. pasejo offers no save for a form without a password, for a password that
 spans more than one line, or when it cannot tell which site or app the form
 belongs to.
 
-When the chosen store file already holds a secret of that name, the app asks
+When the chosen store already holds a secret of that name, the app asks
 before changing it. Changing it replaces the first line with the new password,
 writes the new username into the first `username`, `user`, `login` or `email`
 field (or adds a `username` field), and adds the `url` and `android-cert` fields
@@ -164,6 +209,13 @@ elsewhere, the app merges three ways; when the same entries changed on both
 sides, it names the conflicting entries and writes nothing. You can then save
 again, or discard the phone's unsaved changes, which reopens the store from its
 file.
+
+A save into a server's store is one commit, as a
+[change](#changes-to-a-servers-stores) in the app is. When another device
+created or changed the secret meanwhile, nothing is written: the app reads the
+secret again, says so, and asks before changing it when you save again. When the
+store's keys were rotated since the unlock, the app opens the stores again and
+keeps the save screen; saving again writes the login.
 
 The typed password reaches the save screen through the app's memory, never
 through an intent that Android keeps. Only the most recent login waits there,
