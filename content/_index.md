@@ -32,6 +32,9 @@ ever seeing a secret.
   [kurly](/self-hosting/kubernetes/).
 - [Migrations](/migrations/): move from pass, passage or gopass, or export to
   Bitwarden.
+- [Compliance](/compliance/): which controls of ISO/IEC 27001, SOC 2, NIST,
+  BSI, NIS2, DORA and PCI DSS pasejo supports, and what your organisation does
+  itself.
 
 ## Project
 

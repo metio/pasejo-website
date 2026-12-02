@@ -6,6 +6,8 @@ extend-ignore-re = []
 
 [default.extend-words]
 edn = "edn"
+# German requirement titles of the BSI IT-Grundschutz-Kompendium.
+Faktor = "Faktor"
 
 [default.extend-identifiers]
 OTPs = "OTPs"
