@@ -4,8 +4,11 @@
 [default]
 extend-ignore-re = []
 
-[files]
-extend-exclude = ["LICENSES/", "themes/", "static/"]
+[default.extend-words]
+edn = "edn"
 
 [default.extend-identifiers]
 OTPs = "OTPs"
+
+[files]
+extend-exclude = ["LICENSES/", "themes/", "static/"]
