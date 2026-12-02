@@ -22,7 +22,7 @@ pygmentsUseClasses = true
   shortName = "pasejo"
   # The key tip of the pasejo mark, the one node in the project's accent.
   projectAccent = "lilac"
-  mainSections = ["get-started", "installation", "clients", "guides", "commands", "self-hosting", "migrations"]
+  mainSections = ["get-started", "installation", "clients", "guides", "commands", "self-hosting", "migrations", "compliance"]
   author = "metio.wtf"
   # The header's GitHub link and the "Edit this page" and "History" links of
   # every page share this repository, which holds the site's sources. The
@@ -231,3 +231,48 @@ url: https://example.com"""
     name = "To Bitwarden"
     url = "/migrations/migrate-to-bitwarden/"
     weight = 4
+  [[menu.main]]
+    identifier = "compliance"
+    name = "Compliance"
+    url = "/compliance/"
+    weight = 80
+  [[menu.main]]
+    parent = "compliance"
+    name = "ISO/IEC 27001"
+    url = "/compliance/iso-27001/"
+    weight = 1
+  [[menu.main]]
+    parent = "compliance"
+    name = "SOC 2"
+    url = "/compliance/soc-2/"
+    weight = 2
+  [[menu.main]]
+    parent = "compliance"
+    name = "NIST SP 800-53"
+    url = "/compliance/nist-800-53/"
+    weight = 3
+  [[menu.main]]
+    parent = "compliance"
+    name = "BSI IT-Grundschutz and C5"
+    url = "/compliance/bsi/"
+    weight = 4
+  [[menu.main]]
+    parent = "compliance"
+    name = "NIS2"
+    url = "/compliance/nis2/"
+    weight = 5
+  [[menu.main]]
+    parent = "compliance"
+    name = "DORA"
+    url = "/compliance/dora/"
+    weight = 6
+  [[menu.main]]
+    parent = "compliance"
+    name = "PCI DSS"
+    url = "/compliance/pci-dss/"
+    weight = 7
+  [[menu.main]]
+    parent = "compliance"
+    name = "Cryptography"
+    url = "/compliance/cryptography/"
+    weight = 8
