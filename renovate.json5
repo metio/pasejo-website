@@ -2,16 +2,10 @@
 // SPDX-License-Identifier: 0BSD
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "github>metio/renovate-config"
-  ],
-  "git-submodules": {
-    "enabled": true
-  },
   "customManagers": [
     {
-      "description": "The pasejo release whose command pages scripts/pasejo-docs.sh fetches: the release tag and the commit it names, bumped together.",
       "customType": "regex",
+      "description": "The pasejo release whose command pages scripts/pasejo-docs.sh fetches: the release tag and the commit it names, bumped together.",
       "managerFilePatterns": [
         "/^scripts/pasejo-docs\\.sh$/"
       ],
@@ -20,5 +14,11 @@
       ],
       "versioningTemplate": "loose"
     }
-  ]
+  ],
+  "extends": [
+    "github>metio/renovate-config"
+  ],
+  "git-submodules": {
+    "enabled": true
+  }
 }
