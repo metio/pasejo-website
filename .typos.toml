@@ -1,11 +1,13 @@
-# SPDX-FileCopyrightText: The pasejo Authors
+# SPDX-FileCopyrightText: The pasejo-website Authors
 # SPDX-License-Identifier: 0BSD
 
 [default]
 extend-ignore-re = []
 
-[files]
-extend-exclude = ["LICENSES/", "themes/", "static/"]
+[default.extend-words]
+edn = "edn"
 
 [default.extend-identifiers]
-OTPs = "OTPs"
+
+[files]
+extend-exclude = ["LICENSES/"]

@@ -1,9 +1,9 @@
 <!--
-SPDX-FileCopyrightText: The pasejo Authors
+SPDX-FileCopyrightText: The pasejo-website Authors
 SPDX-License-Identifier: 0BSD
 -->
 
-# pasejo.org
+# pasejo-website
 
 The sources of [pasejo.org](https://pasejo.org/), the website of
 [pasejo](https://github.com/metio/pasejo): a Hugo site on the
