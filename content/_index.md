@@ -23,6 +23,9 @@ ever seeing a secret.
   console and the command line, what each can do and where it runs.
 - [Organizations](/organizations/): members and roles, devices and policies of
   an organization on a pasejo server.
+- [Hosted service](/hosted/): pasejo-server run by metio at app.pasejo.org,
+  with passkey sign-up, plans per seat and an export to your own server. Not
+  open yet.
 - [Self-hosting](/self-hosting/): run pasejo-server, serve secrets to
   Kubernetes through External Secrets Operator, and deploy both with
   [kurly](/self-hosting/kubernetes/).
