@@ -8,15 +8,47 @@ The German Federal Office for Information Security (BSI) publishes the IT-Grunds
 
 ## IT-Grundschutz
 
-| Requirement | What pasejo provides | What your organisation does |
-|---|---|---|
-| ORP.4.A2 Einrichtung, Änderung und Entzug von Berechtigungen | Store grants and organization roles as signed log entries, expiring grants, [SCIM provisioning](../organizations/members.md#scim-provisioning), and key rotation after access ends. | Document the authorisation process and run the pending actions. |
-| ORP.4.A4 Aufgabenverteilung und Funktionstrennung | Separate admin, approver and auditor roles, and two-admin approval of role, setting and recovery changes. | Assign the roles and turn on two-admin approval. |
-| ORP.4.A8 Regelung des Passwortgebrauchs | One store for many distinct credentials, [generated passwords](../guides/how-to-add-secret.md#generate-a-secret), and an encrypted place for emergency deposits. | Regulate password use, and assess pasejo against the password-manager sentences described below. |
-| ORP.4.A21 Mehr-Faktor-Authentisierung | Sign-in through your identity provider, a device key that signs every request, and identities on hardware keys through age plugins. | Enforce multi-factor authentication at the identity provider. |
-| ORP.4.A24 Vier-Augen-Prinzip für administrative Tätigkeiten | Two-admin approval (`pasejo org settings --two-admin true`). | Turn it on and keep at least two admins. |
-| CON.1 Kryptokonzept | Client-side encryption with the algorithms listed in [Cryptography](cryptography.md). | Record pasejo's algorithms and key custody in your crypto concept and assess them. |
-| OPS.1.1.5 Protokollierung | The hash-chained [audit trail](../self-hosting/audit.md), its export, and verification by clients. | Collect, protect and evaluate the events. |
+### ORP.4.A2 Einrichtung, Änderung und Entzug von Berechtigungen
+
+**What pasejo provides:** Store grants and organization roles as signed log entries, expiring grants, [SCIM provisioning](../organizations/members.md#scim-provisioning), and key rotation after access ends.
+
+**What your organisation does:** Document the authorisation process and run the pending actions.
+
+### ORP.4.A4 Aufgabenverteilung und Funktionstrennung
+
+**What pasejo provides:** Separate admin, approver and auditor roles, and two-admin approval of role, setting and recovery changes.
+
+**What your organisation does:** Assign the roles and turn on two-admin approval.
+
+### ORP.4.A8 Regelung des Passwortgebrauchs
+
+**What pasejo provides:** One store for many distinct credentials, [generated passwords](../guides/how-to-add-secret.md#generate-a-secret), and an encrypted place for emergency deposits.
+
+**What your organisation does:** Regulate password use, and assess pasejo against the password-manager sentences described below.
+
+### ORP.4.A21 Mehr-Faktor-Authentisierung
+
+**What pasejo provides:** Sign-in through your identity provider, a device key that signs every request, and identities on hardware keys through age plugins.
+
+**What your organisation does:** Enforce multi-factor authentication at the identity provider.
+
+### ORP.4.A24 Vier-Augen-Prinzip für administrative Tätigkeiten
+
+**What pasejo provides:** Two-admin approval (`pasejo org settings --two-admin true`).
+
+**What your organisation does:** Turn it on and keep at least two admins.
+
+### CON.1 Kryptokonzept
+
+**What pasejo provides:** Client-side encryption with the algorithms listed in [Cryptography](cryptography.md).
+
+**What your organisation does:** Record pasejo's algorithms and key custody in your crypto concept and assess them.
+
+### OPS.1.1.5 Protokollierung
+
+**What pasejo provides:** The hash-chained [audit trail](../self-hosting/audit.md), its export, and verification by clients.
+
+**What your organisation does:** Collect, protect and evaluate the events.
 
 ### Password managers under ORP.4.A8
 
