@@ -22,3 +22,5 @@ WantedBy=default.target
 ```
 
 Adjust the path to `pasejo` to the one used on your system. See `pasejo hook run --help` for all available options.
+
+To hand a secret to a systemd service without the service running pasejo itself, see [Serve secrets to systemd units as credentials](how-to-serve-secrets-to-systemd-units.md).
