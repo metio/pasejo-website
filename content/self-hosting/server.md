@@ -55,6 +55,8 @@ The other tables are optional:
 | `[break_glass]` | `enabled` and the `networks` the [break-glass account](operations.md#break-glass-account) may sign in from (loopback by default) |
 | `[audit]` | [Checkpoint cadence](audit.md#checkpoints), [`retention_days`](audit.md#retention), a [copy of every event on stdout](audit.md#export-to-stdout), and a [signed webhook](audit.md#webhook) |
 | `[orgs]` | [Who may create organizations](../organizations/members.md#organization-creation): `anyone`, `nobody` or the `listed` `creators` |
+| `[plans]` | [Plan limits](plans.md#plan-catalog) for seats, devices, stores and storage, the plan new organizations get, and what happens to [lapsed organizations](plans.md#subscription-status) |
+| `[billing]` | [Paddle Billing](plans.md#paddle-billing) notifications that set organizations' plans from their subscriptions |
 | `[limits]` | [Sign-in attempts per minute and request body sizes](operations.md#limits) |
 | `[apps]` | `redirect_uris` the Android and iOS apps may return to after signing in (`wtf.metio.pasejo:/auth` by default) |
 | `[policy]` | [Organization policies](../organizations/policies.md) every organization on this server is held to, such as `key_protection = "verified"` or `device_approval = "manual"` |
