@@ -38,12 +38,12 @@ An open organization shows its name, a warning when it approves devices automati
 | Teams | Every team and its members |
 | Devices | Every device with label, user, kind (`age` for CLI and app devices, "Browser" for consoles), state (active or revoked) and device fingerprint |
 | Stores | One card per store with its key epoch, the number of secrets and one-time passwords, and its grants, including team grants and their expiry dates |
-| Policies | The organization's [policies](policies.md) in force, who set each one, and the history of policy changes (on the main branch, see below) |
+| Policies | The organization's [policies](policies.md) in force, who set each one, and the history of policy changes |
 | Pending actions | Changes the server found necessary, and changes waiting for a second admin's signature |
 | Access reviews | Open and completed access reviews, with a decision per grant |
 | Audit log | The organization's audit events after the console verified them |
 
-The member and device lists come from the verified membership log. Store names appear only for stores whose names key reached this browser; other stores show their identifier and the note "This browser holds no key for this store's names".
+The member and device lists come from the verified membership log. Store names appear only for stores whose names key reached this browser; other stores show their identifier and the note "This browser holds no key for this store's names". With `unlock_max_seconds` set, the console drops the store names once they have been shown for that long; **Show store names** unwraps them again with the browser's key.
 
 ### Stores and rotation lists
 
@@ -57,7 +57,13 @@ The server computes the changes a membership or grant implies and lists each one
 - **Run** adding a member who signed in or was provisioned, removing a deprovisioned member, synchronizing a team, revoking an expired grant or a grant an access review revoked, and co-signing an audit checkpoint.
 - Rotating a store's keys and giving new devices a store's keys need the store's data keys. The console marks those actions "Needs the store's keys" and leaves them to `pasejo org actions --run` on a device with full keys.
 
+When the organization requires attested device keys through the [`attestation_required`](devices.md#hardware-attestation) policy, the console verifies the attestation in a device's record before it signs the approval, and refuses a device whose attestation is missing, does not verify, names other keys, keeps its keys outside secure hardware or reports an operating system the organization does not accept.
+
 When a change needs a second admin, running it creates a proposal. Proposals appear under "Changes awaiting a second admin", where another admin signs them with **Co-sign**.
+
+### Policies
+
+The **Policies** tab lists every policy key with its value and source: the default, a log entry with its sequence number, author and date, or the server's operator. Server-wide settings the server enforces alone are listed as such. When the log holds a policy the console does not know, a warning says that pasejo clients release no values until they are updated or the policy is removed.
 
 ### Access reviews
 
@@ -66,14 +72,6 @@ The console lists the reviews you may see: admins and auditors see all of them, 
 ### Audit log
 
 **Load and verify** fetches the organization's audit events and checkpoints, checks the hash chain, the checkpoints against the pinned checkpoint key and the auditors' co-signatures as [`pasejo audit verify`](../self-hosting/audit.md#verification) does, and reports how many of each it verified before listing the events. While offline reads are or were allowed, the tab names those periods, because reads from offline copies appear in the log only as far as devices reported them. Only admins and auditors can read the audit log; other members see "Only admins and auditors read the audit log".
-
-## Additions on the main branch
-
-The following parts of the console are on pasejo's main branch and arrive with the first release after 2026.11.26:
-
-- The **Policies** tab. It lists every policy key with its value and source: the default, a log entry with its sequence number, author and date, or the server's operator. Server-wide settings the server enforces alone are listed as such. When the log holds a policy the console does not know, a warning says that pasejo clients release no values until they are updated or the policy is removed.
-- Attestation checks before approval. When the organization requires attested device keys through the [`attestation_required`](devices.md#hardware-attestation) policy, the console verifies the attestation in a device's record before it signs the approval, and refuses a device whose attestation is missing, does not verify, names other keys, keeps its keys outside secure hardware or reports an operating system the organization does not accept.
-- Hidden store names after the unlock period. With `unlock_max_seconds` set, the console drops the store names once they have been shown for that long; **Show store names** unwraps them again with the browser's key.
 
 ## Break-glass access
 

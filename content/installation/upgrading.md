@@ -8,7 +8,7 @@ pasejo releases on Thursdays, and its version is the date of the release run
 (`2026.11.26`). Most releases need nothing beyond replacing the binaries. The
 releases below change something you have to act on.
 
-## 2026.12.3
+## 2026.12.4
 
 The browser host speaks protocol version 3, which adds the `policy_forbidden` error
 the host answers when an [organization policy](../organizations/policies.md) refuses a request. A copy of the

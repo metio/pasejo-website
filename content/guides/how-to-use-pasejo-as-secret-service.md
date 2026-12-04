@@ -4,7 +4,7 @@ description: "Keep the passwords of desktop applications in a pasejo store inste
 weight: 14
 ---
 
-`pasejo secret-service` serves store files to desktop applications as the [freedesktop Secret Service](https://specifications.freedesktop.org/secret-service/), the D-Bus interface that GNOME Keyring and KWallet implement and that libsecret, `secret-tool`, Python's `secretstorage`, Chromium, Evolution and many other programs use to keep passwords. Their passwords then live in an age-encrypted store that you sync, back up and share like any other. The service runs on Linux only, and arrived with release 2026.12.4; its command reference is [`pasejo secret-service`](https://github.com/metio/pasejo/blob/2026.12.4/docs/commands/pasejo-cmd-secret-service.md) in that release.
+`pasejo secret-service` serves store files to desktop applications as the [freedesktop Secret Service](https://specifications.freedesktop.org/secret-service/), the D-Bus interface that GNOME Keyring and KWallet implement and that libsecret, `secret-tool`, Python's `secretstorage`, Chromium, Evolution and many other programs use to keep passwords. Their passwords then live in an age-encrypted store that you sync, back up and share like any other. The service runs on Linux only; its command reference is [`pasejo secret-service`](https://github.com/metio/pasejo/blob/main/docs/commands/pasejo-cmd-secret-service.md).
 
 Every program running as your user can read every item of an unlocked collection over D-Bus, as with GNOME Keyring. Export a dedicated store that holds only application passwords, and keep stores with anything more valuable out of the configuration.
 
@@ -39,7 +39,7 @@ Every listed store becomes one collection, labelled with `label` or the store's 
 
 Items created through the Secret Service get names such as `org.gnome.Evolution/mail-3f9a1c`, built from the application's schema, its label and a random suffix, below the collection's prefix. Their labels, attributes and content types are kept in the store, encrypted with it, and `pasejo secret show` reads their values like any other secret. Secrets written with `pasejo secret add` appear as items labelled with their name. Writes take the store lock like every other pasejo command, so the service and the CLI never overwrite each other's changes.
 
-A store that holds items created by the Secret Service is written in store format 2. pasejo releases before 2026.12.4 refuse to read such a store, so update pasejo on every machine that shares it before applications write to it.
+A store that holds items created by the Secret Service is written in store format 2. pasejo releases that predate store format 2 refuse to read such a store, so update pasejo on every machine that shares it before applications write to it.
 
 ## Unlocking and locking
 
@@ -72,7 +72,7 @@ lock_on_screen_lock = false
 
 The cost is what such an identity exposes to other processes. A same-user program can read every item of the store whenever the key is plugged in, and nothing tells you at that moment: with no touch and no PIN, locking the collection does not stop it either, because a search or an `Unlock` call from that program unlocks the collection again without any dialog. Use such an identity only for a low-security store whose contents you would accept every program of your user reading. Keep valuable stores on an identity with the touch policy `always` and the default settings, so every unlock after an idle period, a screen lock or sleep needs a touch. [Use YubiKeys](how-to-use-yubikeys.md) describes the touch and PIN policies, and the release log below is the record of which process read what.
 
-From the first release after 2026.12.4, a new store takes a classic recipient such as an `age1yubikey1…` recipient only with `pasejo recipient add --allow-classic`. age-plugin-yubikey 0.6.0 and later generate post-quantum `age1tagpq1…` recipients, which need no flag.
+A store that holds no classic recipient yet takes one, such as an `age1yubikey1…` recipient, only with `pasejo recipient add --allow-classic`. age-plugin-yubikey 0.6.0 and later generate post-quantum `age1tagpq1…` recipients, which need no flag.
 
 ## Starting the service
 

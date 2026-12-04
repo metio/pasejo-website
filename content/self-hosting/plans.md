@@ -6,8 +6,7 @@ weight: 6
 
 Without a `[plans]` table every organization on a server is unlimited. With one, the server holds each organization that has a plan record to the limits of its plan and to the status of its subscription. An operator sets plan records with `pasejo-server plan set`, or the server derives them from Paddle Billing notifications once `[billing.paddle]` is configured. An organization without a plan record stays unlimited, so adding `[plans]` to a running server changes nothing for existing organizations until they get a record.
 
-> [!NOTE]
-> Release 2026.12.4 carries the `[plans]` table with `default`, `orgs_per_account`, `delete_lapsed` and `catalog`, and the commands `plan set` and `plan list`. The `lapsed_replacements_per_day` key, the `[billing]` table and `plan attach` are on pasejo's main branch and arrive with the first release after 2026.12.4. The server refuses to start with a key or table it does not know.
+The server refuses to start with a key or table it does not know, so a server of a release that predates a key described here does not start with that key in its configuration.
 
 ## Plan catalog
 

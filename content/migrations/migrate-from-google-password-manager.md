@@ -10,10 +10,6 @@ on the phone, and writes a store file as a CSV file in Google's format for the
 way back. Both work only with store files; stores on a pasejo server are offered
 for neither.
 
-> The move from Google Password Manager is not part of pasejo-android release
-> 2026.12.1070357, the latest release at the time of writing. It arrives with a
-> later release.
-
 ## Starting the import
 
 On a phone with no store file that is not signed in to a server, the welcome

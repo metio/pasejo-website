@@ -21,7 +21,7 @@ pasejo server. Its main features:
   [browser extension](browser-extension.md);
 - `pasejo secret-service`, which serves stores to desktop applications as the
   freedesktop [Secret Service](../guides/how-to-use-pasejo-as-secret-service.md)
-  on Linux, from release 2026.12.4;
+  on Linux;
 - sign-in to a [pasejo server](../self-hosting/server.md) and the
   [organizations](../organizations/_index.md) on it.
 

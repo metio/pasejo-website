@@ -64,8 +64,7 @@ The other tables are optional:
 
 The `[policy]` table takes the keys of `pasejo org policy set` plus `offline_reads` and `device_approval`. The server refuses to start with a key or value it does not know, publishes the table in `GET /v1/server` so clients merge it into every organization's policy, and refuses organization changes that would set a looser value. It enforces `key_protection` when devices enroll and `min_client_version` on every request from a pasejo client. [Policy layers](../organizations/policies.md#policy-layers) describes how the table combines with the organization's own policies and a computer's policy file.
 
-> [!NOTE]
-> The `[policy]` table is on pasejo's main branch and is not part of release 2026.11.26. It arrives with the first release after it; the 2026.11.26 server refuses to start with a configuration that contains the table, because it rejects keys it does not know.
+A server of a release that predates the `[policy]` table refuses to start with a configuration that contains it, because it rejects keys it does not know.
 
 ## Run the container
 
