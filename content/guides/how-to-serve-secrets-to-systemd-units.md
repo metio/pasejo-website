@@ -4,7 +4,7 @@ description: "Hand a secret to a systemd service through LoadCredential= so the 
 weight: 12
 ---
 
-`pasejo systemd-credential serve` hands secrets to systemd services as [credentials](https://systemd.io/CREDENTIALS/). A service names a pasejo socket in `LoadCredential=`, its service manager fetches the secret when the service starts, and the service reads it as a file in its credentials directory. The service needs no identity, no store and no pasejo binary of its own. A socket unit starts one `serve` instance per request, and `serve` answers only units and credentials listed in the configuration, after asking the kernel which unit the requesting process really runs in. A refused request makes the service fail to start. The command runs on Linux only and arrived with release 2026.12.4; its command reference is [`pasejo systemd-credential`](https://github.com/metio/pasejo/blob/2026.12.4/docs/commands/pasejo-cmd-systemd-credential.md) in that release.
+`pasejo systemd-credential serve` hands secrets to systemd services as [credentials](https://systemd.io/CREDENTIALS/). A service names a pasejo socket in `LoadCredential=`, its service manager fetches the secret when the service starts, and the service reads it as a file in its credentials directory. The service needs no identity, no store and no pasejo binary of its own. A socket unit starts one `serve` instance per request, and `serve` answers only units and credentials listed in the configuration, after asking the kernel which unit the requesting process really runs in. A refused request makes the service fail to start. The command runs on Linux only; its command reference is [`pasejo systemd-credential`](https://github.com/metio/pasejo/blob/main/docs/commands/pasejo-cmd-systemd-credential.md).
 
 The checks keep one service from loading another service's credentials. They do not protect a secret from an unsandboxed process running as the same user, as [the threat model](#threat-model) below explains.
 
@@ -19,7 +19,7 @@ On other operating systems the subcommand exists, but it exits with the error "s
 
 ## The socket and the serve unit
 
-`serve` answers one connection, which it receives on standard input. Run it from a socket unit with `Accept=yes`, so that every connection starts one instance of a template service with `StandardInput=socket`. pasejo's repository carries such a pair for a user's service manager, [`pasejo-credentials.socket`](https://github.com/metio/pasejo/blob/2026.12.4/dev/systemd/pasejo-credentials.socket) and [`pasejo-credentials@.service`](https://github.com/metio/pasejo/blob/2026.12.4/dev/systemd/pasejo-credentials@.service). The socket unit listens below the user's runtime directory:
+`serve` answers one connection, which it receives on standard input. Run it from a socket unit with `Accept=yes`, so that every connection starts one instance of a template service with `StandardInput=socket`. pasejo's repository carries such a pair for a user's service manager, [`pasejo-credentials.socket`](https://github.com/metio/pasejo/blob/main/dev/systemd/pasejo-credentials.socket) and [`pasejo-credentials@.service`](https://github.com/metio/pasejo/blob/main/dev/systemd/pasejo-credentials@.service). The socket unit listens below the user's runtime directory:
 
 ```ini
 [Unit]
