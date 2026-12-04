@@ -6,9 +6,6 @@ weight: 2
 
 Organization policies restrict what devices may do with the secrets of an organization's remote stores: copying to the clipboard, printing, exporting, using file stores, how old a client may be and how well a device must protect its keys. Admins set them in the organization's signed membership log, every pasejo client enforces them before it releases a value, and the server enforces the policies that need no client's cooperation. File stores belong to no organization, so the policies never restrict what you do with a file store's secrets; `file_stores_allowed` only decides whether an installation that holds an organization's remote stores may use file stores at all.
 
-> [!NOTE]
-> Organization policies are on the main branch of pasejo and are not part of release 2026.11.26. They arrive with the first release after it, and the [pasejo org](../commands/pasejo-cmd-org.md) command page on this site describes them once it shows that release.
-
 ## Policy keys
 
 Each key has a default that restricts nothing. A key an organization leaves unset keeps that default.
@@ -82,7 +79,7 @@ The device layer never loosens the organization's policy. Keys it does not know 
 
 ## Reviewing policies
 
-`pasejo org policy show` prints the value of every key in force with its source: the log entry that set it, this computer, the server's operator, or the default. `pasejo org policy history` lists every change with its signers and whether it tightened or loosened each key. The [browser console](console.md#additions-on-the-main-branch) shows the same table and changes for the organization it administers.
+`pasejo org policy show` prints the value of every key in force with its source: the log entry that set it, this computer, the server's operator, or the default. `pasejo org policy history` lists every change with its signers and whether it tightened or loosened each key. The [browser console](console.md#policies) shows the same table and changes for the organization it administers.
 
 A refusal names the policy that forbids the action and who set it. The browser extension names the policy behind a refused request.
 

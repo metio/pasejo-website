@@ -8,8 +8,8 @@ The Android app opens the stores of a [pasejo server](../self-hosting/server.md)
 and the store files of the pasejo CLI. It lists stores and entries, reveals
 secrets, shows TOTP codes, and fills logins in apps and browsers through
 Android's autofill framework. Logins typed into apps and browsers can be
-[saved](#saving-logins) into store files, and with a later release into a
-server's stores as well. The interface is translated into the same eight
+[saved](#saving-logins) into store files and into a server's stores. The
+interface is translated into the same eight
 languages as the CLI.
 
 The app needs Android 13 (API 33) or later and a secure lock screen. Its source is
@@ -33,10 +33,10 @@ apksigner verify --print-certs pasejo-<version>.apk
 
 For a server, the app signs in through the system browser and enrolls the phone
 as a device that an admin of the organization
-[approves](../organizations/devices.md#fingerprints-and-approval). In release
-2026.12.1070357 a server's stores are read-only on the phone; a later release
-[changes their secrets](#changes-to-a-servers-stores). Approving devices from the
-phone is not implemented yet.
+[approves](../organizations/devices.md#fingerprints-and-approval). The app
+[changes the secrets](#changes-to-a-servers-stores) of a server's stores. It does
+not approve other devices; approvers do that with the CLI or the
+[console](../organizations/console.md).
 
 - Secret values are fetched per reveal, so the server records every read.
 - The app verifies every log, index and object against keys pinned on first use,
@@ -54,10 +54,6 @@ a commit of its own that the server holds once the app shows it. Nothing waits o
 the phone to be saved, so the store offers no retry and has no recipients. A
 change needs a `writer` or `admin` grant on the store (see
 [Roles](../organizations/members.md#roles)) and a reachable server.
-
-> Changes to a server's stores are not part of pasejo-android release
-> 2026.12.1070357, the latest release at the time of writing. They arrive with a
-> later release.
 
 Every change builds on the store's index as the phone last fetched it. When
 another device committed since, the change is applied again on the newer index,
@@ -119,8 +115,7 @@ one the Git host publishes. The store file must already exist on the branch.
 The app imports the CSV file that Google Password Manager exports into a store
 file, and writes a store file back as a CSV file in Google's format.
 [Migrate from Google Password Manager](../migrations/migrate-from-google-password-manager.md)
-describes both, including what the import leaves out. Neither is part of release
-2026.12.1070357, the latest release at the time of writing.
+describes both, including what the import leaves out.
 
 ## Keys and unlocking
 
@@ -160,9 +155,6 @@ own settings as well.
 The app saves a login typed into a form with a password field as a secret in a
 [store file](#store-files) on the phone or in a
 [server's store](#changes-to-a-servers-stores).
-
-> Saving into store files is part of release 2026.12.1070357. Saving into a
-> server's stores is not, and arrives with a later release.
 
 Android decides when to offer the save. pasejo asks it to offer one once every
 field of the form has left the screen or the screen closes, because many apps
@@ -269,8 +261,9 @@ file belongs to no organization, so the app applies `max_unlock_seconds`,
 `allow_copy` and `clipboard_clear_seconds` to it directly and ignores the rest.
 
 The app compares `min_client_version` with the version of the pasejo core it is
-built with, not with its own release number. The core inside release
-2026.12.1070357 reports `1.0.0`, older than every release, so in that release
-any `min_client_version`, from managed configuration or from the organization,
-makes the app refuse every value of the organization's stores and show that
-the organization requires a newer release.
+built with, not with its own release number. A release sets the core's version
+to the day of the release, `YYYY.M.D`. A build from source that skips this
+step reports `1.0.0`, older than every release, so any `min_client_version`,
+from managed configuration or from the organization, makes that build refuse
+every value of the organization's stores and show that the organization
+requires a newer release.

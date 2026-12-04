@@ -12,8 +12,8 @@ sent over the network, and the extension collects no data. Its source is
 
 ## Install
 
-The extension has no release and no add-on store listing yet. Build it from
-source; `package.sh` needs only a POSIX shell, the usual file utilities and
+The extension is not listed in any add-on store and has no published release.
+Build it from source; `package.sh` needs only a POSIX shell, the usual file utilities and
 Info-ZIP `zip`:
 
 ```shell
@@ -51,14 +51,16 @@ pasejo browser install-manifest --browser firefox \
   --env "PINENTRY_PROGRAM=/usr/bin/pinentry-gnome3"
 ```
 
-`install-manifest` supports Linux, macOS and Windows. The Windows path has been
-compiled but not yet exercised on a real Windows machine. Safari is not supported.
+`install-manifest` supports Linux, macOS and Windows. CI compiles and tests the
+Windows path on Windows, but nobody has driven a real browser through the host
+on Windows. Safari is not supported.
 
 The extension and the host agree on a protocol version and refuse to work with
-each other when they differ. pasejo 2026.11.19 and 2026.11.26 speak version 2;
-the extension built from the current `main` accepts versions 2 and 3. See
-[Upgrading](../installation/upgrading.md) before you move to a release that speaks
-version 3.
+each other when they differ. The host speaks version 3, and the extension
+accepts versions 2 and 3, so it also works with the hosts of older pasejo
+releases, which speak version 2. A copy of the extension built before commit
+[`27dc9a2`](https://github.com/metio/pasejo-web-extension/commit/27dc9a2)
+accepts only version 2; see [Upgrading](../installation/upgrading.md).
 
 ## Filling a credential
 

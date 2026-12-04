@@ -10,7 +10,7 @@ Nothing here is legal advice, and none of it replaces your auditor's or lawyer's
 
 ## Scope
 
-Every feature cited for a control is part of pasejo release 2026.11.26, the release the [command pages](../commands/_index.md) show. Organization policies are on pasejo's main branch only; see [Features on the main branch](#features-on-the-main-branch).
+Every feature cited for a control is part of pasejo's main branch. [Organization policies](#organization-policies) add further technical controls.
 
 pasejo relies on the age crate, which is itself in beta, and is therefore not intended for production use. An organisation that relies on pasejo for a control has to weigh that in its own risk assessment.
 
@@ -44,6 +44,6 @@ Every framework above asks for the following, and pasejo does none of it for you
 - **Protect devices and identities.** Decide whether identities have to be passphrase-protected or kept on hardware keys, compare device fingerprints before approving, and revoke lost devices.
 - **Write the policies and keep the records.** Access control policy, cryptography policy, risk assessment, training and the evidence an auditor asks for are documents and processes of your organisation.
 
-## Features on the main branch
+## Organization policies
 
-Organization [policies](../organizations/policies.md) are on pasejo's main branch and are not part of release 2026.11.26. Once released, they add technical controls several frameworks ask for: `clipboard_allowed`, `export_allowed` and `stdout_reveal_allowed` restrict how values leave a device, `key_protection` and hardware [attestation](../organizations/devices.md#hardware-attestation) require device keys in secure hardware, `allowed_networks` restricts where an organization may be reached from, and `min_client_version` keeps outdated clients from releasing values.
+Organization [policies](../organizations/policies.md) add technical controls several frameworks ask for: `clipboard_allowed`, `export_allowed` and `stdout_reveal_allowed` restrict how values leave a device, `key_protection` and hardware [attestation](../organizations/devices.md#hardware-attestation) require device keys in secure hardware, `allowed_networks` restricts where an organization may be reached from, and `min_client_version` keeps outdated clients from releasing values.

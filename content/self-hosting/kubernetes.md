@@ -9,7 +9,7 @@ weight: 3
 `workloads/pasejo/bridge.libsonnet` for the
 [External Secrets bridge](external-secrets.md). Both run the signed upstream
 images (`ghcr.io/metio/pasejo-server` and `ghcr.io/metio/pasejo-bridge`, pinned by
-tag and digest, 2026.11.26 at the time of writing) as uid 65532 with a read-only
+tag and digest) as uid 65532 with a read-only
 root filesystem. kurly writes no Secret for either; you create the Secrets they
 read. The kurly README describes how to import its library and render a
 workload.

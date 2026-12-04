@@ -6,9 +6,6 @@ weight: 3
 
 Every device in an organization holds two keys: a signing key that authenticates it to the server and signs its entries in the membership log, and an agreement key that store keys are wrapped to. Admins decide which devices receive store keys by approving and revoking devices, and can require that the keys are protected by a passphrase or secure hardware and that the hardware proves it with an attestation. Approvers may approve devices as well, and members their own; see [Members and roles](members.md#roles).
 
-> [!NOTE]
-> Device enrollment, fingerprints, approval and revocation are part of pasejo 2026.11.26. Key protection levels, the protection a device declares, hardware attestation and `attestation_max_age_seconds` are on pasejo's main branch and arrive with the first release after 2026.11.26. The [command pages](../commands/_index.md) show 2026.11.26 and do not list them yet.
-
 ## Device keys
 
 | Client | Signing key | Agreement key |
@@ -55,7 +52,7 @@ Each device declares how it protects its keys when `org create` or `org join` en
 | `hardware` | the CLI when every global identity is an age plugin identity; the Android hardware tier |
 | `passphrase` | the CLI when its weakest global identity is passphrase-protected |
 | `sealed` | the Android sealed tier |
-| `file` | the CLI with an unprotected identity file or without a global identity; any device enrolled by an older release |
+| `file` | the CLI with an unprotected identity file or without a global identity; any device enrolled by a release that predates protection levels |
 | `browser` | the browser console |
 | `machine` | devices of machine users; the server refuses this declaration for a person's device |
 
@@ -79,7 +76,7 @@ pasejo org policy set --server attestation_required=hardware
 
 The operator can set `attestation_required`, `attestation_boot_keys` and `attestation_max_age_seconds` for every organization in the server's `[policy]` table. The stricter level of the two layers applies, and boot keys listed in either layer are accepted.
 
-The server checks the attestation when a device enrolls and again when its addition to the log arrives. Approving clients check it before signing that addition: `pasejo org approve` refuses a device that falls short, `org actions --run` skips it in automatic approval, and the [browser console](console.md#additions-on-the-main-branch) warns not to approve it. These clients check against the organization's own setting. The server and every client verify chains against anchors bundled with the release: Google's Android Key Attestation roots and revocation list, and Yubico's PIV attestation anchors, all as fetched on 2026-11-29. The anchors and the revocation list age with the binary. A device of a machine user is exempt.
+The server checks the attestation when a device enrolls and again when its addition to the log arrives. Approving clients check it before signing that addition: `pasejo org approve` refuses a device that falls short, `org actions --run` skips it in automatic approval, and the [browser console](console.md#pending-actions) warns not to approve it. These clients check against the organization's own setting. The server and every client verify chains against anchors bundled with the release: Google's Android Key Attestation roots and revocation list, and Yubico's PIV attestation anchors, all as fetched on 2026-11-29. The anchors and the revocation list age with the binary. A device of a machine user is exempt.
 
 Devices that joined before the organization set `attestation_required` keep their access; replace them through `attestation_max_age_seconds` or revoke them.
 

@@ -55,7 +55,7 @@ People sign in from a device registered earlier:
 pasejo server login https://pasejo.example.com --emergency
 ```
 
-The CLI checks that the server still signs with the checkpoint key pinned at registration before it signs in. An emergency session lasts at most one hour and never past the window's end; sign in again for more time while the window stays open. Each emergency sign-in counts against the sign-in rate limit and is audited, and a sign-in while the window is closed is audited as refused. On pasejo's main branch, arriving with the first release after 2026.11.26, emergency sign-ins also honour an organization's [allowed networks](../organizations/policies.md#policies-the-server-enforces).
+The CLI checks that the server still signs with the checkpoint key pinned at registration before it signs in. An emergency session lasts at most one hour and never past the window's end; sign in again for more time while the window stays open. Each emergency sign-in counts against the sign-in rate limit and is audited, and a sign-in while the window is closed is audited as refused. Emergency sign-ins also honour an organization's [allowed networks](../organizations/policies.md#policies-the-server-enforces).
 
 ## Several replicas
 

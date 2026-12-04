@@ -6,8 +6,6 @@ weight: 4
 
 A machine signs in to pasejo-server with a workload token: a JWT that a platform issues to the machine, such as a Kubernetes service-account token, a GitHub Actions OIDC token or a cloud instance's identity token. The server verifies the token against an issuer it is configured to trust and maps the token's subject to a machine user, so a machine needs no account at your identity provider and no stored password. The pasejo CLI and pasejo-bridge read the token either from a file or from the output of a command, and fetch a new one whenever their session expires.
 
-The command source, `--workload-token-command` of `pasejo server login` and `workload_token_command` of pasejo-bridge, is not part of release 2026.11.26 and is expected in the next release. The file source works in 2026.11.26.
-
 ## Issuers on the server
 
 Each `[[workload]]` table of the server's configuration trusts one issuer. The server picks the table whose `issuer` equals the token's `iss` claim, checks the signature against the issuer's keys, requires the claims `iss`, `aud`, `sub` and `exp`, and checks that `aud` matches `audience` (`pasejo-server` unless set). The first rule whose `subject` matches the token's `sub` names the machine user; a `subject` ending in `*` matches every subject with that prefix. A token without a matching rule is refused and recorded in the audit trail.

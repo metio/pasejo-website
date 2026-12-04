@@ -59,5 +59,3 @@ pasejo secret generate --length 42 --clip some-secret
 ```
 
 `--clip` also works with `--inplace`, which overwrites only the password of an existing secret. For a remote store, the organization's policy must allow copies, and its `clipboard_clear_seconds` caps the timeout.
-
-> `secret generate --clip` is on pasejo's main branch and is not part of release 2026.11.26. It arrives with the first release after it.
