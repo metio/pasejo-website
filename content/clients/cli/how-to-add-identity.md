@@ -2,9 +2,11 @@
 title: "Add identities"
 description: "Add an identity to one store or to every store."
 weight: 4
+aliases:
+  - /guides/how-to-add-identity/
 ---
 
-You can add identities to a single store or make an identity available to all stores in your configuration. You can add an identity using the [pasejo identity add](../commands/pasejo-cmd-identity.md) command
+You can add identities to a single store or make an identity available to all stores in your configuration. You can add an identity using the [pasejo identity add](../../commands/pasejo-cmd-identity.md) command
 
 ## Add an identity to a store
 

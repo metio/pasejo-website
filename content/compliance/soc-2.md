@@ -20,7 +20,7 @@ A SOC 2 report is a CPA firm's attestation on a service organisation's system an
 
 ## CC6.3 Role-based access and least privilege
 
-**What pasejo provides:** Organization [roles](../organizations/members.md#roles), per-store grants, expiring grants, [access reviews](../organizations/console.md#access-reviews), and two-admin approval of role and setting changes. Auditors see store and secret names without values.
+**What pasejo provides:** Organization [roles](../organizations/members.md#roles), per-store grants, expiring grants, [access reviews](../clients/console.md#access-reviews), and two-admin approval of role and setting changes. Auditors see store and secret names without values.
 
 **What your organisation does:** Define roles, review access on schedule, and act on the reviews.
 

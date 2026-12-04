@@ -2,9 +2,11 @@
 title: "Add a store"
 description: "Register a store and make it the default."
 weight: 1
+aliases:
+  - /guides/how-to-add-store/
 ---
 
-Adding a store is the first step to using pasejo. A store is a collection of secrets, one-time passwords, and recipients that can be shared with other users. You can add a store using the [pasejo store add](../commands/pasejo-cmd-store.md) command.
+Adding a store is the first step to using pasejo. A store is a collection of secrets, one-time passwords, and recipients that can be shared with other users. You can add a store using the [pasejo store add](../../commands/pasejo-cmd-store.md) command.
 
 ## Register the store
 

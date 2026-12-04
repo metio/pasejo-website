@@ -8,7 +8,7 @@ PCI DSS applies to entities that store, process or transmit payment card data, a
 
 ## 7.2.4 Review of user accounts and access privileges at least once every six months
 
-**What pasejo provides:** [Access reviews](../organizations/console.md#access-reviews) with due dates and a decision per grant, and grants that expire at a set day.
+**What pasejo provides:** [Access reviews](../clients/console.md#access-reviews) with due dates and a decision per grant, and grants that expire at a set day.
 
 **What your organisation does:** Open reviews at least every six months, record management's acknowledgement, and run the revoke actions.
 

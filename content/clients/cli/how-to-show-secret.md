@@ -2,6 +2,8 @@
 title: "Show secrets"
 description: "Print a secret, one of its lines or a QR code, or copy it to the clipboard."
 weight: 8
+aliases:
+  - /guides/how-to-show-secret/
 ---
 
 To show a secret, you can use the `pasejo secret show` command followed by the name of the secret. For example, to show a secret named `my-secret`, you would run:

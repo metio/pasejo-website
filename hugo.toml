@@ -93,104 +93,144 @@ url: https://example.com"""
     weight = 30
   [[menu.main]]
     parent = "clients"
-    name = "Command line"
-    url = "/clients/cli/"
-    weight = 1
-  [[menu.main]]
-    parent = "clients"
     name = "Android app"
     url = "/clients/android/"
-    weight = 2
+    weight = 1
   [[menu.main]]
     parent = "clients"
     name = "Browser extension"
     url = "/clients/browser-extension/"
+    weight = 2
+  [[menu.main]]
+    parent = "clients"
+    name = "Browser console"
+    url = "/clients/console/"
     weight = 3
+  [[menu.main]]
+    parent = "clients"
+    name = "Command line"
+    url = "/clients/cli/"
+    weight = 4
   [[menu.main]]
     parent = "clients"
     name = "fnox plugin"
     url = "/clients/fnox-plugin/"
+    weight = 5
+  [[menu.main]]
+    identifier = "cli"
+    name = "Command line"
+    url = "/clients/cli/"
+    weight = 40
+  [[menu.main]]
+    parent = "cli"
+    name = "Add a store"
+    url = "/clients/cli/how-to-add-store/"
+    weight = 1
+  [[menu.main]]
+    parent = "cli"
+    name = "Create age identities"
+    url = "/clients/cli/how-to-create-age-identity/"
+    weight = 2
+  [[menu.main]]
+    parent = "cli"
+    name = "Create age recipients"
+    url = "/clients/cli/how-to-create-age-recipient/"
+    weight = 3
+  [[menu.main]]
+    parent = "cli"
+    name = "Add identities"
+    url = "/clients/cli/how-to-add-identity/"
     weight = 4
+  [[menu.main]]
+    parent = "cli"
+    name = "Add recipients"
+    url = "/clients/cli/how-to-add-recipient/"
+    weight = 5
+  [[menu.main]]
+    parent = "cli"
+    name = "Add secrets"
+    url = "/clients/cli/how-to-add-secret/"
+    weight = 6
+  [[menu.main]]
+    parent = "cli"
+    name = "Add one-time passwords"
+    url = "/clients/cli/how-to-add-otp/"
+    weight = 7
+  [[menu.main]]
+    parent = "cli"
+    name = "Show secrets"
+    url = "/clients/cli/how-to-show-secret/"
+    weight = 8
+  [[menu.main]]
+    parent = "cli"
+    name = "Enable shell completions"
+    url = "/clients/cli/how-to-enable-shell-completions/"
+    weight = 9
   [[menu.main]]
     identifier = "guides"
     name = "Guides"
     url = "/guides/"
-    weight = 40
-  [[menu.main]]
-    parent = "guides"
-    name = "Add a store"
-    url = "/guides/how-to-add-store/"
-    weight = 1
-  [[menu.main]]
-    parent = "guides"
-    name = "Create age identities"
-    url = "/guides/how-to-create-age-identity/"
-    weight = 2
-  [[menu.main]]
-    parent = "guides"
-    name = "Create age recipients"
-    url = "/guides/how-to-create-age-recipient/"
-    weight = 3
-  [[menu.main]]
-    parent = "guides"
-    name = "Add identities"
-    url = "/guides/how-to-add-identity/"
-    weight = 4
-  [[menu.main]]
-    parent = "guides"
-    name = "Add recipients"
-    url = "/guides/how-to-add-recipient/"
-    weight = 5
-  [[menu.main]]
-    parent = "guides"
-    name = "Add secrets"
-    url = "/guides/how-to-add-secret/"
-    weight = 6
-  [[menu.main]]
-    parent = "guides"
-    name = "Add one-time passwords"
-    url = "/guides/how-to-add-otp/"
-    weight = 7
-  [[menu.main]]
-    parent = "guides"
-    name = "Show secrets"
-    url = "/guides/how-to-show-secret/"
-    weight = 8
-  [[menu.main]]
-    parent = "guides"
-    name = "Enable shell completions"
-    url = "/guides/how-to-enable-shell-completions/"
-    weight = 9
-  [[menu.main]]
-    parent = "guides"
-    name = "Use hooks"
-    url = "/guides/how-to-use-hooks/"
-    weight = 10
+    weight = 50
   [[menu.main]]
     parent = "guides"
     name = "Use pasejo with Git"
     url = "/guides/how-to-use-pasejo-with-git/"
-    weight = 11
+    weight = 1
+  [[menu.main]]
+    parent = "guides"
+    name = "Use hooks"
+    url = "/guides/how-to-use-hooks/"
+    weight = 2
   [[menu.main]]
     parent = "guides"
     name = "Use pasejo with systemd"
     url = "/guides/how-to-use-pasejo-with-systemd/"
-    weight = 12
+    weight = 3
   [[menu.main]]
     parent = "guides"
     name = "Use YubiKeys"
     url = "/guides/how-to-use-yubikeys/"
-    weight = 13
+    weight = 4
+  [[menu.main]]
+    parent = "guides"
+    name = "Use the Secret Service"
+    url = "/guides/how-to-use-pasejo-as-secret-service/"
+    weight = 5
+  [[menu.main]]
+    parent = "guides"
+    name = "Serve systemd credentials"
+    url = "/guides/how-to-serve-secrets-to-systemd-units/"
+    weight = 6
   [[menu.main]]
     identifier = "commands"
     name = "Commands"
     url = "/commands/"
-    weight = 50
+    weight = 60
+  [[menu.main]]
+    identifier = "organizations"
+    name = "Organizations"
+    url = "/organizations/"
+    weight = 70
+  [[menu.main]]
+    parent = "organizations"
+    name = "Members and roles"
+    url = "/organizations/members/"
+    weight = 1
+  [[menu.main]]
+    parent = "organizations"
+    name = "Devices"
+    url = "/organizations/devices/"
+    weight = 2
+  [[menu.main]]
+    parent = "organizations"
+    name = "Policies"
+    url = "/organizations/policies/"
+    weight = 3
   [[menu.main]]
     identifier = "self-hosting"
     name = "Self-hosting"
     url = "/self-hosting/"
-    weight = 60
+    weight = 80
   [[menu.main]]
     parent = "self-hosting"
     name = "pasejo-server"
@@ -198,19 +238,39 @@ url: https://example.com"""
     weight = 1
   [[menu.main]]
     parent = "self-hosting"
-    name = "External Secrets bridge"
-    url = "/self-hosting/external-secrets/"
+    name = "Kubernetes with kurly"
+    url = "/self-hosting/kubernetes/"
     weight = 2
   [[menu.main]]
     parent = "self-hosting"
-    name = "Kubernetes with kurly"
-    url = "/self-hosting/kubernetes/"
+    name = "Machine sign-in"
+    url = "/self-hosting/machine-sign-in/"
     weight = 3
+  [[menu.main]]
+    parent = "self-hosting"
+    name = "External Secrets bridge"
+    url = "/self-hosting/external-secrets/"
+    weight = 4
+  [[menu.main]]
+    parent = "self-hosting"
+    name = "Audit trail"
+    url = "/self-hosting/audit/"
+    weight = 5
+  [[menu.main]]
+    parent = "self-hosting"
+    name = "Operations"
+    url = "/self-hosting/operations/"
+    weight = 6
+  [[menu.main]]
+    parent = "self-hosting"
+    name = "Plans and billing"
+    url = "/self-hosting/plans/"
+    weight = 7
   [[menu.main]]
     identifier = "migrations"
     name = "Migrations"
     url = "/migrations/"
-    weight = 70
+    weight = 90
   [[menu.main]]
     parent = "migrations"
     name = "From pass"
@@ -228,14 +288,19 @@ url: https://example.com"""
     weight = 3
   [[menu.main]]
     parent = "migrations"
+    name = "From Google Password Manager"
+    url = "/migrations/migrate-from-google-password-manager/"
+    weight = 4
+  [[menu.main]]
+    parent = "migrations"
     name = "To Bitwarden"
     url = "/migrations/migrate-to-bitwarden/"
-    weight = 4
+    weight = 5
   [[menu.main]]
     identifier = "compliance"
     name = "Compliance"
     url = "/compliance/"
-    weight = 80
+    weight = 100
   [[menu.main]]
     parent = "compliance"
     name = "ISO/IEC 27001"

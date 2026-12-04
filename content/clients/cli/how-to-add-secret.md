@@ -2,9 +2,11 @@
 title: "Add secrets"
 description: "Add single-line and multi-line secrets, read them from stdin or generate them."
 weight: 6
+aliases:
+  - /guides/how-to-add-secret/
 ---
 
-Secrets are part of a store and shared with all users of the store. They can be arbitrary long text in any format and typically contain the 'secret' or 'password' in their first line. You can add a secret to a specific store using the [pasejo secret add](../commands/pasejo-cmd-secret.md) command.
+Secrets are part of a store and shared with all users of the store. They can be arbitrary long text in any format and typically contain the 'secret' or 'password' in their first line. You can add a secret to a specific store using the [pasejo secret add](../../commands/pasejo-cmd-secret.md) command.
 
 ## Add a single-line secret
 
@@ -24,7 +26,7 @@ You can add a multi-line secret to your store like this:
 pasejo secret add some-secret --multiline
 ```
 
-`pasejo` will open your configured editor, and you can enter the secret in the editor. When you save and close the editor, the secret will be stored in the store with the name `some-secret`. Exiting the editor with a non-zero status, for example `:cq` in vim, stores nothing. See [secret](../commands/pasejo-cmd-secret.md) for where the temporary file lives while the editor is open.
+`pasejo` will open your configured editor, and you can enter the secret in the editor. When you save and close the editor, the secret will be stored in the store with the name `some-secret`. Exiting the editor with a non-zero status, for example `:cq` in vim, stores nothing. See [secret](../../commands/pasejo-cmd-secret.md) for where the temporary file lives while the editor is open.
 
 ## Add a secret from stdin
 

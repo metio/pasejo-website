@@ -1,0 +1,54 @@
+---
+title: "Command line"
+description: "The pasejo CLI: stores, identities, recipients, secrets and one-time passwords from a terminal."
+weight: 4
+---
+
+The `pasejo` command line manages local store files and the remote stores of a
+pasejo server. Its main features:
+
+- several stores, each with its own recipients and identities;
+- SSH and age keys as identities and recipients, and identities on YubiKeys
+  through age-plugin-yubikey;
+- text secrets and one-time passwords (TOTP and HOTP);
+- clipboard support for secrets and one-time passwords;
+- completions for bash, elvish, fish, PowerShell and zsh;
+- hooks that run commands before a store is read and after it is written, which
+  keep a store in sync with a Git repository;
+- `pasejo exec` and `pasejo secret resolve`, which hand secrets to other
+  programs;
+- `pasejo browser host`, the native-messaging host behind the
+  [browser extension](../browser-extension.md);
+- `pasejo secret-service`, which serves stores to desktop applications as the
+  freedesktop [Secret Service](../../guides/how-to-use-pasejo-as-secret-service.md)
+  on Linux;
+- sign-in to a [pasejo server](../../self-hosting/server.md) and the
+  [organizations](../../organizations/_index.md) on it.
+
+The interface is translated into eight languages: English, German, Spanish,
+French, Italian, Japanese, Korean and Chinese.
+
+## Install
+
+[Install the CLI](../../installation/cli.md) from the signed release archives or
+with `cargo install pasejo`, then follow the
+[quickstart](../../get-started/quickstart.md).
+
+## Everyday tasks
+
+- [Add a store](how-to-add-store.md): register a store and make it the default.
+- [Create age identities](how-to-create-age-identity.md): the private keys that decrypt stores, with age-keygen or ssh-keygen.
+- [Create age recipients](how-to-create-age-recipient.md): the public keys that stores are encrypted to.
+- [Add identities](how-to-add-identity.md): to one store or to every store.
+- [Add recipients](how-to-add-recipient.md): from a file or from a Codeberg, GitHub or GitLab account.
+- [Add secrets](how-to-add-secret.md): single-line and multi-line secrets, read from stdin or generated.
+- [Add one-time passwords](how-to-add-otp.md): TOTP and HOTP entries by secret, URL or QR code.
+- [Show secrets](how-to-show-secret.md): print a secret, one of its lines or a QR code, or copy it to the clipboard.
+- [Enable shell completions](how-to-enable-shell-completions.md): bash, elvish, fish, PowerShell and zsh.
+
+## Reference
+
+- [Commands](../../commands/_index.md): every subcommand with its help output, the
+  environment variables pasejo reads, and how concurrent invocations share a
+  store.
+- [Guides](../../guides/_index.md): pasejo together with Git, hooks, systemd, YubiKeys and the desktop's Secret Service.

@@ -10,7 +10,7 @@ Regulation (EU) 2022/2554 (DORA) sets ICT risk-management requirements for finan
 
 **Requirement:** Policies that limit logical access to what legitimate and approved functions require.
 
-**What pasejo provides:** Per-store grants to people and teams, expiring grants, [access reviews](../organizations/console.md#access-reviews), [names-only keys](../self-hosting/audit.md#names-only-devices) for auditors, and key rotation after access ends.
+**What pasejo provides:** Per-store grants to people and teams, expiring grants, [access reviews](../clients/console.md#access-reviews), [names-only keys](../self-hosting/audit.md#names-only-devices) for auditors, and key rotation after access ends.
 
 **What your organisation does:** Write the access policy, review access on the schedule your policy sets, and run the pending actions.
 

@@ -2,6 +2,8 @@
 title: "Enable shell completions"
 description: "Completions for bash, elvish, fish, PowerShell and zsh."
 weight: 9
+aliases:
+  - /guides/how-to-enable-shell-completions/
 ---
 
 You can enable shell completions for your shell of choice using the `COMPLETE` environment variable. For example, to create a bash completion file, run:

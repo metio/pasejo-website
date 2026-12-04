@@ -17,21 +17,22 @@ ever seeing a secret.
 
 ## Where to start
 
-- [Get started](/get-started/): the concepts and a first store in six commands.
-- [Install the CLI](/installation/cli/): signed release binaries for Linux, macOS
-  and Windows, or `cargo install`.
-- [Clients](/clients/): the command line, the Android app, the browser extension
-  and the fnox plugin.
-- [Guides](/guides/): stores, identities, recipients, secrets, hooks, Git and
-  YubiKeys.
-- [Commands](/commands/): every subcommand with its help output.
-- [Organizations](/organizations/): members and roles, policies, devices and the
-  browser console of an organization on a pasejo server.
+- [Get started](/get-started/): the two kinds of store, the clients that open
+  them, and a first store.
+- [Installation](/installation/): the Android app, the browser extension, the
+  CLI and pasejo-server.
+- [Clients](/clients/): the Android app, the browser extension, the browser
+  console, the command line and the fnox plugin.
+- [Guides](/guides/): pasejo together with Git, hooks, systemd, YubiKeys and the
+  desktop's Secret Service.
+- [Organizations](/organizations/): members and roles, devices and policies of
+  an organization on a pasejo server.
 - [Self-hosting](/self-hosting/): run pasejo-server, serve secrets to
   Kubernetes through External Secrets Operator, and deploy both with
   [kurly](/self-hosting/kubernetes/).
-- [Migrations](/migrations/): move from pass, passage or gopass, or export to
-  Bitwarden.
+- [Commands](/commands/): every subcommand of the CLI with its help output.
+- [Migrations](/migrations/): move from pass, passage, gopass or Google Password
+  Manager, or export to Bitwarden.
 - [Compliance](/compliance/): which controls of ISO/IEC 27001, SOC 2, NIST,
   BSI, NIS2, DORA and PCI DSS pasejo supports, and what your organisation does
   itself.

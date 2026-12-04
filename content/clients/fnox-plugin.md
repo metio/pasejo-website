@@ -1,7 +1,7 @@
 ---
 title: "fnox plugin"
 description: "Give commands environment variables from a pasejo store through fnox."
-weight: 4
+weight: 5
 ---
 
 [fnox](https://fnox.jdx.dev/) sets environment variables for a command from the secrets a `fnox.toml` declares, and its Lua plugin provider can read them from any source. The plugin [fnox-plugin-pasejo](https://github.com/metio/fnox-plugin-pasejo) reads them from a pasejo store through [`pasejo secret resolve`](../commands/pasejo-cmd-secret.md), so it needs a pasejo release that has that command.

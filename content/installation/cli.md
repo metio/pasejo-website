@@ -58,5 +58,5 @@ cargo install pasejo
 ## Next steps
 
 - [Quickstart](../get-started/quickstart.md): a first store and secret.
-- [Enable shell completions](../guides/how-to-enable-shell-completions.md).
+- [Enable shell completions](../clients/cli/how-to-enable-shell-completions.md).
 - [Upgrading](upgrading.md): what to do when a release needs more than a new binary.

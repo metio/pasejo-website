@@ -2,9 +2,11 @@
 title: "Add recipients"
 description: "Add a recipient from a file or from a Codeberg, GitHub or GitLab account."
 weight: 5
+aliases:
+  - /guides/how-to-add-recipient/
 ---
 
-Recipients are part of a store and shared with all users of the store. Therefore, you can only add recipients to a store and not globally like identities. You can add a recipient to a specific store using the [pasejo recipient add](../commands/pasejo-cmd-recipient.md) command.
+Recipients are part of a store and shared with all users of the store. Therefore, you can only add recipients to a store and not globally like identities. You can add a recipient to a specific store using the [pasejo recipient add](../../commands/pasejo-cmd-recipient.md) command.
 
 ## Add a recipient from a file
 
