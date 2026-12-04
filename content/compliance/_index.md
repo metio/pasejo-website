@@ -18,15 +18,13 @@ Most controls concern [organizations](../organizations/_index.md) on a [pasejo-s
 
 ## Frameworks
 
-| Framework | What it governs |
-|---|---|
-| [ISO/IEC 27001](iso-27001.md) | The information security management system of any organisation, certified by an accredited body |
-| [SOC 2](soc-2.md) | A service organisation's controls, attested in a report by a CPA firm |
-| [NIST SP 800-53](nist-800-53.md) | Security and privacy controls for information systems, mandatory for US federal systems |
-| [BSI IT-Grundschutz and C5](bsi.md) | The German federal office's baseline protection methodology and its cloud criteria catalogue |
-| [NIS2](nis2.md) | Cybersecurity risk-management measures of essential and important entities in the EU |
-| [DORA](dora.md) | ICT risk management of financial entities in the EU |
-| [PCI DSS](pci-dss.md) | Protection of payment card data by everyone who stores, processes or transmits it |
+- [ISO/IEC 27001](iso-27001.md): the information security management system of any organisation, certified by an accredited body
+- [SOC 2](soc-2.md): a service organisation's controls, attested in a report by a CPA firm
+- [NIST SP 800-53](nist-800-53.md): security and privacy controls for information systems, mandatory for US federal systems
+- [BSI IT-Grundschutz and C5](bsi.md): the German federal office's baseline protection methodology and its cloud criteria catalogue
+- [NIS2](nis2.md): cybersecurity risk-management measures of essential and important entities in the EU
+- [DORA](dora.md): ICT risk management of financial entities in the EU
+- [PCI DSS](pci-dss.md): protection of payment card data by everyone who stores, processes or transmits it
 
 [Cryptography](cryptography.md) lists the algorithms pasejo uses and where they fall short of approved-algorithm lists such as FIPS 140-3.
 

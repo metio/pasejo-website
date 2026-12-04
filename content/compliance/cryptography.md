@@ -4,20 +4,18 @@ description: "The algorithms pasejo uses for file stores, remote stores, signatu
 weight: 9
 ---
 
-pasejo encrypts every secret value, every secret name and every store name on the client before anything leaves the device, and the keys that decrypt values exist only on the devices, people and recovery recipient entitled to them. Organisations whose cryptography policy prescribes a list of approved algorithms or validated modules need to check the table below against it: pasejo uses algorithms that some of those lists do not include, and its cryptographic implementations have not been validated or evaluated under any scheme.
+pasejo encrypts every secret value, every secret name and every store name on the client before anything leaves the device, and the keys that decrypt values exist only on the devices, people and recovery recipient entitled to them. Organisations whose cryptography policy prescribes a list of approved algorithms or validated modules need to check the algorithms below against it: pasejo uses algorithms that some of those lists do not include, and its cryptographic implementations have not been validated or evaluated under any scheme.
 
 ## Algorithms
 
-| Purpose | Algorithm |
-|---|---|
-| File stores | The [age](https://age-encryption.org/) format: X25519 or SSH recipients, or age plugin recipients such as age-plugin-yubikey, with ChaCha20-Poly1305 for the payload. Passphrase-protected age identities use scrypt. |
-| Secret objects, the index and the lookup object of a remote store | AES-256-GCM with random 96-bit nonces, under keys derived with HKDF-SHA256 from the store's epoch keys |
-| Delivering a store's epoch keys to a CLI, Android or bridge device | age, to the device's agreement key |
-| Delivering a store's names key to a browser console | HPKE (RFC 9180) with X25519, HKDF-SHA256 and AES-256-GCM |
-| Membership log entries, request proofs and audit checkpoints | Ed25519 signatures |
-| Audit event chain | SHA-256 hash chain |
-| Audit webhook | HMAC-SHA256 over the timestamp and body |
-| Break-glass account | Argon2id password hash and a TOTP second factor |
+- **File stores:** The [age](https://age-encryption.org/) format: X25519 or SSH recipients, or age plugin recipients such as age-plugin-yubikey, with ChaCha20-Poly1305 for the payload. Passphrase-protected age identities use scrypt.
+- **Secret objects, the index and the lookup object of a remote store:** AES-256-GCM with random 96-bit nonces, under keys derived with HKDF-SHA256 from the store's epoch keys
+- **Delivering a store's epoch keys to a CLI, Android or bridge device:** age, to the device's agreement key
+- **Delivering a store's names key to a browser console:** HPKE (RFC 9180) with X25519, HKDF-SHA256 and AES-256-GCM
+- **Membership log entries, request proofs and audit checkpoints:** Ed25519 signatures
+- **Audit event chain:** SHA-256 hash chain
+- **Audit webhook:** HMAC-SHA256 over the timestamp and body
+- **Break-glass account:** Argon2id password hash and a TOTP second factor
 
 Every store has key epochs: when somebody loses access, a store admin rotates to a new epoch whose keys the removed devices never receive, so names and values written afterwards stay hidden from them. Values already read remain known to the person who read them, so the credentials themselves have to be changed at their source; see [Remote stores](../commands/pasejo-cmd-store.md#remote-stores).
 
