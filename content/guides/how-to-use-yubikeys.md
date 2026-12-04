@@ -42,3 +42,7 @@ pasejo browser install-manifest --browser firefox --env PINENTRY_PROGRAM=/usr/bi
 A pinentry dialog closes itself after 30 seconds. When no pinentry can be found, the host declines the plugin's request instead of asking on a terminal and answers the extension with `identity_locked`. With `ignore-missing-identities` enabled (the default), pasejo leaves out YubiKey identities whose YubiKey is not connected, so a store that can also be decrypted with another identity does not wait for an absent key.
 
 While one store waits for a touch or a PIN, the host keeps answering requests for other stores, and the store itself stays unlocked, so `pasejo` commands in a terminal are not held up. Messages the plugin prints go to the host's standard error, which browsers keep in their logs rather than in the popup. See [`pasejo browser`](../commands/pasejo-cmd-browser.md) for setting up the host.
+
+## Desktop applications
+
+The Secret Service holds an unlocked store in memory until it locks, so a YubiKey identity there needs one touch per unlock, and one more after another program changes the store file, instead of one per password. An identity with the touch policy `never` and the PIN policy `never` lets the service unlock a store with nobody present, and every program of your user can then read that store whenever the key is plugged in. See [Use pasejo as the desktop's Secret Service](how-to-use-pasejo-as-secret-service.md#unattended-unlock-with-a-yubikey).
