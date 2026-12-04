@@ -18,7 +18,7 @@ pasejo identity add --store desktop --file ~/.config/age/desktop.key
 pasejo recipient add --store desktop --file ~/.config/age/desktop.pub
 ```
 
-[Add a store](how-to-add-store.md), [add an identity](how-to-add-identity.md) and [add a recipient](how-to-add-recipient.md) explain these steps. A `prefix` can instead limit a collection to part of an existing store, for example `apps/`; applications then see and create secrets only below it, while the rest of the store stays invisible to them. The decrypted store is held in the service's memory either way, so a dedicated store is the stronger separation.
+[Add a store](../clients/cli/how-to-add-store.md), [add an identity](../clients/cli/how-to-add-identity.md) and [add a recipient](../clients/cli/how-to-add-recipient.md) explain these steps. A `prefix` can instead limit a collection to part of an existing store, for example `apps/`; applications then see and create secrets only below it, while the rest of the store stays invisible to them. The decrypted store is held in the service's memory either way, so a dedicated store is the stronger separation.
 
 Only store files can be exported. A store on a pasejo server is refused when the service starts.
 

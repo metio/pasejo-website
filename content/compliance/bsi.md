@@ -22,7 +22,7 @@ The German Federal Office for Information Security (BSI) publishes the IT-Grunds
 
 ### ORP.4.A8 Regelung des Passwortgebrauchs
 
-**What pasejo provides:** One store for many distinct credentials, [generated passwords](../guides/how-to-add-secret.md#generate-a-secret), and an encrypted place for emergency deposits.
+**What pasejo provides:** One store for many distinct credentials, [generated passwords](../clients/cli/how-to-add-secret.md#generate-a-secret), and an encrypted place for emergency deposits.
 
 **What your organisation does:** Regulate password use, and assess pasejo against the password-manager sentences described below.
 

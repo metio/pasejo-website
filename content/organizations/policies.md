@@ -79,7 +79,7 @@ The device layer never loosens the organization's policy. Keys it does not know 
 
 ## Reviewing policies
 
-`pasejo org policy show` prints the value of every key in force with its source: the log entry that set it, this computer, the server's operator, or the default. `pasejo org policy history` lists every change with its signers and whether it tightened or loosened each key. The [browser console](console.md#policies) shows the same table and changes for the organization it administers.
+`pasejo org policy show` prints the value of every key in force with its source: the log entry that set it, this computer, the server's operator, or the default. `pasejo org policy history` lists every change with its signers and whether it tightened or loosened each key. The [browser console](../clients/console.md#policies) shows the same table and changes for the organization it administers.
 
 A refusal names the policy that forbids the action and who set it. The browser extension names the policy behind a refused request.
 

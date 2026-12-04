@@ -2,9 +2,11 @@
 title: "Add one-time passwords"
 description: "Add TOTP and HOTP entries by secret, URL or QR code."
 weight: 7
+aliases:
+  - /guides/how-to-add-otp/
 ---
 
-One-time passwords (OTP) are part of a store and shared with all users of the store. They can be used to generate time-based or counter-based one-time passwords. You can add an OTP to a specific store using the [pasejo otp add](../commands/pasejo-cmd-otp.md) command.
+One-time passwords (OTP) are part of a store and shared with all users of the store. They can be used to generate time-based or counter-based one-time passwords. You can add an OTP to a specific store using the [pasejo otp add](../../commands/pasejo-cmd-otp.md) command.
 
 ## Add a TOTP manually
 

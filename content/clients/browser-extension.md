@@ -1,7 +1,7 @@
 ---
 title: "Browser extension"
 description: "Fill credentials from a local pasejo store into web forms in Firefox and Chromium-family browsers."
-weight: 3
+weight: 2
 ---
 
 The browser extension fills credentials from your local pasejo stores into web

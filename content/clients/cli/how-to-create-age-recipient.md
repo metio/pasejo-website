@@ -2,6 +2,8 @@
 title: "Create age recipients"
 description: "Create the public keys that stores are encrypted to."
 weight: 3
+aliases:
+  - /guides/how-to-create-age-recipient/
 ---
 
 age recipients are used to encrypt stores in `pasejo`. This guide will help you create age recipient files that can be used with your `pasejo` configuration.

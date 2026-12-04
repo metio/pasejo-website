@@ -48,7 +48,7 @@ The server writes a checkpoint for a chain when either condition in `[audit]` ho
 | `checkpoint_every` | `1000` | Events since the chain's last checkpoint that trigger a new one at once. Must be positive. |
 | `checkpoint_interval_seconds` | `3600` | Age of the last checkpoint after which a chain with newer events gets one. The server checks this once a minute. |
 
-Admins and auditors see every checkpoint nobody in the organization has co-signed yet as a [pending action](../organizations/console.md#pending-actions). `pasejo org actions --run` co-signs it with the device's key after checking the server's signature and that the checkpoint's log head is one the device has seen. Co-signatures from members' devices make a checkpoint a statement of the organization as well as of the server.
+Admins and auditors see every checkpoint nobody in the organization has co-signed yet as a [pending action](../clients/console.md#pending-actions). `pasejo org actions --run` co-signs it with the device's key after checking the server's signature and that the checkpoint's log head is one the device has seen. Co-signatures from members' devices make a checkpoint a statement of the organization as well as of the server.
 
 ## Verification
 
@@ -61,7 +61,7 @@ Admins and auditors see every checkpoint nobody in the organization has co-signe
 
 The client remembers the last event it verified, per organization, in its data directory, and the next run checks only what came after. When events between that point and the server's first remaining event are missing, verification fails. `pasejo audit log` prints the events, optionally limited to one store with `--store` or to events after a sequence number with `--since`, and names the periods in which offline reads were allowed. Both commands need the admin or auditor [role](../organizations/members.md#roles); see [pasejo audit](../commands/pasejo-cmd-audit.md).
 
-The [browser console](../organizations/console.md#audit-log) runs the same checks in its audit view. The [break-glass page](operations.md#break-glass-account) at `<public_url>/console/break-glass.html` verifies the `server` chain against its checkpoints, which only break-glass sessions may read through `GET /v1/audit` and `GET /v1/audit/checkpoints`, and pins the checkpoint key in the browser when the browser allows it.
+The [browser console](../clients/console.md#audit-log) runs the same checks in its audit view. The [break-glass page](operations.md#break-glass-account) at `<public_url>/console/break-glass.html` verifies the `server` chain against its checkpoints, which only break-glass sessions may read through `GET /v1/audit` and `GET /v1/audit/checkpoints`, and pins the checkpoint key in the browser when the browser allows it.
 
 ## Export to stdout
 
@@ -114,6 +114,6 @@ The server refuses a request whose timestamp is more than 60 seconds away from i
 
 ## Names-only devices
 
-[Browser console](../organizations/console.md#browser-keys) devices can see the names of secrets and stores, never their values. Each store epoch has a names key, which encrypts the index, and a data key, which encrypts the values. Devices of members with a grant on a store receive both keys when they are CLI, Android or bridge devices, and only the names key when they are browser devices. Admins and auditors receive the names key of every store on all their devices, so they can review an organization's contents without a grant.
+[Browser console](../clients/console.md#browser-keys) devices can see the names of secrets and stores, never their values. Each store epoch has a names key, which encrypts the index, and a data key, which encrypts the values. Devices of members with a grant on a store receive both keys when they are CLI, Android or bridge devices, and only the names key when they are browser devices. Admins and auditors receive the names key of every store on all their devices, so they can review an organization's contents without a grant.
 
 The server enforces the split as well: it refuses lookup and object reads from a device that holds only the names key, and refuses wrappings carrying a data key uploaded by such a device. The console rejects any wrapping it receives that carries a data key.

@@ -2,6 +2,8 @@
 title: "Create age identities"
 description: "Create the private keys that decrypt stores, with age-keygen or ssh-keygen."
 weight: 2
+aliases:
+  - /guides/how-to-create-age-identity/
 ---
 
 age identities are used to decrypt stores in `pasejo`. This guide will help you create age identity files that can be used with your `pasejo` configuration.

@@ -1,7 +1,9 @@
 ---
 title: "Browser console"
 description: "Administer an organization from a browser: members, devices, stores, pending actions, access reviews and the audit log."
-weight: 4
+weight: 3
+aliases:
+  - /organizations/console/
 ---
 
 The browser console lets members of an organization approve devices, run the changes the server asks for, decide access reviews and read the verified audit log without installing the CLI. pasejo-server serves it at `<public_url>/console/`, and the server's root URL redirects there. The console never shows a secret value: a browser receives the keys for store and secret names, never the keys that decrypt values.
@@ -26,7 +28,7 @@ A new browser then waits for approval like any other device. The waiting screen 
 pasejo org approve <device> --fingerprint "<fingerprint>"
 ```
 
-Another device of yours or an approver runs it after [comparing the fingerprint](devices.md#fingerprints-and-approval); **Check again** reloads the organization once that happened. In an organization with `device_approval` set to `automatic`, the console shows a warning on every visit: a device with full keys running `pasejo org actions --run` then adds every device a member enrolls without anybody comparing a fingerprint.
+Another device of yours or an approver runs it after [comparing the fingerprint](../organizations/devices.md#fingerprints-and-approval); **Check again** reloads the organization once that happened. In an organization with `device_approval` set to `automatic`, the console shows a warning on every visit: a device with full keys running `pasejo org actions --run` then adds every device a member enrolls without anybody comparing a fingerprint.
 
 ## Tabs
 
@@ -38,7 +40,7 @@ An open organization shows its name, a warning when it approves devices automati
 | Teams | Every team and its members |
 | Devices | Every device with label, user, kind (`age` for CLI and app devices, "Browser" for consoles), state (active or revoked) and device fingerprint |
 | Stores | One card per store with its key epoch, the number of secrets and one-time passwords, and its grants, including team grants and their expiry dates |
-| Policies | The organization's [policies](policies.md) in force, who set each one, and the history of policy changes |
+| Policies | The organization's [policies](../organizations/policies.md) in force, who set each one, and the history of policy changes |
 | Pending actions | Changes the server found necessary, and changes waiting for a second admin's signature |
 | Access reviews | Open and completed access reviews, with a decision per grant |
 | Audit log | The organization's audit events after the console verified them |
@@ -51,13 +53,13 @@ Each store card has a **Rotation list**: pick a user and **Show** lists the secr
 
 ### Pending actions
 
-The server computes the changes a membership or grant implies and lists each one to the members who can resolve it, following their [roles](members.md#roles): admins see every action, approvers see device approvals, store admins see the rotations and revocations of their stores, and auditors see checkpoints to co-sign. The console signs what it can with the browser's key:
+The server computes the changes a membership or grant implies and lists each one to the members who can resolve it, following their [roles](../organizations/members.md#roles): admins see every action, approvers see device approvals, store admins see the rotations and revocations of their stores, and auditors see checkpoints to co-sign. The console signs what it can with the browser's key:
 
 - **Approve** a device after typing the fingerprint shown on that device. The console computes the fingerprint from the device's record and refuses to sign when the typed one differs.
 - **Run** adding a member who signed in or was provisioned, removing a deprovisioned member, synchronizing a team, revoking an expired grant or a grant an access review revoked, and co-signing an audit checkpoint.
 - Rotating a store's keys and giving new devices a store's keys need the store's data keys. The console marks those actions "Needs the store's keys" and leaves them to `pasejo org actions --run` on a device with full keys.
 
-When the organization requires attested device keys through the [`attestation_required`](devices.md#hardware-attestation) policy, the console verifies the attestation in a device's record before it signs the approval, and refuses a device whose attestation is missing, does not verify, names other keys, keeps its keys outside secure hardware or reports an operating system the organization does not accept.
+When the organization requires attested device keys through the [`attestation_required`](../organizations/devices.md#hardware-attestation) policy, the console verifies the attestation in a device's record before it signs the approval, and refuses a device whose attestation is missing, does not verify, names other keys, keeps its keys outside secure hardware or reports an operating system the organization does not accept.
 
 When a change needs a second admin, running it creates a proposal. Proposals appear under "Changes awaiting a second admin", where another admin signs them with **Co-sign**.
 
