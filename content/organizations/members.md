@@ -108,7 +108,7 @@ Group members are SCIM user identifiers the server returned for this organizatio
 
 ## Organization creation
 
-The `[orgs]` table of the server configuration decides who may create organizations:
+The `[orgs]` table of the server configuration decides who may create organizations, with `pasejo org create` or on the start screen of the [browser console](../clients/console/_index.md#founding-an-organization):
 
 ```toml
 [orgs]
@@ -116,14 +116,10 @@ creation = "listed"
 creators = ["alice@example.com", "bob@example.com"]
 ```
 
-| `creation` | Who may run `pasejo org create` |
+| `creation` | Who may create organizations |
 |---|---|
 | `anyone` (default) | Every person who signs in to the server |
 | `nobody` | No one |
 | `listed` | People whose email address appears in `creators`, compared without regard to case |
 
-A person whose identity provider sends no verified email address can never match `creators`. The server refuses other creations and records each refusal as a denied `org.create` event in its [audit trail](../self-hosting/audit.md). The rest of the server configuration is described in [pasejo-server](../self-hosting/server.md).
-
-The operator can also let one account create organizations whatever `[orgs]` says, with `pasejo-server founding allow ACCOUNT`; `pasejo-server founding revoke ACCOUNT` takes that back, leaving the organizations the account created, and `pasejo-server founding list` lists the accounts allowed.
-
-Two clients create organizations: the command line with `pasejo org create`, and the [browser console](../clients/console/_index.md). The console offers "Create your organization" to a signed-in person who belongs to no organization yet: enter the "Name of the organization", at most 200 bytes, and choose **Create organization**. The browser becomes the organization's first device and its user the admin. A browser device never receives the keys to secret values, so enroll the command line or the Android app next and approve it in the console under Pending actions; clearing the browser's site data before then removes the organization's only device. When the server does not let the account create organizations, the console says so and shows the account identifier, which the operator passes to `pasejo-server founding allow`. The Android app does not create organizations.
+A person whose identity provider sends no verified email address can never match `creators`, and neither can a [passkey account](accounts.md), which has no email address. The server's operator lets such an account, or any other, create organizations whatever `creation` says with a [founding grant](../self-hosting/server.md#founding-grants) for its account identifier. The Android app does not create organizations. The server refuses other creations and records each refusal as a denied `org.create` event in its [audit trail](../self-hosting/audit.md). The rest of the server configuration is described in [pasejo-server](../self-hosting/server.md).
