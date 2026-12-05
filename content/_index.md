@@ -1,6 +1,6 @@
 ---
 title: "pasejo"
-description: "age-encrypted password stores for people and teams, with a command line, an Android app, a browser extension and a server you run yourself."
+description: "age-encrypted password stores for people and teams, with an Android app, a browser extension, a browser console, a command line and a server you run yourself."
 ---
 
 pasejo keeps secrets in stores encrypted with [age](https://age-encryption.org/).
@@ -17,8 +17,8 @@ ever seeing a secret.
 
 ## Where to start
 
-- [Get started](/get-started/): the two kinds of store, the clients that open
-  them, and a first store.
+- [Get started](/get-started/): the two kinds of store, the concepts every
+  client shares, and a first step with each client.
 - [Clients](/clients/): the Android app, the browser extension, the browser
   console and the command line, what each can do and where it runs.
 - [Organizations](/organizations/): members and roles, devices and policies of
@@ -26,7 +26,8 @@ ever seeing a secret.
 - [Self-hosting](/self-hosting/): run pasejo-server, serve secrets to
   Kubernetes through External Secrets Operator, and deploy both with
   [kurly](/self-hosting/kubernetes/).
-- [Commands](/commands/): every subcommand of the CLI with its help output.
+- [Commands](/commands/): the command line's reference, every subcommand with
+  its help output.
 - [Migrations](/migrations/): import from pass, passage, gopass, Bitwarden,
   KeePassXC, Firefox, Apple Passwords or Google Password Manager, or export to
   Bitwarden or Google Password Manager.
