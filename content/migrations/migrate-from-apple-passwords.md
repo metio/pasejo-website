@@ -9,6 +9,12 @@ exports, and the older export of Safari's password settings, and turns every
 account into a secret and its verification code into a one-time password of
 the same name.
 
+Only the command line has an importer for Apple's export. The Android app reads
+the imported secrets afterwards, from a store file once the phone is one of its
+recipients (see [Existing store
+files](../clients/android/everyday-use.md#existing-store-files)) or from a store
+on a server where the phone is an approved device.
+
 ## Before you start
 
 The import needs a pasejo store that you can decrypt and encrypt:

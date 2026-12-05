@@ -145,4 +145,6 @@ pasejo org approve <device> --fingerprint "<device fingerprint>"
 pasejo store grant machine:deploy reader --store prod
 ```
 
+Only the command line assigns the role and grants the store. The approval also works in the [browser console](../clients/console/everyday-use.md#pending-actions): type the device fingerprint into the machine's approval on the Pending actions tab and choose **Approve**.
+
 The machine needs an age identity, because store keys are wrapped to the recipient it registered with `server login`. Organization policies on key protection and attestation exempt machine users.

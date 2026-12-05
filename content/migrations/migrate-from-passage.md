@@ -9,6 +9,12 @@ file with your age identities, and writes the secrets into a pasejo store
 together with the recipients of the store's `.age-recipients` file. passage
 does not need to be installed.
 
+Only the command line imports a passage store. The Android app reads the
+imported secrets afterwards, from a store file once the phone is one of its
+recipients (see [Existing store
+files](../clients/android/everyday-use.md#existing-store-files)) or from a store
+on a server where the phone is an approved device.
+
 ## Before you start
 
 The import needs a pasejo store that you can decrypt and encrypt:

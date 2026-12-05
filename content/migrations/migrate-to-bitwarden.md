@@ -9,6 +9,10 @@ Bitwarden imports, with every secret as a login and its TOTP secret attached.
 `pasejo import bitwarden` reads the same file back, see
 [Migrate from Bitwarden](migrate-from-bitwarden.md).
 
+Only the command line writes the Bitwarden format. The Android app exports store
+files in Google Password Manager's format; see [Migrate to Google Password
+Manager](migrate-to-google-password-manager.md).
+
 ## Exporting the store
 
 Write the export with `--out`, which creates the file readable by you alone
