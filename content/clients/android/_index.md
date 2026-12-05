@@ -269,12 +269,29 @@ enrolls a post-quantum device:
   identity; with store files it asks twice, once to open the X25519 secret,
   which stays for the store files, and once to seal the new key.
 - The app keeps the signing key while the phone's recipient is the one its last
-  device enrolled with or moved to. A device of yours that holds the phone's
-  signing key and recipient is then taken over, so no admin approves it again.
-  When the recipient changed since, as after a move while no server was set up,
-  the app creates a new signing key first. The set-up then enrolls a new device
-  that an admin approves, and the earlier device stays in the organization
-  until an admin revokes it.
+  device enrolled with or moved to. An active device of yours that holds the
+  phone's signing key and recipient is then taken over, so no admin approves it
+  again. When the recipient changed since, as after a move while no server was
+  set up, the app creates a new signing key first. The set-up then enrolls a
+  new device that an admin approves, and the earlier device stays in the
+  organization until an admin revokes it.
+
+### Keys of a revoked phone
+
+A phone whose device an admin revoked keeps its keys, and the server refuses
+to enroll a signing key that any device of the organization held. A set-up
+after [Forget server](everyday-use.md#forget-server) keeps the signing key
+unless the phone's recipient changed since its last device enrolled or moved,
+so the join after the next sign-in fails with "The server refused: the server
+answered 409: this signing key belonged to a revoked device; create new device
+keys".
+
+[Remove this device](everyday-use.md#remove-this-device) deletes the keys, and
+the next server set-up creates new ones and enrolls a new device that an admin
+approves. It also forgets the phone's store files, so add another device as a
+[recipient](everyday-use.md#recipients) first to a store file whose only
+recipient is the phone. See [Revoked device keys](../../organizations/devices.md#revoked-device-keys)
+for the CLI.
 
 ### Attestation
 
