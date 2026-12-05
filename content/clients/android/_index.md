@@ -1,0 +1,197 @@
+---
+title: "Android app"
+description: "Read the stores of a pasejo server and edit store files on Android, with autofill in apps and browsers and saving typed logins."
+weight: 1
+---
+
+The Android app opens the stores of a [pasejo server](../../self-hosting/server.md)
+and the store files of the pasejo CLI. It lists stores and entries, reveals
+secrets, shows TOTP codes, and fills logins in apps and browsers through
+Android's autofill framework. Logins typed into apps and browsers can be
+[saved](autofill.md#saving-logins) into store files and into a server's stores. The
+interface is translated into the same eight
+languages as the CLI. Everyday tasks, from the first run and the server set-up
+to recipients, one-time codes and removing the device, are described under
+[Everyday use](everyday-use.md), and filling and saving logins under
+[Autofill](autofill.md).
+
+The app needs Android 13 (API 33) or later and a secure lock screen. Its source is
+[github.com/metio/pasejo-android](https://github.com/metio/pasejo-android).
+
+## Install
+
+Each release publishes the APK on the
+[releases page](https://github.com/metio/pasejo-android/releases) with a
+`SHA256SUMS` file signed with cosign keyless and a Sigstore bundle next to it.
+Releases carry calendar versions with the time of day, such as
+`2026.11.29011503`. The APK is signed by the certificate with SHA-256
+`ff117c4cada7bdb1c000989519c95e3e2d0f0611520302495615346052d8a3ed`; compare it
+with the output of:
+
+```shell
+apksigner verify --print-certs pasejo-<version>.apk
+```
+
+## Stores on a server
+
+For a server, the app [signs in](everyday-use.md#sign-in) through the system
+browser and enrolls the phone as a device that an admin of the organization
+[approves](everyday-use.md#approval-wait). The app
+[changes the secrets](#changes-to-a-servers-stores) of a server's stores. It does
+not approve other devices; approvers do that with the CLI or the
+[console](../console.md).
+
+- Secret values are fetched per reveal, so the server records every read.
+- The app verifies every log, index and object against keys pinned on first use,
+  the organization fingerprint and the server's checkpoint key, so a server that
+  withholds, swaps or rolls back data is detected.
+- Offline reads work only in organizations that allow them
+  (`pasejo org settings --offline-reads true`). The phone then keeps each value it
+  fetched encrypted to its own age key, and reports reads from that copy on the
+  next online unlock.
+
+### Changes to a server's stores
+
+The app adds, edits, renames and removes secrets in a server's store, each change
+a commit of its own that the server holds once the app shows it. Nothing waits on
+the phone to be saved, so the store offers no retry and has no recipients. A
+change needs a `writer` or `admin` grant on the store (see
+[Roles](../../organizations/members.md#roles)) and a reachable server.
+
+Every change builds on the store's index as the phone last fetched it. When
+another device committed since, the change is applied again on the newer index,
+at most three times, unless that device changed, created or removed a secret
+the change touches. The app reads a secret again before every edit, so an older read cannot
+hide a change made in between. When another device changed the secret, nothing is
+written: the form shows the secret's current value and says that nothing was
+saved, or closes when the secret was removed.
+
+The app does not know the person's grant before the first change. A store shows
+as writable until a change is refused for a missing grant; the store then says that the organization grants read access only, and offers no
+changes until the next lock. The app refuses changes, and says why, in these
+cases as well:
+
+- The stores are open from the offline copy, because the server cannot be
+  reached. Changes need the server.
+- The store's keys were rotated since the unlock. The app opens the stores again
+  and keeps the form; saving again writes the change.
+- The phone runs a release older than the organization's
+  [`min_client_version`](../../organizations/policies.md#policy-keys).
+- The organization's plan refuses the request: its limit is reached, its
+  subscription lapsed and its stores can only be read, or it is disabled.
+- The store kept changing on other devices while the change was retried, or the
+  server refused the change as too large.
+
+Renaming a secret leaves a one-time password of the same name under the old
+name, in a server's store as in a store file. Autofill attaches a code only to
+the login of the same name, so the rename dialog says that the code no longer
+comes with the renamed login.
+
+## Store files
+
+A store file needs no server. Add the phone's age recipient to a store with the
+CLI:
+
+```shell
+pasejo recipient add --public-key <recipient of the phone> --name '<phone model>'
+```
+
+The app then opens the file through the system's file picker and keeps access to
+it. The ["This phone" screen](everyday-use.md#this-phone-screen), reached from
+the top bar of the stores screen, shows the recipient with a short fingerprint, a
+QR code and the command above.
+
+In store files the app adds, edits, renames and removes secrets, generates
+passwords under the same rules and defaults as `pasejo secret generate`, adds and
+removes [recipients](everyday-use.md#recipients), and advances
+[HOTP counters](everyday-use.md#one-time-codes). It writes the file back after
+each change and merges three ways when the file changed elsewhere; conflicting
+entries are named and nothing is written. It also creates new store files with
+the phone as the only recipient.
+
+A store file kept in a Git repository syncs over SSH with a deploy key the app
+creates for that store. Set-up takes the repository's SSH address, branch and
+file path, then the new deploy key, which you add to the repository with write
+access, and then the SSH host key, whose SHA256 fingerprint you compare with the
+one the Git host publishes. The store file must already exist on the branch.
+Pushes that wait for a network, the background sync and changed host keys are
+covered under [Git sync](everyday-use.md#git-sync).
+
+### Google Password Manager
+
+The app imports the CSV file that Google Password Manager exports into a store
+file, and writes a store file back as a CSV file in Google's format.
+[Migrate from Google Password Manager](../../migrations/migrate-from-google-password-manager.md)
+describes both, including what the import leaves out.
+
+## Keys and unlocking
+
+- On phones whose key store supports Curve25519 (KeyMint 2), the signing key
+  (Ed25519) and the age identity (X25519) are generated and used inside the
+  trusted execution environment. Other phones seal both under key-store keys, the
+  age identity under one that needs a biometric or the screen lock for every use.
+  The app refuses to enroll when the key store keeps any of these keys in
+  software, and keys are never backed up.
+- Store keys stay in memory for five minutes after an unlock, or less when
+  managed configuration says so, and are dropped when the screen turns off.
+- Screens are excluded from screenshots and the recents list. Copied passwords
+  are marked sensitive and cleared after 45 seconds, or sooner under
+  [managed configuration](#policy-keys).
+
+## Managed configuration
+
+A device policy controller configures the app through Android's managed
+configuration. The app reads the keys when it starts and again whenever they
+change while it runs. A key left unset leaves the choice to the person, or to
+the organization's policy. A value of the wrong type is ignored, and so is a
+number of seconds of zero or less.
+
+### Set-up keys
+
+| Key | Type | Effect |
+|---|---|---|
+| `server_url` | string | The `https` URL of the pasejo server. While the phone has neither a server nor a store file, the app opens on the set-up screen instead of the welcome screen. |
+| `organization` | string | The identifier of the organization the phone joins. |
+| `genesis_hash` | string | The organization fingerprint, pinned when the phone joins. |
+| `checkpoint_key` | string | The server's checkpoint key, pinned when the phone joins. |
+
+Each key that is set fills the matching field of the set-up screen, marks it as
+set by your organization and locks it. Surrounding spaces are removed, and an
+empty value counts as unset.
+
+### Policy keys
+
+The other keys restrict the app. Where a key shares its meaning with an
+[organization policy](../../organizations/policies.md#policy-keys), the app also
+passes it to the organization's policy as the phone's
+[device layer](../../organizations/policies.md#policy-layers), so the strictest of
+the organization's value, the server operator's and the phone's is in force for
+a server's stores. The device layer stays on the phone: the server neither
+receives nor enforces it. A value the organization's policy would not accept is
+left out of the layer, which keeps the organization's value in force.
+
+| Key | Type | Default | Effect |
+|---|---|---|---|
+| `max_unlock_seconds` | integer | unset | The longest the stores stay open after an unlock, store files included. The person chooses among 1, 5, 15 and 60 minutes, 5 by default; the app offers only the choices up to this value, or this value alone when it is below them, and never less than 10 seconds. Tightens the organization's `unlock_max_seconds`. |
+| `allow_copy` | bool | `true` | When `false`, the app copies no password or code to the clipboard, from a store file or a server's store, and refuses to edit secrets, because the edit field lets its value be copied. Tightens the organization's `clipboard_allowed`. |
+| `clipboard_clear_seconds` | integer | unset | Clears a copied value after this many seconds instead of the 45 seconds the app uses otherwise. A value below 5 counts as 5, and a value above 45 keeps the 45 seconds. Tightens the organization's `clipboard_clear_seconds`. |
+| `export_allowed` | bool | `true` | When `false`, the app refuses to export store files for Google Password Manager and says that the phone's management forbids exports. Tightens the organization's `export_allowed`. The app exports no value of a server's stores. |
+| `offline_reads` | bool | `true` | When `false`, the phone adds no value to its offline copy of a server's stores, does not open the copy it holds, and deletes it the next time it reaches the server. `true` allows the copy only where the organization's `offline_reads` setting allows it. |
+| `key_protection` | choice: `any`, `verified`, `hardware` | `any` | The least protection the phone's device keys need before the app releases a value of a server's stores. Sealed keys meet `verified`, hardware-backed keys meet `hardware`; see [Key protection](../../organizations/policies.md#key-protection). Tightens the organization's `key_protection`. |
+| `min_client_version` | string, a release such as `2026.12.7` | unset | The oldest release that may release values of a server's stores. Tightens the organization's `min_client_version`. |
+
+The keys `offline_reads`, `key_protection` and `min_client_version` govern a
+server's stores only. A store file belongs to no organization, so the app applies
+`max_unlock_seconds`, `allow_copy`, `clipboard_clear_seconds` and
+`export_allowed` to it directly and ignores the rest. While the phone is signed
+in to an organization, that organization's `file_stores_allowed` and
+`export_allowed` hold for store files as well; see
+[Store files locked by policy](everyday-use.md#store-files-locked-by-policy).
+
+The app compares `min_client_version` with the version of the pasejo core it is
+built with, not with its own release number. A release sets the core's version
+to the day of the release, `YYYY.M.D`. A build from source that skips this
+step reports `1.0.0`, older than every release, so any `min_client_version`,
+from managed configuration or from the organization, makes that build refuse
+every value of the organization's stores and show that the organization
+requires a newer release.

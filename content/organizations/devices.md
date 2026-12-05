@@ -15,7 +15,7 @@ Every device in an organization holds two keys: a signing key that authenticates
 | Android app, sealed tier | Ed25519, sealed under a key of the phone's secure hardware | X25519, sealed to a key of the phone's secure hardware that needs an authentication for every use |
 | Browser console | a non-extractable WebCrypto key | an X25519 key for HPKE, which only ever receives names-only wrappings |
 
-A browser device never receives the key that decrypts secret values; it can read store and secret names for administration, as [Names-only devices](../self-hosting/audit.md#names-only-devices) and the [browser console](../clients/console.md#browser-keys) describe. The Android app chooses its tier when it enrolls: the hardware tier where the phone's key store generates Curve25519 keys in its trusted execution environment, the sealed tier on every other phone. Keys never leave the device, so a new computer or phone is a new device that needs approval again; see [Android app](../clients/android.md).
+A browser device never receives the key that decrypts secret values; it can read store and secret names for administration, as [Names-only devices](../self-hosting/audit.md#names-only-devices) and the [browser console](../clients/console.md#browser-keys) describe. The Android app chooses its tier when it enrolls: the hardware tier where the phone's key store generates Curve25519 keys in its trusted execution environment, the sealed tier on every other phone. Keys never leave the device, so a new computer or phone is a new device that needs approval again; see [Android app](../clients/android/_index.md).
 
 ## Fingerprints and approval
 

@@ -7,8 +7,8 @@ weight: 8
 Google Password Manager exports its passwords as a CSV file. On a computer,
 `pasejo import google-csv` imports that file into any store, and
 `pasejo export google-csv` writes a store back in the same format. On a phone,
-the [Android app](../clients/android.md) does both for
-[store files](../clients/android.md#store-files).
+the [Android app](../clients/android/_index.md) does both for
+[store files](../clients/android/_index.md#store-files).
 
 ## Exporting from Google
 
@@ -153,7 +153,7 @@ Google writes an app login with the address
 `android://<certificate hash>@<package>/`. The import turns it into
 `url: androidapp://<package>` and an `android-cert` field holding the
 certificate's SHA-256 fingerprint, spelled `AB:CD:…`, which are the fields the
-app's [autofill](../clients/android.md#filling-logins) matches apps by. A hash
+app's [autofill](../clients/android/autofill.md#filling-logins) matches apps by. A hash
 that does not decode to a SHA-256 digest keeps the address as Google wrote it.
 
 ### Saving the import
