@@ -1,7 +1,9 @@
 ---
 title: "Use pasejo with systemd"
 description: "Pull every store when you log in."
-weight: 12
+weight: 17
+aliases:
+  - /guides/how-to-use-pasejo-with-systemd/
 ---
 
 In case you want to automatically update your store(s) whenever your computer boots, try the following systemd service which activates after you have logged in to your computer:

@@ -1,7 +1,7 @@
 ---
 title: "Create age recipients"
 description: "Create the public keys that stores are encrypted to."
-weight: 3
+weight: 4
 aliases:
   - /guides/how-to-create-age-recipient/
 ---

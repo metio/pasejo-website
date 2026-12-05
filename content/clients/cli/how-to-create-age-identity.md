@@ -1,7 +1,7 @@
 ---
 title: "Create age identities"
 description: "Create the private keys that decrypt stores, with age-keygen or ssh-keygen."
-weight: 2
+weight: 3
 aliases:
   - /guides/how-to-create-age-identity/
 ---

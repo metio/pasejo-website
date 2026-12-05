@@ -13,3 +13,4 @@ pasejo-server holds the remote stores of organizations, signs people in through 
 - [Audit trail](audit.md): what the server records, how clients verify it, and how to export, retain and check it.
 - [Operations](operations.md): break-glass access, the emergency sign-in window, replicas, limits, metrics and logs.
 - [Plans and billing](plans.md): hold organizations to plan limits, set by hand or from Paddle subscriptions.
+- [Upgrading](upgrading.md): the releases that need more than a new binary, and what to run for each.

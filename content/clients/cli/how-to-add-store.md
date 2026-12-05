@@ -1,7 +1,7 @@
 ---
 title: "Add a store"
 description: "Register a store and make it the default."
-weight: 1
+weight: 2
 aliases:
   - /guides/how-to-add-store/
 ---

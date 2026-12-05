@@ -103,7 +103,7 @@ cat slot.pem f9.pem > attestation.pem
 pasejo server login https://pasejo.example.com --recipient age1yubikey1... --attestation attestation.pem
 ```
 
-pasejo checks the chain against Yubico's PIV anchors and refuses a file that attests another key than the recipient. The attestation is kept with the server registration and goes with every later `org create` and `org join`. A pasejo built with the `yubikey` feature records the same chain directly with `--attestation-from-yubikey`, which needs `pcscd` running; the release archives are built without that feature. See [YubiKeys](../guides/how-to-use-yubikeys.md) for creating the identity.
+pasejo checks the chain against Yubico's PIV anchors and refuses a file that attests another key than the recipient. The attestation is kept with the server registration and goes with every later `org create` and `org join`. A pasejo built with the `yubikey` feature records the same chain directly with `--attestation-from-yubikey`, which needs `pcscd` running; the release archives are built without that feature. See [YubiKeys](../clients/cli/how-to-use-yubikeys.md) for creating the identity.
 
 ## Attestation age and device replacement
 

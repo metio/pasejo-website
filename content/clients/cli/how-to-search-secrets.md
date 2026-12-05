@@ -1,7 +1,7 @@
 ---
 title: "Search secrets"
 description: "Find secrets by their content with pasejo secret grep, as plain text or a regular expression."
-weight: 11
+weight: 12
 ---
 
 [pasejo secret grep](../../commands/pasejo-cmd-secret.md) decrypts a store and prints the name of every secret whose value contains a search string. It searches values only: a secret name that contains the string does not match, so `pasejo secret list` is the command for finding a secret by name. The examples below run against a store that holds, among others, these two secrets:

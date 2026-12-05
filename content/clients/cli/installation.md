@@ -2,6 +2,8 @@
 title: "Install the CLI"
 description: "Signed release binaries for Linux, macOS and Windows, or cargo install."
 weight: 1
+aliases:
+  - /installation/cli/
 ---
 
 Every release of pasejo publishes the CLI as archives on the
@@ -57,6 +59,6 @@ cargo install pasejo
 
 ## Next steps
 
-- [Quickstart](../get-started/quickstart.md): a first store and secret.
-- [Enable shell completions](../clients/cli/how-to-enable-shell-completions.md).
-- [Upgrading](upgrading.md): what to do when a release needs more than a new binary.
+- [Quickstart](../../get-started/quickstart.md): a first store and secret.
+- [Enable shell completions](how-to-enable-shell-completions.md).
+- [Upgrading](../../self-hosting/upgrading.md): what to do when a release needs more than a new binary.

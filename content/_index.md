@@ -19,12 +19,8 @@ ever seeing a secret.
 
 - [Get started](/get-started/): the two kinds of store, the clients that open
   them, and a first store.
-- [Installation](/installation/): the Android app, the browser extension, the
-  CLI and pasejo-server.
 - [Clients](/clients/): the Android app, the browser extension, the browser
-  console, the command line and the fnox plugin.
-- [Guides](/guides/): pasejo together with Git, hooks, systemd, YubiKeys and the
-  desktop's Secret Service.
+  console and the command line, what each can do and where it runs.
 - [Organizations](/organizations/): members and roles, devices and policies of
   an organization on a pasejo server.
 - [Self-hosting](/self-hosting/): run pasejo-server, serve secrets to

@@ -1,7 +1,7 @@
 ---
 title: "Check password strength"
 description: "Score the passwords of a store from 0 to 100 with pasejo secret audit."
-weight: 10
+weight: 11
 ---
 
 [pasejo secret audit](../../commands/pasejo-cmd-secret.md) prints a strength score from 0 to 100 for the password of every secret in a store, or of one secret. The score is a heuristic over the password's length and characters: it does not compare the password against lists of common or leaked passwords, so `password` still scores 56.

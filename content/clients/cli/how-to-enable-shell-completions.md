@@ -1,7 +1,7 @@
 ---
 title: "Enable shell completions"
 description: "Completions for bash, elvish, fish, PowerShell and zsh."
-weight: 9
+weight: 10
 aliases:
   - /guides/how-to-enable-shell-completions/
 ---

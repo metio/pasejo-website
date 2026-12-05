@@ -1,7 +1,9 @@
 ---
 title: "Serve secrets to systemd units as credentials"
 description: "Hand a secret to a systemd service through LoadCredential= so the service never runs pasejo itself."
-weight: 12
+weight: 20
+aliases:
+  - /guides/how-to-serve-secrets-to-systemd-units/
 ---
 
 `pasejo systemd-credential serve` hands secrets to systemd services as [credentials](https://systemd.io/CREDENTIALS/). A service names a pasejo socket in `LoadCredential=`, its service manager fetches the secret when the service starts, and the service reads it as a file in its credentials directory. The service needs no identity, no store and no pasejo binary of its own. A socket unit starts one `serve` instance per request, and `serve` answers only units and credentials listed in the configuration, after asking the kernel which unit the requesting process really runs in. A refused request makes the service fail to start. The command runs on Linux only; its command reference is [`pasejo systemd-credential`](https://github.com/metio/pasejo/blob/main/docs/commands/pasejo-cmd-systemd-credential.md).

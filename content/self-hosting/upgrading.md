@@ -1,7 +1,9 @@
 ---
 title: "Upgrading"
 description: "The releases that need more than a new binary, and what to run for each."
-weight: 2
+weight: 8
+aliases:
+  - /installation/upgrading/
 ---
 
 pasejo releases on Thursdays, and its version is the date of the release run
