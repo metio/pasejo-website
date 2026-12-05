@@ -32,7 +32,7 @@ An approver adds devices to the log. A member may approve a new device of their 
 
 Admin and auditor devices receive [names-only keys](../self-hosting/audit.md#names-only-devices) for every store, so they see which secrets exist without being able to decrypt a value. A grant on a store gives them its full keys like anyone else.
 
-[Pending actions](../clients/console.md#pending-actions) follow the roles: admins see every action, approvers see device approvals, auditors see audit checkpoints waiting for a co-signature, store admins see key rotations and grant revocations of their stores, and anyone with a grant sees key wrappings for that store.
+[Pending actions](../clients/console/everyday-use.md#pending-actions) follow the roles: admins see every action, approvers see device approvals, auditors see audit checkpoints waiting for a co-signature, store admins see key rotations and grant revocations of their stores, and anyone with a grant sees key wrappings for that store.
 
 ## Role changes the log refuses
 

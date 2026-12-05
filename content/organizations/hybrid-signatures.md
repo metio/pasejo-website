@@ -54,7 +54,7 @@ The `org.hybrid` entry and every entry after it carry only hybrid signatures by 
 
 Once the organization requires hybrid signatures, its fingerprint is the hash of the `org.hybrid` entry, the anchor, in place of the hash of its first entry. That entry's hash commits to every entry before it, so a device that pins the anchor needs no trust in the classic signatures of the earlier entries.
 
-- `pasejo org join` and the [browser console](../clients/console.md#sign-in-and-approval) show the anchor's fingerprint to people who join afterwards, and `org join --fingerprint` compares against it. Give them the new fingerprint, which `pasejo server status` prints for the organization on the admin's device after the switch.
+- `pasejo org join` and the [browser console](../clients/console/_index.md#sign-in-and-approval) show the anchor's fingerprint to people who join afterwards, and `org join --fingerprint` compares against it. Give them the new fingerprint, which `pasejo server status` prints for the organization on the admin's device after the switch.
 - Existing members' devices pin the anchor the first time they fetch a log that holds it and log `Organization <name> now requires hybrid signatures; pinned the entry from which it does.` From then on they refuse a log that does not hold that entry at that position:
 
   ```text

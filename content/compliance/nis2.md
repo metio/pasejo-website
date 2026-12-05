@@ -26,7 +26,7 @@ Directive (EU) 2022/2555 (NIS2) obliges essential and important entities to take
 
 **Requirement:** Access control policies.
 
-**What pasejo provides:** Roles, per-store grants, expiring grants, [access reviews](../clients/console.md#access-reviews), [SCIM provisioning](../organizations/members.md#scim-provisioning), and the [audit trail](../self-hosting/audit.md).
+**What pasejo provides:** Roles, per-store grants, expiring grants, [access reviews](../clients/console/everyday-use.md#access-reviews), [SCIM provisioning](../organizations/members.md#scim-provisioning), and the [audit trail](../self-hosting/audit.md).
 
 **What your organisation does:** Define the policies and run reviews and pending actions.
 

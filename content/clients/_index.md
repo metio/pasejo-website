@@ -19,11 +19,11 @@ approved devices of its organization, whichever client each device is.
   server on a phone. It reveals and edits secrets, shows one-time codes, fills
   logins in apps and browsers through Android's autofill and saves logins you
   type. It runs on Android 13 or later.
-- [Browser extension](browser-extension.md) fills logins, one-time codes and
+- [Browser extension](browser-extension/_index.md) fills logins, one-time codes and
   passkeys from pasejo stores into web pages in Firefox and Chromium-family
   browsers. It reads the stores through `pasejo browser host`, a process of the
   command line, so it runs on computers where the command line is installed.
-- [Browser console](console.md) administers an organization on a pasejo server
+- [Browser console](console/_index.md) administers an organization on a pasejo server
   from a web browser, without installing anything: it approves devices, runs the
   changes the server asks for, decides access reviews and verifies the audit
   log. pasejo-server serves it, and it never shows a secret value.

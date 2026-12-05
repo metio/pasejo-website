@@ -39,7 +39,7 @@ browser and enrolls the phone as a device that an admin of the organization
 [approves](everyday-use.md#approval-wait). The app
 [changes the secrets](#changes-to-a-servers-stores) of a server's stores. It does
 not approve other devices; approvers do that with the CLI or the
-[console](../console.md).
+[console](../console/_index.md).
 
 - Secret values are fetched per reveal, so the server records every read.
 - The app verifies every log, index and object against keys pinned on first use,

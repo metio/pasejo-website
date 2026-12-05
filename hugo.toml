@@ -107,6 +107,7 @@ url: https://example.com"""
     url = "/clients/android/"
     weight = 35
   [[menu.main]]
+    identifier = "android-everyday-use"
     parent = "android"
     name = "Everyday use"
     url = "/clients/android/everyday-use/"
@@ -115,6 +116,40 @@ url: https://example.com"""
     parent = "android"
     name = "Autofill"
     url = "/clients/android/autofill/"
+    weight = 2
+  [[menu.main]]
+    identifier = "browser-extension"
+    name = "Browser extension"
+    url = "/clients/browser-extension/"
+    weight = 36
+  [[menu.main]]
+    identifier = "browser-extension-everyday-use"
+    parent = "browser-extension"
+    name = "Everyday use"
+    url = "/clients/browser-extension/everyday-use/"
+    weight = 1
+  [[menu.main]]
+    identifier = "browser-extension-reference"
+    parent = "browser-extension"
+    name = "Reference"
+    url = "/clients/browser-extension/reference/"
+    weight = 2
+  [[menu.main]]
+    identifier = "console"
+    name = "Browser console"
+    url = "/clients/console/"
+    weight = 37
+  [[menu.main]]
+    identifier = "console-everyday-use"
+    parent = "console"
+    name = "Everyday use"
+    url = "/clients/console/everyday-use/"
+    weight = 1
+  [[menu.main]]
+    identifier = "console-reference"
+    parent = "console"
+    name = "Reference"
+    url = "/clients/console/reference/"
     weight = 2
   [[menu.main]]
     identifier = "cli"

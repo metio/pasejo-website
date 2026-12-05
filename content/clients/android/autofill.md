@@ -65,7 +65,7 @@ that asks for nothing but a code gets the entry as well.
   [associations](#app-associations).
 - Entries match through their `uri`, `url`, `link` and `site` fields, and
   through their name, as in the
-  [browser extension](../browser-extension.md#filling-a-credential). A server's
+  [browser extension](../browser-extension/everyday-use.md#filling-a-credential). A server's
   store matches through the URL and username fields its settings name.
 - The chosen credential is released only when its secret still matches the
   request.
@@ -81,14 +81,14 @@ store. Entries with a URL field naming the requested host itself come first.
   resembles the requested one, it warns above that line: "Warning: entries exist
   for similar domains (*domains*). This may be a phishing site." The look-alike
   rules are those of the
-  [browser extension](../browser-extension.md#filling-a-credential), and the
+  [browser extension](../browser-extension/everyday-use.md#filling-a-credential), and the
   warning appears only when no store has a match.
 - A secret with a `pasejo-confirm` field asks before it is filled: "Fill this
   entry?" with "*name* asks to be confirmed before it is filled." and the site
   or app. **Fill** fills it, cancelling fills nothing. A secret with
   `pasejo-fill: never` never appears, and one with `pasejo-fill: exact-host`
   appears only for the exact host of one of its URL fields, as in the
-  [browser extension](../browser-extension.md#filling-a-credential).
+  [browser extension](../browser-extension/everyday-use.md#filling-a-credential).
 - While a server's stores are open from the offline copy, or did not open, the
   screen says so above the list.
 

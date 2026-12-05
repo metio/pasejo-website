@@ -25,7 +25,7 @@ pasejo-server break-glass disable [USERNAME]
 
 `disable` keeps the account and refuses its sign-ins until `create` replaces it. Both commands record an audit event. The server stores the password as an Argon2id hash and the TOTP secret encrypted with a key derived from the [master key](server.md#master-key), so a server with a different master key cannot verify the account's codes.
 
-Sign in on `<public_url>/console/break-glass.html`, which the [browser console](../clients/console.md#break-glass-access) links from its sign-in screen. The CLI has no break-glass commands; the page is the client for everything below.
+Sign in on `<public_url>/console/break-glass.html`, which the [browser console](../clients/console/_index.md#break-glass-access) links from its sign-in screen. The CLI has no break-glass commands; the page is the client for everything below.
 
 - **Codes.** The TOTP codes have six digits and a 30-second period. The server accepts the code of the current period and of the periods on either side, and each code works once.
 - **Lockout.** Five failed sign-ins in a row lock the account for 15 minutes. The failure count and the lock live in the database, so they hold across replicas. An unknown or disabled account answers like wrong credentials.
