@@ -10,7 +10,9 @@ secrets, shows TOTP codes, and fills logins in apps and browsers through
 Android's autofill framework. Logins typed into apps and browsers can be
 [saved](#saving-logins) into store files and into a server's stores. The
 interface is translated into the same eight
-languages as the CLI.
+languages as the CLI. Everyday tasks, from the first run and the server set-up
+to recipients, one-time codes and removing the device, are described under
+[Stores on Android](android-stores.md).
 
 The app needs Android 13 (API 33) or later and a secure lock screen. Its source is
 [github.com/metio/pasejo-android](https://github.com/metio/pasejo-android).
@@ -31,9 +33,9 @@ apksigner verify --print-certs pasejo-<version>.apk
 
 ## Stores on a server
 
-For a server, the app signs in through the system browser and enrolls the phone
-as a device that an admin of the organization
-[approves](../organizations/devices.md#fingerprints-and-approval). The app
+For a server, the app [signs in](android-stores.md#sign-in) through the system
+browser and enrolls the phone as a device that an admin of the organization
+[approves](android-stores.md#approval-wait). The app
 [changes the secrets](#changes-to-a-servers-stores) of a server's stores. It does
 not approve other devices; approvers do that with the CLI or the
 [console](console.md).
@@ -90,16 +92,18 @@ A store file needs no server. Add the phone's age recipient to a store with the
 CLI:
 
 ```shell
-pasejo recipient add --public-key <recipient of the phone>
+pasejo recipient add --public-key <recipient of the phone> --name '<phone model>'
 ```
 
 The app then opens the file through the system's file picker and keeps access to
-it. The "This phone" screen, reached from the top bar of the stores screen, shows
-the recipient with a short fingerprint, a QR code and the command above.
+it. The ["This phone" screen](android-stores.md#this-phone-screen), reached from
+the top bar of the stores screen, shows the recipient with a short fingerprint, a
+QR code and the command above.
 
 In store files the app adds, edits, renames and removes secrets, generates
 passwords under the same rules and defaults as `pasejo secret generate`, adds and
-removes recipients, and advances HOTP counters. It writes the file back after
+removes [recipients](android-stores.md#recipients), and advances
+[HOTP counters](android-stores.md#one-time-codes). It writes the file back after
 each change and merges three ways when the file changed elsewhere; conflicting
 entries are named and nothing is written. It also creates new store files with
 the phone as the only recipient.
@@ -251,14 +255,18 @@ left out of the layer, which keeps the organization's value in force.
 | `max_unlock_seconds` | integer | unset | The longest the stores stay open after an unlock, store files included. The person chooses among 1, 5, 15 and 60 minutes, 5 by default; the app offers only the choices up to this value, or this value alone when it is below them, and never less than 10 seconds. Tightens the organization's `unlock_max_seconds`. |
 | `allow_copy` | bool | `true` | When `false`, the app copies no password or code to the clipboard, from a store file or a server's store, and refuses to edit secrets, because the edit field lets its value be copied. Tightens the organization's `clipboard_allowed`. |
 | `clipboard_clear_seconds` | integer | unset | Clears a copied value after this many seconds instead of the 45 seconds the app uses otherwise. A value below 5 counts as 5, and a value above 45 keeps the 45 seconds. Tightens the organization's `clipboard_clear_seconds`. |
-| `export_allowed` | bool | `true` | Tightens the organization's `export_allowed`. The app exports no value of a server's stores, so `false` changes nothing it does. |
+| `export_allowed` | bool | `true` | When `false`, the app refuses to export store files for Google Password Manager and says that the phone's management forbids exports. Tightens the organization's `export_allowed`. The app exports no value of a server's stores. |
 | `offline_reads` | bool | `true` | When `false`, the phone adds no value to its offline copy of a server's stores, does not open the copy it holds, and deletes it the next time it reaches the server. `true` allows the copy only where the organization's `offline_reads` setting allows it. |
 | `key_protection` | choice: `any`, `verified`, `hardware` | `any` | The least protection the phone's device keys need before the app releases a value of a server's stores. Sealed keys meet `verified`, hardware-backed keys meet `hardware`; see [Key protection](../organizations/policies.md#key-protection). Tightens the organization's `key_protection`. |
 | `min_client_version` | string, a release such as `2026.12.7` | unset | The oldest release that may release values of a server's stores. Tightens the organization's `min_client_version`. |
 
-The policy keys from `export_allowed` on govern a server's stores only. A store
-file belongs to no organization, so the app applies `max_unlock_seconds`,
-`allow_copy` and `clipboard_clear_seconds` to it directly and ignores the rest.
+The keys `offline_reads`, `key_protection` and `min_client_version` govern a
+server's stores only. A store file belongs to no organization, so the app applies
+`max_unlock_seconds`, `allow_copy`, `clipboard_clear_seconds` and
+`export_allowed` to it directly and ignores the rest. While the phone is signed
+in to an organization, that organization's `file_stores_allowed` and
+`export_allowed` hold for store files as well; see
+[Store files locked by policy](android-stores.md#store-files-locked-by-policy).
 
 The app compares `min_client_version` with the version of the pasejo core it is
 built with, not with its own release number. A release sets the core's version

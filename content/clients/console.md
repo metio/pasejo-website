@@ -1,7 +1,7 @@
 ---
 title: "Browser console"
 description: "Administer an organization from a browser: members, devices, stores, pending actions, access reviews and the audit log."
-weight: 3
+weight: 4
 aliases:
   - /organizations/console/
 ---
