@@ -1,7 +1,9 @@
 ---
 title: "Use pasejo with Git"
 description: "Keep a store in a Git repository, with diff and merge drivers."
-weight: 11
+weight: 15
+aliases:
+  - /guides/how-to-use-pasejo-with-git/
 ---
 
 `pasejo` allows running arbitrary commands during the `pull` and `push` [hook phases](how-to-use-hooks.md). This can be used to integrate with Git, e.g., by calling `git pull` and `git push`.

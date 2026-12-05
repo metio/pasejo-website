@@ -61,7 +61,7 @@ each other when they differ. The host speaks version 3, and the extension
 accepts versions 2 and 3. Against a host speaking any other version N the popup
 says "Host speaks protocol N, extension speaks protocol 3. Update the pasejo
 binary or the extension so both ends match."; see
-[Upgrading](../installation/upgrading.md).
+[Upgrading](../self-hosting/upgrading.md).
 
 ## Filling a credential
 
@@ -247,7 +247,7 @@ The host has no terminal to ask for a passphrase, so it skips passphrase-protect
 age identities and encrypted SSH keys. Register an unencrypted identity file,
 protected by file permissions and disk encryption, or an identity on a security
 key. With an identity on a YubiKey every decryption goes through the key, so you
-can confirm each fill with a touch; see [Use YubiKeys](../guides/how-to-use-yubikeys.md).
+can confirm each fill with a touch; see [Use YubiKeys](cli/how-to-use-yubikeys.md).
 
 ## Keyboard shortcut
 

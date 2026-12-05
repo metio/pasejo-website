@@ -1,7 +1,7 @@
 ---
 title: "Add secrets"
 description: "Add single-line and multi-line secrets, read them from stdin or generate them."
-weight: 6
+weight: 7
 aliases:
   - /guides/how-to-add-secret/
 ---

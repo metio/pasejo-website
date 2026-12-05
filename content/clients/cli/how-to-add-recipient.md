@@ -1,7 +1,7 @@
 ---
 title: "Add recipients"
 description: "Add a recipient from a file or from a Codeberg, GitHub or GitLab account."
-weight: 5
+weight: 6
 aliases:
   - /guides/how-to-add-recipient/
 ---

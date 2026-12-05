@@ -1,10 +1,12 @@
 ---
 title: "Use pasejo as the desktop's Secret Service"
 description: "Keep the passwords of desktop applications in a pasejo store instead of GNOME Keyring or KWallet."
-weight: 14
+weight: 19
+aliases:
+  - /guides/how-to-use-pasejo-as-secret-service/
 ---
 
-`pasejo secret-service` serves store files to desktop applications as the [freedesktop Secret Service](https://specifications.freedesktop.org/secret-service/), the D-Bus interface that GNOME Keyring and KWallet implement and that libsecret, `secret-tool`, Python's `secretstorage`, Chromium, Evolution and many other programs use to keep passwords. Their passwords then live in an age-encrypted store that you sync, back up and share like any other. The service runs on Linux only; its command reference is [`pasejo secret-service`](../commands/pasejo-cmd-secret-service.md).
+`pasejo secret-service` serves store files to desktop applications as the [freedesktop Secret Service](https://specifications.freedesktop.org/secret-service/), the D-Bus interface that GNOME Keyring and KWallet implement and that libsecret, `secret-tool`, Python's `secretstorage`, Chromium, Evolution and many other programs use to keep passwords. Their passwords then live in an age-encrypted store that you sync, back up and share like any other. The service runs on Linux only; its command reference is [`pasejo secret-service`](../../commands/pasejo-cmd-secret-service.md).
 
 Every program running as your user can read every item of an unlocked collection over D-Bus, as with GNOME Keyring. Export a dedicated store that holds only application passwords, and keep stores with anything more valuable out of the configuration.
 
@@ -18,7 +20,7 @@ pasejo identity add --store desktop --file ~/.config/age/desktop.key
 pasejo recipient add --store desktop --file ~/.config/age/desktop.pub
 ```
 
-[Add a store](../clients/cli/how-to-add-store.md), [add an identity](../clients/cli/how-to-add-identity.md) and [add a recipient](../clients/cli/how-to-add-recipient.md) explain these steps. A `prefix` can instead limit a collection to part of an existing store, for example `apps/`; applications then see and create secrets only below it, while the rest of the store stays invisible to them. The decrypted store is held in the service's memory either way, so a dedicated store is the stronger separation.
+[Add a store](how-to-add-store.md), [add an identity](how-to-add-identity.md) and [add a recipient](how-to-add-recipient.md) explain these steps. A `prefix` can instead limit a collection to part of an existing store, for example `apps/`; applications then see and create secrets only below it, while the rest of the store stays invisible to them. The decrypted store is held in the service's memory either way, so a dedicated store is the stronger separation.
 
 Only store files can be exported. A store on a pasejo server is refused when the service starts.
 

@@ -69,4 +69,11 @@ for page in "${work}"/tree/docs/commands/pasejo-cmd-*.md; do
   convert "${page}" "${target}/$(basename "${page}")" "" "${weight}"
 done
 
+# The pages link two how-tos at their place in pasejo's docs/guides/, and the
+# site keeps them in the command line section instead.
+sed -i \
+  -e 's#](\.\./guides/how-to-use-pasejo-with-git\.md#](../clients/cli/how-to-use-pasejo-with-git.md#g' \
+  -e 's#](\.\./guides/how-to-use-yubikeys\.md#](../clients/cli/how-to-use-yubikeys.md#g' \
+  "${target}"/*.md
+
 echo "wrote $(find "${target}" -name '*.md' | wc -l) command pages of pasejo ${pasejo_branch} at ${pasejo_commit:0:7} into content/commands"

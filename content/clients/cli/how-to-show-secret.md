@@ -1,7 +1,7 @@
 ---
 title: "Show secrets"
 description: "Print a secret, one of its lines or a QR code, or copy it to the clipboard."
-weight: 8
+weight: 9
 aliases:
   - /guides/how-to-show-secret/
 ---

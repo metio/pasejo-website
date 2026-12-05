@@ -1,7 +1,9 @@
 ---
 title: "Use YubiKeys"
 description: "Keep identities on YubiKeys and confirm each browser fill with a touch."
-weight: 13
+weight: 18
+aliases:
+  - /guides/how-to-use-yubikeys/
 ---
 
 You can store age identities on your Yubikeys using [age-plugin-yubikey](https://github.com/str4d/age-plugin-yubikey). Follow its [instructions](https://github.com/str4d/age-plugin-yubikey?tab=readme-ov-file#configuration) to create a new identity, export it to a file, and add it to your store like this:
@@ -41,7 +43,7 @@ pasejo browser install-manifest --browser firefox --env PINENTRY_PROGRAM=/usr/bi
 
 A pinentry dialog closes itself after 30 seconds. When no pinentry can be found, the host declines the plugin's request instead of asking on a terminal and answers the extension with `identity_locked`. With `ignore-missing-identities` enabled (the default), pasejo leaves out YubiKey identities whose YubiKey is not connected, so a store that can also be decrypted with another identity does not wait for an absent key.
 
-While one store waits for a touch or a PIN, the host keeps answering requests for other stores, and the store itself stays unlocked, so `pasejo` commands in a terminal are not held up. Messages the plugin prints go to the host's standard error, which browsers keep in their logs rather than in the popup. See [`pasejo browser`](../commands/pasejo-cmd-browser.md) for setting up the host.
+While one store waits for a touch or a PIN, the host keeps answering requests for other stores, and the store itself stays unlocked, so `pasejo` commands in a terminal are not held up. Messages the plugin prints go to the host's standard error, which browsers keep in their logs rather than in the popup. See [`pasejo browser`](../../commands/pasejo-cmd-browser.md) for setting up the host.
 
 ## Desktop applications
 

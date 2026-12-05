@@ -1,7 +1,7 @@
 ---
 title: "Add identities"
 description: "Add an identity to one store or to every store."
-weight: 4
+weight: 5
 aliases:
   - /guides/how-to-add-identity/
 ---

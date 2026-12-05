@@ -22,7 +22,7 @@ pygmentsUseClasses = true
   shortName = "pasejo"
   # The key tip of the pasejo mark, the one node in the project's accent.
   projectAccent = "lilac"
-  mainSections = ["get-started", "installation", "clients", "guides", "commands", "self-hosting", "migrations", "compliance"]
+  mainSections = ["get-started", "clients", "commands", "self-hosting", "migrations", "compliance"]
   author = "metio.wtf"
   # The header's GitHub link and the "Edit this page" and "History" links of
   # every page share this repository, which holds the site's sources. The
@@ -70,21 +70,6 @@ url: https://example.com"""
     parent = "get-started"
     name = "Quickstart"
     url = "/get-started/quickstart/"
-    weight = 2
-  [[menu.main]]
-    identifier = "installation"
-    name = "Installation"
-    url = "/installation/"
-    weight = 20
-  [[menu.main]]
-    parent = "installation"
-    name = "Install the CLI"
-    url = "/installation/cli/"
-    weight = 1
-  [[menu.main]]
-    parent = "installation"
-    name = "Upgrading"
-    url = "/installation/upgrading/"
     weight = 2
   [[menu.main]]
     identifier = "clients"
@@ -138,109 +123,109 @@ url: https://example.com"""
     weight = 40
   [[menu.main]]
     parent = "cli"
+    name = "Installation"
+    url = "/clients/cli/installation/"
+    weight = 1
+  [[menu.main]]
+    parent = "cli"
     name = "Add a store"
     url = "/clients/cli/how-to-add-store/"
-    weight = 1
+    weight = 2
   [[menu.main]]
     parent = "cli"
     name = "Create age identities"
     url = "/clients/cli/how-to-create-age-identity/"
-    weight = 2
+    weight = 3
   [[menu.main]]
     parent = "cli"
     name = "Create age recipients"
     url = "/clients/cli/how-to-create-age-recipient/"
-    weight = 3
+    weight = 4
   [[menu.main]]
     parent = "cli"
     name = "Add identities"
     url = "/clients/cli/how-to-add-identity/"
-    weight = 4
+    weight = 5
   [[menu.main]]
     parent = "cli"
     name = "Add recipients"
     url = "/clients/cli/how-to-add-recipient/"
-    weight = 5
+    weight = 6
   [[menu.main]]
     parent = "cli"
     name = "Add secrets"
     url = "/clients/cli/how-to-add-secret/"
-    weight = 6
+    weight = 7
   [[menu.main]]
     parent = "cli"
     name = "Add one-time passwords"
     url = "/clients/cli/how-to-add-otp/"
-    weight = 7
+    weight = 8
   [[menu.main]]
     parent = "cli"
     name = "Show secrets"
     url = "/clients/cli/how-to-show-secret/"
-    weight = 8
+    weight = 9
   [[menu.main]]
     parent = "cli"
     name = "Enable shell completions"
     url = "/clients/cli/how-to-enable-shell-completions/"
-    weight = 9
+    weight = 10
   [[menu.main]]
     parent = "cli"
     name = "Check password strength"
     url = "/clients/cli/how-to-audit-secrets/"
-    weight = 10
+    weight = 11
   [[menu.main]]
     parent = "cli"
     name = "Search secrets"
     url = "/clients/cli/how-to-search-secrets/"
-    weight = 11
+    weight = 12
   [[menu.main]]
     parent = "cli"
     name = "Move a file store to a server"
     url = "/clients/cli/how-to-migrate-store/"
-    weight = 12
+    weight = 13
   [[menu.main]]
     parent = "cli"
     name = "Copy and move entries"
     url = "/clients/cli/how-to-copy-move-entries/"
-    weight = 13
+    weight = 14
   [[menu.main]]
-    identifier = "guides"
-    name = "Guides"
-    url = "/guides/"
-    weight = 50
-  [[menu.main]]
-    parent = "guides"
+    parent = "cli"
     name = "Use pasejo with Git"
-    url = "/guides/how-to-use-pasejo-with-git/"
-    weight = 1
+    url = "/clients/cli/how-to-use-pasejo-with-git/"
+    weight = 15
   [[menu.main]]
-    parent = "guides"
+    parent = "cli"
     name = "Use hooks"
-    url = "/guides/how-to-use-hooks/"
-    weight = 2
+    url = "/clients/cli/how-to-use-hooks/"
+    weight = 16
   [[menu.main]]
-    parent = "guides"
+    parent = "cli"
     name = "Use pasejo with systemd"
-    url = "/guides/how-to-use-pasejo-with-systemd/"
-    weight = 3
+    url = "/clients/cli/how-to-use-pasejo-with-systemd/"
+    weight = 17
   [[menu.main]]
-    parent = "guides"
+    parent = "cli"
     name = "Use YubiKeys"
-    url = "/guides/how-to-use-yubikeys/"
-    weight = 4
+    url = "/clients/cli/how-to-use-yubikeys/"
+    weight = 18
   [[menu.main]]
-    parent = "guides"
+    parent = "cli"
     name = "Use the Secret Service"
-    url = "/guides/how-to-use-pasejo-as-secret-service/"
-    weight = 5
+    url = "/clients/cli/how-to-use-pasejo-as-secret-service/"
+    weight = 19
   [[menu.main]]
-    parent = "guides"
+    parent = "cli"
     name = "Serve systemd credentials"
-    url = "/guides/how-to-serve-secrets-to-systemd-units/"
-    weight = 6
+    url = "/clients/cli/how-to-serve-secrets-to-systemd-units/"
+    weight = 20
   [[menu.main]]
-    identifier = "commands"
-    name = "Commands"
+    parent = "cli"
+    name = "Command reference"
     url = "/commands/"
-    weight = 60
+    weight = 21
   [[menu.main]]
     identifier = "organizations"
     name = "Organizations"
@@ -311,6 +296,11 @@ url: https://example.com"""
     name = "Plans and billing"
     url = "/self-hosting/plans/"
     weight = 7
+  [[menu.main]]
+    parent = "self-hosting"
+    name = "Upgrading"
+    url = "/self-hosting/upgrading/"
+    weight = 8
   [[menu.main]]
     identifier = "migrations"
     name = "Migrations"

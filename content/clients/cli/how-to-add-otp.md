@@ -1,7 +1,7 @@
 ---
 title: "Add one-time passwords"
 description: "Add TOTP and HOTP entries by secret, URL or QR code."
-weight: 7
+weight: 8
 aliases:
   - /guides/how-to-add-otp/
 ---

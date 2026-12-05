@@ -1,7 +1,9 @@
 ---
 title: "Use hooks"
 description: "Run commands before a store is read and after it is written."
-weight: 10
+weight: 16
+aliases:
+  - /guides/how-to-use-hooks/
 ---
 
 `pasejo` exposes hooks to allow users running arbitrary commands during the execution of `pasejo` commands. The available hooks are:

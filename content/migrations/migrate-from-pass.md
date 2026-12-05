@@ -98,7 +98,7 @@ with `pasejo secret edit example.com`.
 - `.gpg-id` files and the GnuPG keys they name.
 - The `.git` and `.extensions` directories, which the import skips, and with
   them the store's Git history. To keep a pasejo store in Git, see
-  [How to use pasejo with Git](../guides/how-to-use-pasejo-with-git.md).
+  [How to use pasejo with Git](../clients/cli/how-to-use-pasejo-with-git.md).
 - Files other than `.gpg` files.
 
 The [command reference](../commands/pasejo-cmd-import.md#pass) describes every

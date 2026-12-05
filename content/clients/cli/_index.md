@@ -2,6 +2,8 @@
 title: "Command line"
 description: "The pasejo CLI: stores, identities, recipients, secrets and one-time passwords from a terminal."
 weight: 5
+aliases:
+  - /guides/
 ---
 
 The `pasejo` command line manages local store files and the remote stores of a
@@ -20,7 +22,7 @@ pasejo server. Its main features:
 - `pasejo browser host`, the native-messaging host behind the
   [browser extension](../browser-extension.md);
 - `pasejo secret-service`, which serves stores to desktop applications as the
-  freedesktop [Secret Service](../../guides/how-to-use-pasejo-as-secret-service.md)
+  freedesktop [Secret Service](how-to-use-pasejo-as-secret-service.md)
   on Linux;
 - sign-in to a [pasejo server](../../self-hosting/server.md) and the
   [organizations](../../organizations/_index.md) on it.
@@ -30,7 +32,7 @@ French, Italian, Japanese, Korean and Chinese.
 
 ## Install
 
-[Install the CLI](../../installation/cli.md) from the signed release archives or
+[Install the CLI](installation.md) from the signed release archives or
 with `cargo install pasejo`, then follow the
 [quickstart](../../get-started/quickstart.md).
 
@@ -50,9 +52,17 @@ with `cargo install pasejo`, then follow the
 - [Move a file store to a server](how-to-migrate-store.md): copy a file store into a remote store of an organization with `store migrate`.
 - [Copy and move entries between stores](how-to-copy-move-entries.md): copy or move a secret or a one-time password into another store with `--to-store`, and see who can read it there.
 
+## Together with other tools
+
+- [Use pasejo with Git](how-to-use-pasejo-with-git.md): keep a store in a Git repository, with diff and merge drivers.
+- [Use hooks](how-to-use-hooks.md): run commands before a store is read and after it is written.
+- [Use pasejo with systemd](how-to-use-pasejo-with-systemd.md): pull every store when you log in.
+- [Use YubiKeys](how-to-use-yubikeys.md): keep identities on YubiKeys and confirm each browser fill with a touch.
+- [Use pasejo as the desktop's Secret Service](how-to-use-pasejo-as-secret-service.md): keep the passwords of desktop applications in a pasejo store instead of GNOME Keyring or KWallet.
+- [Serve secrets to systemd units as credentials](how-to-serve-secrets-to-systemd-units.md): hand a secret to a systemd service through `LoadCredential=`.
+
 ## Reference
 
-- [Commands](../../commands/_index.md): every subcommand with its help output, the
-  environment variables pasejo reads, and how concurrent invocations share a
-  store.
-- [Guides](../../guides/_index.md): pasejo together with Git, hooks, systemd, YubiKeys and the desktop's Secret Service.
+The [command reference](../../commands/_index.md) lists every subcommand with
+its help output, the environment variables pasejo reads, and how concurrent
+invocations share a store.

@@ -54,7 +54,7 @@ The German Federal Office for Information Security (BSI) publishes the IT-Grunds
 
 ORP.4.A8 says that the use of a password manager should be considered, and that password-manager functions or plug-ins which synchronise passwords through third parties' online services, or transmit them to third parties in other ways, must be deactivated. The same requirement says that passwords must be known only to the user personally.
 
-Whether pasejo falls under the synchronisation sentence depends on where its data goes and is a question for your auditor. Remote stores live on a pasejo-server you run yourself and reach it only encrypted. A file store synchronised through [hooks](../guides/how-to-use-hooks.md), for example to a Git repository on a hosted service, sends the encrypted file to whoever runs that service. Credentials that a team shares in a store are known to more than one person, which the requirement's rule on personal passwords does not foresee; record why a shared credential exists and who may read it.
+Whether pasejo falls under the synchronisation sentence depends on where its data goes and is a question for your auditor. Remote stores live on a pasejo-server you run yourself and reach it only encrypted. A file store synchronised through [hooks](../clients/cli/how-to-use-hooks.md), for example to a Git repository on a hosted service, sends the encrypted file to whoever runs that service. Credentials that a team shares in a store are known to more than one person, which the requirement's rule on personal passwords does not foresee; record why a shared credential exists and who may read it.
 
 ## C5
 

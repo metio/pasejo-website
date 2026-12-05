@@ -1,7 +1,7 @@
 ---
 title: "Move a file store to a server"
 description: "Copy a file store into a remote store of an organization with pasejo store migrate."
-weight: 12
+weight: 13
 ---
 
 [pasejo store migrate](../../commands/pasejo-cmd-store.md) copies the secrets, one-time passwords and passkeys of a file store into a new remote store of an [organization](../../organizations/_index.md) on a [pasejo server](../../self-hosting/server.md), and points the store's registration at the remote copy. The store keeps its name, so every command that named it reaches the remote store afterwards. The store file stays where it was, unchanged.

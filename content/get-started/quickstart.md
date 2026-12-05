@@ -4,7 +4,7 @@ description: "From an installed pasejo to a first secret in six commands."
 weight: 2
 ---
 
-This guide will help you get started with `pasejo`. Refer to the remaining documentation for more detailed information. We assume that `pasejo` is already installed and available in your `PATH`. Check out the [installation guide](../installation/cli.md) if you haven't done so yet. Likewise, we assume that you already have an [age](https://filippo.io/age/age-keygen.1) or [SSH](https://man.openbsd.org/ssh-keygen) key generated. If you don't have one yet, see [Create age identities](../clients/cli/how-to-create-age-identity.md).
+This guide will help you get started with `pasejo`. Refer to the remaining documentation for more detailed information. We assume that `pasejo` is already installed and available in your `PATH`. Check out the [installation guide](../clients/cli/installation.md) if you haven't done so yet. Likewise, we assume that you already have an [age](https://filippo.io/age/age-keygen.1) or [SSH](https://man.openbsd.org/ssh-keygen) key generated. If you don't have one yet, see [Create age identities](../clients/cli/how-to-create-age-identity.md).
 
 ```shell
 # create a folder for your store

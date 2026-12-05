@@ -1,7 +1,7 @@
 ---
 title: "Copy and move entries between stores"
 description: "Copy or move a secret or a one-time password into another store with --to-store, and see who can read it there."
-weight: 13
+weight: 14
 ---
 
 [pasejo secret copy](../../commands/pasejo-cmd-secret.md) and `pasejo secret move` copy or move one secret, and [pasejo otp copy](../../commands/pasejo-cmd-otp.md) and `pasejo otp move` one one-time password, under the same or a new name. With `--to-store NAME` the entry goes into another store. A copy there is encrypted for the target store's readers and becomes readable by every one of them, whoever could read the source. Passkeys have no copy or move command.
@@ -58,6 +58,6 @@ Copying a whole file store to a server is a task of its own: [Move a file store 
 
 ## Locks, hooks and failures
 
-Both stores stay locked from their pull hooks until both are written, so other pasejo commands on either store wait. The pull [hooks](../../guides/how-to-use-hooks.md) of both file stores run before the entry is read. After the write, the push hooks run for the target, and for the source as well when the entry was moved; a copy leaves the source file unchanged and runs no push hook for it.
+Both stores stay locked from their pull hooks until both are written, so other pasejo commands on either store wait. The pull [hooks](how-to-use-hooks.md) of both file stores run before the entry is read. After the write, the push hooks run for the target, and for the source as well when the entry was moved; a copy leaves the source file unchanged and runs no push hook for it.
 
 A move writes the target first and removes the entry from the source afterwards. When the removal fails, pasejo reports `Wrote '…' to store '…', but could not remove '…' from store '…': the entry now exists in both stores.` with the cause below it, and the entry is in both stores until it is removed from the source with `pasejo secret remove` or `pasejo otp remove`. A failure before the target is written changes neither store.
