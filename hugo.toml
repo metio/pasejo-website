@@ -187,6 +187,11 @@ url: https://example.com"""
     url = "/clients/cli/how-to-migrate-store/"
     weight = 12
   [[menu.main]]
+    parent = "cli"
+    name = "Copy and move entries"
+    url = "/clients/cli/how-to-copy-move-entries/"
+    weight = 13
+  [[menu.main]]
     identifier = "guides"
     name = "Guides"
     url = "/guides/"
