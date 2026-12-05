@@ -36,10 +36,10 @@ pygmentsUseClasses = true
   editContentPath = "content"
   editBranch = "main"
   work = "pasejo.org"
-  description = "age-encrypted password stores for people and teams, with a command line, an Android app, a browser extension and a server you run yourself"
+  description = "age-encrypted password stores for people and teams, with an Android app, a browser extension, a browser console, a command line and a server you run yourself"
 
   [params.hero]
-    description = "Keep passwords in age-encrypted stores on your own machines, share them with your team through a server you run yourself, and read them from the command line, your phone or your browser."
+    description = "Keep passwords in age-encrypted stores on your own machines, share them with your team through a server you run yourself, and read them on your phone, in your browser or from the command line."
     [[params.hero.actions]]
       name = "Get started"
       url = "/get-started/"
