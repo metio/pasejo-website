@@ -39,7 +39,7 @@ Other actions include `auth.oidc`, `auth.workload`, `auth.emergency`, `device.en
 
 ## Checkpoints
 
-A checkpoint is the server's signed statement that a chain reached a sequence number with a given hash, and, for an organization, which membership log head was current at that moment. The server signs it with its checkpoint key, which it derives from the [master key](server.md#master-key). `pasejo server login` pins that key when a device first registers and refuses a server that later presents a different one. The key is published as `checkpoint_key` in `GET /v1/server`.
+A checkpoint is the server's signed statement that a chain reached a sequence number with a given hash, and, for an organization, which membership log head was current at that moment. The server signs it with its checkpoint key, a hybrid key of Ed25519 and ML-DSA-65 that it derives from the [master key](server.md#master-key), so every checkpoint carries both signatures. `pasejo server login` pins that key when a device first registers and refuses a server that later presents a different one. `GET /v1/server` publishes the Ed25519 half as `checkpoint_key` and the ML-DSA-65 half in `checkpoint_endorsement`, signed by the Ed25519 half, so a device that pinned only the Ed25519 half can pin the other one; see [Hybrid checkpoints](../organizations/hybrid-signatures.md#hybrid-checkpoints).
 
 The server writes a checkpoint for a chain when either condition in `[audit]` holds:
 
@@ -54,7 +54,7 @@ Admins and auditors see every checkpoint nobody in the organization has co-signe
 
 `pasejo audit verify` fetches the organization's checkpoints and events and fails when any of the following does not hold:
 
-- every checkpoint verifies under the pinned checkpoint key and names this organization and its own position;
+- every checkpoint verifies under the pinned checkpoint key, a hybrid checkpoint under both halves, no classic checkpoint follows a hybrid one, and every checkpoint names this organization and its own position;
 - every checkpoint's log head is part of the membership log the client verified, and every co-signature verifies under the key of a device that log names;
 - the events form an unbroken chain: consecutive sequence numbers, each `prev_hash` equal to the previous event's `hash`, each `hash` recomputed from the event's fields;
 - every checkpoint at a sequence number the events cover carries that event's hash.
@@ -108,7 +108,7 @@ Pruning keeps every chain verifiable. For each chain it finds the newest checkpo
 
 ## Request proofs
 
-Every authenticated API request is signed by the [device](../organizations/devices.md#device-keys) the session belongs to, so a session token alone authorizes nothing. A client sends the token as `Authorization: Pasejo <token>` together with three headers: `pasejo-timestamp` (milliseconds since the Unix epoch), `pasejo-nonce` (16 random bytes, base64url) and `pasejo-proof`, an Ed25519 signature by the device's key over the method, the path and query, the timestamp, the nonce, and the SHA-256 hashes of the body and of the token.
+Every authenticated API request is signed by the [device](../organizations/devices.md#device-keys) the session belongs to, so a session token alone authorizes nothing. A client sends the token as `Authorization: Pasejo <token>` together with three headers: `pasejo-timestamp` (milliseconds since the Unix epoch), `pasejo-nonce` (16 random bytes, base64url) and `pasejo-proof`, a signature by the device's key over the method, the path and query, the timestamp, the nonce, and the SHA-256 hashes of the body and of the token. A classic device signs the proof with Ed25519; a hybrid device sends the composite ML-DSA-65 and Ed25519 signature of RFC 10073, and a session bound to a hybrid key accepts only hybrid proofs.
 
 The server refuses a request whose timestamp is more than 60 seconds away from its clock, whose signature does not verify under the key the session is bound to, or whose nonce it accepted before within twice that window. Nonces live in the database, so every replica refuses a replay. A copied token or a replayed request therefore fails, and the audit event of each request names the device that signed it.
 
