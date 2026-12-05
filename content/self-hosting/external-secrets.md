@@ -25,7 +25,13 @@ pasejo-bridge keygen --output device.json
 kubectl create secret generic pasejo-bridge-device --from-file=device.json
 ```
 
-`keygen` prints the device's fingerprint, which the approver compares later.
+`keygen` writes a new file only, with mode `0600`, and refuses a path that exists. The keys are a hybrid signing key, Ed25519 together with ML-DSA-65, and a post-quantum age identity (ML-KEM-768 with X25519, recipient `age1pq1…`) that the organization's store keys are wrapped to. On stderr it prints the device's identifier, its age recipient and its fingerprint, which the approver compares later:
+
+```text
+Wrote device <identifier> to device.json.
+Recipient: age1pq1…
+Fingerprint: <fingerprint>
+```
 
 Create one credential per tenant, typically one per namespace:
 
@@ -52,7 +58,14 @@ token_sha256 = "..."
 
 `org` and `genesis` are the `id` and `genesis` values that `pasejo org join` stored for the organization in the `[[servers.orgs]]` table of your pasejo configuration. The bridge checks the membership log against that genesis hash on every read.
 
-The bridge signs in with a projected service-account token whose audience is `pasejo-server`. The server's `[[workload]]` configuration maps the service account to a machine name, for example `system:serviceaccount:pasejo:bridge` to `cluster-1`. Outside Kubernetes, or with a token that a program fetches on demand, the bridge can instead run `workload_token_command`, from the release after 2026.11.26; see [Machine sign-in](machine-sign-in.md#pasejo-bridge) for both sources and the server's issuer configuration. Mount the token, the device Secret and the configuration into the bridge's pod and start it with `pasejo-bridge serve --config /etc/pasejo-bridge/config.toml`. It listens on port 8080 unless `listen` says otherwise.
+The bridge signs in with a projected service-account token whose audience is `pasejo-server`. The server's `[[workload]]` configuration maps the service account to a machine name, for example `system:serviceaccount:pasejo:bridge` to `cluster-1`. Outside Kubernetes, or with a token that a program fetches on demand, the bridge can instead run `workload_token_command`; see [Machine sign-in](machine-sign-in.md#pasejo-bridge) for both sources and the server's issuer configuration. Mount the token, the device Secret and the configuration into the bridge's pod and start it with `pasejo-bridge serve --config /etc/pasejo-bridge/config.toml`. It listens on port 8080 unless `listen` says otherwise.
+
+Two more keys have defaults:
+
+| Key | Default | Meaning |
+|---|---|---|
+| `label` | `pasejo-bridge` | The device label approvers see next to the fingerprint when the bridge enrolls. It is independent of the machine name the server's `[[workload]]` rules assign. |
+| `timeout_seconds` | `10` | How long one request to the pasejo server may take in total before the bridge gives up on it. A read whose server request times out answers 503. |
 
 ## Approval and access
 
