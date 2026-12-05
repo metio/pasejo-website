@@ -51,6 +51,7 @@ with `cargo install pasejo`, then follow the
 - [Search secrets](how-to-search-secrets.md): find secrets by their content with `secret grep`, as plain text or a regular expression.
 - [Move a file store to a server](how-to-migrate-store.md): copy a file store into a remote store of an organization with `store migrate`.
 - [Copy and move entries between stores](how-to-copy-move-entries.md): copy or move a secret or a one-time password into another store with `--to-store`, and see who can read it there.
+- [Move a store to post-quantum recipients](how-to-move-to-post-quantum.md): replace a file store's classic recipients with post-quantum age keys.
 
 ## Together with other tools
 

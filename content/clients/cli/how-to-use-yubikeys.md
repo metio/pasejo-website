@@ -25,6 +25,8 @@ age-plugin-yubikey --list
 pasejo recipient add --public-key RECIPIENT-FROM-YUBIKEY
 ```
 
+age-plugin-yubikey 0.6.0 and later generate a tagged post-quantum identity by default (`--type tagpq`), whose recipient starts with `age1tagpq1`. Earlier releases generate classic `age1yubikey1…` recipients, which a new store accepts only with `pasejo recipient add --allow-classic` and which a store cannot mix with post-quantum recipients; [Move a store to post-quantum recipients](how-to-move-to-post-quantum.md) replaces them.
+
 We highly recommend using at least two YubiKeys for redundancy. You can add the identities and recipients from both Yubikeys to your store. If you lose one, you can still access your secrets with the other one. `pasejo` will automatically use the first available identity when decrypting a store.
 
 ## Policies

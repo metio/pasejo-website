@@ -77,7 +77,7 @@ The other tables are optional:
 | `[[workload]]` | Workload token issuers, such as a Kubernetes cluster or GitHub Actions, with rules mapping subjects to machine users; see [Machine sign-in](machine-sign-in.md) |
 | `[break_glass]` | `enabled` and the `networks` the [break-glass account](operations.md#break-glass-account) may sign in from (loopback by default) |
 | `[audit]` | [Checkpoint cadence](audit.md#checkpoints), the least time between two [audit tree heads](audit.md#audit-tree) (`tree_interval_seconds`, 3600 by default), [`retention_days`](audit.md#retention), a [copy of every event on stdout](audit.md#export-to-stdout), the operator's [signed webhook](audit.md#webhook) for every chain, and the URLs organization admins may give their [organization webhooks](audit.md#organization-webhooks) (`org_webhook_targets`: `public`, the default, for `https` to public hosts, or `any`) |
-| `[orgs]` | [Who may create organizations](../organizations/members.md#organization-creation): `anyone`, `nobody` or the `listed` `creators` |
+| `[orgs]` | [Who may create organizations](../organizations/members.md#organization-creation): `anyone`, `nobody` or the `listed` `creators`; [`require_pq_wrappings`](../organizations/post-quantum.md#server-wide-requirement) refuses classic wrappings of store keys in every organization |
 | `[plans]` | [Plan limits](plans.md#plan-catalog) for seats, devices, stores and storage, the plan new organizations get, and what happens to [lapsed organizations](plans.md#subscription-status) |
 | `[billing]` | [Paddle Billing](plans.md#paddle-billing) notifications that set organizations' plans from their subscriptions |
 | `[limits]` | [Sign-in attempts per minute and request body sizes](operations.md#limits) |
