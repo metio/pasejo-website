@@ -67,6 +67,9 @@ that asks for nothing but a code gets the entry as well.
   through their name, as in the
   [browser extension](../browser-extension/everyday-use.md#filling-a-credential). A server's
   store matches through the URL and username fields its settings name.
+- A site is matched by its host alone, whatever scheme the browser reports.
+  The browser extension's refusal of a credential stored for `https` on a page
+  served over `http` does not apply to autofill.
 - The chosen credential is released only when its secret still matches the
   request.
 - A form whose fields come from frames of different domains gets no entry.

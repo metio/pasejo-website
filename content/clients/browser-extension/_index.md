@@ -13,7 +13,9 @@ the network, and it collects no data. Its source is
 
 Filling credentials and one-time codes, choosing a store, look-alike warnings
 and stores on a pasejo server are described under [Everyday use](everyday-use.md),
-and the release log, the keyboard shortcut, the languages and the limits under
+filling sites served over `http` under
+[Sites served over http](everyday-use.md#sites-served-over-http), and the release
+log, the keyboard shortcut, the languages and the limits under
 [Reference](reference.md).
 
 ## Install
@@ -104,12 +106,22 @@ passes, and runs queries, reveals with a one-time code, the caller check and the
 release log through it. No recorded test has had a browser on Windows start the
 host and fill a page, and pinentry on Windows is untested.
 
+## Protocol version
+
 The extension and the host agree on a protocol version and refuse to work with
-each other when they differ. The host speaks version 3, and the extension
-accepts versions 2 and 3. Against a host speaking any other version N the popup
-says "Host speaks protocol N, extension speaks protocol 3. Update the pasejo
-binary or the extension so both ends match."; see
-[Upgrading](../../self-hosting/upgrading.md).
+each other when they differ. The host speaks version 4, and the extension
+accepts versions 2, 3 and 4. Version 4 names the page of a search or a fill by
+its origin, such as `https://example.com`, so the host can refuse a credential
+stored for `https` on a page served over `http`; the extension sends the
+hostname alone to an older host, which applies no such check. A host of version
+4 answers a request without a scheme with an error, and a copy of the extension
+built before pasejo-web-extension commit
+[`adccbd3`](https://github.com/metio/pasejo-web-extension/commit/adccbd3)
+accepts only versions 2 and 3, so update the extension together with pasejo or
+before it. Against a host speaking a version it does not accept, the popup says
+"Host speaks protocol N, extension speaks protocol M. Update the pasejo binary
+or the extension so both ends match.", with the host's version as N and the
+extension's as M; see [Upgrading](../../self-hosting/upgrading.md).
 
 ## Identities
 

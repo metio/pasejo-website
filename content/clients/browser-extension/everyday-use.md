@@ -12,8 +12,8 @@ and the release log and the limits under [Reference](reference.md).
 Open a site you have a credential for, click the pasejo toolbar icon or press
 Ctrl+Shift+L (⌘+Shift+L on macOS), and pick a match with "Fill" or by clicking
 its row. The list of matches carries no password and no one-time code. Picking a
-match asks the host to release that one credential for the page's hostname; the
-host decrypts the store again, checks that the secret still matches, and only then
+match asks the host to release that one credential for the page's origin, its
+scheme and host; the host decrypts the store again, checks that the secret still matches, and only then
 returns the password, which goes straight into the page. The popup closes shortly
 after a successful fill. When a release takes longer than a second, typically
 because an identity on a security key waits for a touch, the popup says "Waiting
@@ -32,6 +32,9 @@ for pasejo to decrypt NAME. If your identity is on a security key, touch it now.
 - Opening the popup grants access to the current tab only, and the grant ends
   when the tab navigates to another origin.
 
+A page served over `http` gets only the credentials stored for `http://`; see
+[Sites served over http](#sites-served-over-http).
+
 A secret can carry its own fill policy in its fields:
 
 | Field | Effect |
@@ -44,6 +47,52 @@ A secret can carry its own fill policy in its fields:
 HOST? This secret asks to be confirmed every time." and releases nothing until you
 choose "Fill now", which stays inactive for half a second so a double-click on
 "Fill" cannot confirm. The host enforces both `pasejo-fill` values itself.
+
+## Sites served over http
+
+A page served over `http` matches only URL fields stored with an explicit
+`http://`. A URL field stored for `https://`, a URL field stored without a scheme
+such as `example.com`, and a match through the secret's name all count as
+`https`, so on `http://example.com` the popup lists no secret that matches only
+through them, and the host refuses to release one. Anyone on the network path to a site served over `http`
+can replace its login form, and a credential saved for the `https` site would go
+to them. A URL field stored for `http://` matches the site over `http` and over
+`https`.
+
+Routers, printers and other appliances, and development servers on
+`http://localhost`, often offer only `http`. Their secrets fill only once a URL
+field names the scheme:
+
+```text
+hunter2
+username: admin
+url: http://192.168.1.1
+```
+
+`pasejo browser query` takes the page's origin and answers what the popup would
+list. With the secret above stored as `router` in the store `home`, and a
+secret `example` with `username: alice` and `url: https://example.com`:
+
+```console
+$ pasejo browser query https://example.com
+{"results":[{"name":"example","store":"home","username":"alice","url":"https://example.com","match_kind":"url_field","score":1.0,"confirm":false}]}
+$ pasejo browser query http://example.com
+{"results":[]}
+$ pasejo browser query http://192.168.1.1
+{"results":[{"name":"router","store":"home","username":"admin","url":"http://192.168.1.1","match_kind":"url_field","score":1.0,"confirm":false}]}
+$ pasejo browser query https://192.168.1.1
+{"results":[{"name":"router","store":"home","username":"admin","url":"http://192.168.1.1","match_kind":"url_field","score":1.0,"confirm":false}]}
+```
+
+Given a bare domain such as `example.com` instead of an origin, `browser query`
+knows no scheme and matches as for a page served over `https`.
+
+The same rule covers every frame of the page: a frame served over `http`
+receives a credential only through a URL field stored for `http://`, also when
+the page around it is served over `https`. The rule needs a host of protocol
+version 4, which receives the page's origin; an older host receives only the
+hostname and applies no scheme check; see
+[Browser extension](_index.md#protocol-version).
 
 ## Choosing a store
 
