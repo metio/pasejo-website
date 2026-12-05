@@ -57,9 +57,52 @@ pasejo browser install-manifest --browser firefox \
   --env "PINENTRY_PROGRAM=/usr/bin/pinentry-gnome3"
 ```
 
-`install-manifest` supports Linux, macOS and Windows. CI compiles and tests the
-Windows path on Windows, but nobody has driven a real browser through the host
-on Windows. Safari is not supported.
+`install-manifest` supports Linux, macOS and Windows. Safari is not supported.
+
+### Windows
+
+On Windows, browsers find native-messaging hosts through the registry. For each
+browser, `install-manifest` writes the manifest and a `.cmd` wrapper into
+`%APPDATA%\metio\pasejo\data\native-messaging\<browser>\`, as
+`wtf.metio.pasejo.json` and `wtf.metio.pasejo.cmd`, and points the default value
+of a key under `HKEY_CURRENT_USER` at the manifest:
+
+| Browser | Registry key |
+|---|---|
+| Firefox | `HKCU\Software\Mozilla\NativeMessagingHosts\wtf.metio.pasejo` |
+| Chrome | `HKCU\Software\Google\Chrome\NativeMessagingHosts\wtf.metio.pasejo` |
+| Chromium | `HKCU\Software\Chromium\NativeMessagingHosts\wtf.metio.pasejo` |
+| Edge | `HKCU\Software\Microsoft\Edge\NativeMessagingHosts\wtf.metio.pasejo` |
+| Brave | `HKCU\Software\BraveSoftware\Brave-Browser\NativeMessagingHosts\wtf.metio.pasejo` |
+| Vivaldi | `HKCU\Software\Vivaldi\NativeMessagingHosts\wtf.metio.pasejo` |
+| Opera | `HKCU\Software\Opera Software\NativeMessagingHosts\wtf.metio.pasejo` |
+
+The keys for Firefox, Chrome, Chromium and Edge follow their vendors'
+documentation; the ones for Brave, Vivaldi and Opera are best-effort and have
+not been checked against those browsers. Running `install-manifest` again
+rewrites the files and the registry value. To unregister a browser, delete its
+registry key and its folder under `native-messaging`.
+
+The `.cmd` wrapper sets each `--env` variable with `set "KEY=VALUE"` and then
+starts `pasejo.exe browser host` with the allowed extension and the arguments the
+browser passes. A value containing a double quote or a line break cannot be
+written that way, and `install-manifest` refuses it. Paths with spaces or
+non-ASCII characters work. Point `PINENTRY_PROGRAM` at the full path of a
+pinentry program through `--env`, because the host otherwise looks for
+`pinentry` on the `PATH` the browser hands it:
+
+```powershell
+pasejo browser install-manifest --browser edge --extension-id <id> `
+  --env "PASEJO_CONFIG=C:\Users\me\pasejo\config.toml" `
+  --env "PINENTRY_PROGRAM=C:\path\to\pinentry.exe"
+```
+
+CI tests the Windows host end to end on x86_64 and ARM64 Windows: it registers
+the host for Chrome, Edge and Firefox, checks the registry value, the manifest and
+the wrapper, starts each wrapper through `cmd.exe` with the arguments its browser
+passes, and runs queries, reveals with a one-time code, the caller check and the
+release log through it. No recorded test has had a browser on Windows start the
+host and fill a page, and pinentry on Windows is untested.
 
 The extension and the host agree on a protocol version and refuse to work with
 each other when they differ. The host speaks version 3, and the extension

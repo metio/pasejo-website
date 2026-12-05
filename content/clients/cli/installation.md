@@ -23,11 +23,12 @@ such as `2026.11.26`.
 | Linux x86_64 | `pasejo-x86_64-unknown-linux-gnu.tar.gz`, `pasejo-x86_64-unknown-linux-musl.tar.gz` |
 | Linux aarch64 | `pasejo-aarch64-unknown-linux-gnu.tar.gz`, `pasejo-aarch64-unknown-linux-musl.tar.gz` |
 | macOS | `pasejo-x86_64-apple-darwin.tar.gz`, `pasejo-aarch64-apple-darwin.tar.gz` |
-| Windows | `pasejo-x86_64-pc-windows-msvc.tar.gz`, `pasejo-x86_64-pc-windows-gnu.tar.gz`, `pasejo-aarch64-pc-windows-msvc.tar.gz` |
+| Windows x86_64 | `pasejo-x86_64-pc-windows-msvc.zip`, `pasejo-x86_64-pc-windows-gnu.zip` |
+| Windows ARM64 | `pasejo-aarch64-pc-windows-msvc.zip` |
 
-Each archive holds the `pasejo` binary, its license and the README. Download the
-archive for your system and `SHA256SUMS` with its signature bundle, then check
-both before you unpack:
+Each archive holds the `pasejo` binary (`pasejo.exe` on Windows), its license and
+the README. Download the archive for your system and `SHA256SUMS` with its
+signature bundle, then check both before you unpack:
 
 ```console {title="Verify a release"}
 $ cosign verify-blob SHA256SUMS \
@@ -48,6 +49,46 @@ $ tar -xzf pasejo-x86_64-unknown-linux-musl.tar.gz
 $ ./pasejo --version
 pasejo 2026.11.26
 ```
+
+## Windows
+
+pasejo is not available through winget. Install it from the zip archive for
+your processor: `pasejo-x86_64-pc-windows-msvc.zip` for most computers,
+`pasejo-aarch64-pc-windows-msvc.zip` for Windows on ARM. The archive has no
+installer; it holds `pasejo.exe`, the license and the README.
+
+`cosign verify-blob` checks `SHA256SUMS` on Windows with the same arguments as
+above. PowerShell compares the archive with its line in the file:
+
+```powershell {title="Check the archive in PowerShell"}
+$expected = ((Select-String -Path SHA256SUMS -Pattern 'pasejo-x86_64-pc-windows-msvc.zip').Line -split '\s+')[0]
+(Get-FileHash pasejo-x86_64-pc-windows-msvc.zip -Algorithm SHA256).Hash -eq $expected
+```
+
+The second line prints `True` when the archive matches. Then extract
+`pasejo.exe` into a folder of its own and add that folder to the `PATH` of your
+user account, so that new terminals find `pasejo`:
+
+```powershell {title="Install pasejo.exe for the current user"}
+$dir = Join-Path $env:LOCALAPPDATA 'Programs\pasejo'
+Expand-Archive pasejo-x86_64-pc-windows-msvc.zip -DestinationPath $dir -Force
+$path = [Environment]::GetEnvironmentVariable('Path', 'User')
+[Environment]::SetEnvironmentVariable('Path', "$path;$dir", 'User')
+```
+
+Open a new terminal afterwards and run `pasejo --version`. The folder
+`%LOCALAPPDATA%\Programs\pasejo` is an example; any folder works, including one
+whose path holds spaces or non-ASCII characters.
+
+### Authenticode and SmartScreen
+
+The release workflow signs `pasejo.exe` with Authenticode when a code-signing
+certificate is configured for it. The Windows binaries on the releases page
+carry no Authenticode signature at present, so the file's properties show no
+digital signature, `Get-AuthenticodeSignature .\pasejo.exe` reports `NotSigned`,
+and Windows SmartScreen may warn when you start a `pasejo.exe` downloaded with a
+browser. The cosign signature over `SHA256SUMS` together with the checksum
+check above is what proves that the archive came from pasejo's release workflow.
 
 ## Cargo
 
