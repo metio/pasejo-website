@@ -41,12 +41,12 @@ picks the language matching its own user interface and falls back to English.
 
 ## Limits
 
-- The popup is the only entry point. The extension draws nothing inside web pages,
-  which a page could overlay.
+- The popup and the passkey window are the only places the extension shows
+  anything. It draws nothing inside web pages, which a page could overlay.
 - The extension adds no secrets. New logins are added with the CLI or the
   [Android app](../android/_index.md); the one exception is passkeys, which a website's
-  registration saves into the store you pick once passkeys are turned on in the
-  extension's options.
+  registration saves into the store you pick once
+  [passkeys](everyday-use.md#passkeys) are turned on in the extension's options.
 - Installing the extension grants it no access to any website. Its host
   permissions are optional, and the browser asks for them only when you turn on
   passkeys in the extension's options.

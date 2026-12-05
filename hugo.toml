@@ -109,6 +109,11 @@ pygmentsUseClasses = true
     url = "/clients/cli/"
     weight = 4
   [[menu.main]]
+    parent = "clients"
+    name = "Use passkeys"
+    url = "/clients/passkeys/"
+    weight = 5
+  [[menu.main]]
     identifier = "android"
     name = "Android app"
     url = "/clients/android/"

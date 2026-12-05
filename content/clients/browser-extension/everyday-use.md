@@ -139,6 +139,58 @@ the stored ones. The popup names at most three domains, in their ASCII form, so 
 internationalized domain shows as `xn--…` and cannot imitate another one in the
 warning itself.
 
+## Passkeys
+
+The extension signs in with passkeys from your stores and saves the passkeys
+websites register into a store you pick. It is off until you turn it on in the
+extension's options with "Offer passkeys from pasejo on websites". The browser
+then asks for access to every `https` website and to `http` pages on `localhost`
+and its subdomains, because a small script has to run on each page before the
+page's own scripts; the script only passes passkey requests to pasejo and draws
+nothing into the page. Turning the option off removes that access again. When the
+installed pasejo does not offer passkeys, the options page says "The installed
+pasejo does not offer passkeys. Update pasejo to use them." What a stored passkey
+is, which stores accept one and what sharing one means are in
+[Use passkeys](../passkeys.md).
+
+When a page asks for a passkey, the extension opens a pasejo window:
+
+- **Sign-in.** The extension asks every store for passkeys of the page's relying
+  party. The window, "Sign in to RP with a passkey", lists each match with its
+  user name, its name and its store; pick one, and the host signs the sign-in
+  with it. When the passkey's login carries `pasejo-confirm`, the row asks "Sign
+  in to RP with NAME? This login asks to be confirmed every time." and signs only
+  after "Sign in now", which stays inactive for half a second. When no store holds
+  a passkey for the page, the request goes to the browser without a window, unless
+  a stored relying party resembles the page; then the window warns "Careful: you
+  have no passkey for RP, but it looks like LOOKALIKES, where you do. Check the
+  address bar before you go on."
+- **Registration.** The window, "Save a passkey for RP", shows the account the
+  website names and offers a "Store" dropdown with every store and a "Name" field
+  filled with the relying party. "Save passkey" creates the passkey in that store;
+  a login of the same name lends it its fill and confirm settings.
+
+While the host works, the window says "Waiting for pasejo. If your identity is on
+a security key, touch it now." "Use another authenticator" passes the request to
+the browser's own passkey handling, and "Cancel" or closing the window refuses it.
+When the host refuses, the window shows why and lets you pick again:
+
+| Message | Cause |
+|---|---|
+| "The store refuses passkeys: more than one person reads it, or its passkey setting forbids them. Pick another store." | The store does not accept new passkeys. |
+| "The store already holds a passkey under this name. Pick another name." | The name is taken in that store. |
+| "The website accepts no key type pasejo creates (ES256)." | The registration offers no ES256. |
+| "pasejo does not use passkeys of this website on this page." | The page may not use the relying party's passkeys. |
+
+When the website's exclusion list names a passkey the chosen store already holds,
+the registration ends with the error WebAuthn prescribes for that case and the
+window closes. The extension leaves to the browser, without a window, requests
+from frames, passkey suggestions in the browser's autofill, silent requests,
+requests that require user verification, registrations that ask for a
+cross-platform authenticator such as a security key, and registrations that offer
+no ES256. Each sign-in is recorded in the [release log](reference.md#release-log) with the
+kind `passkey`.
+
 ## Stores on a pasejo server
 
 The host also fills from stores your installation holds on a

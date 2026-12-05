@@ -32,6 +32,10 @@ approved devices of its organization, whichever client each device is.
   password managers, and hands secrets to scripts and services. It runs on
   Linux, macOS and Windows.
 
+Passkeys span the browser extension and the command line; see
+[Use passkeys](passkeys.md) to keep passkeys in stores, sign in with them in the
+browser and decide which stores accept them.
+
 Other tools read pasejo stores as well: the fnox plugin through the command
 line, and the External Secrets bridge from a pasejo server. See
 [Integrations](../integrations/_index.md).
