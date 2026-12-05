@@ -114,7 +114,7 @@ The access token has to be a JWT that carries `iss`, `sub`, `exp` and an `aud` m
 
 ## pasejo-bridge
 
-The [External Secrets bridge](external-secrets.md) takes the same two sources in its configuration, and names exactly one of them. `workload_token_file` is the projected service-account token shown above. `workload_token_command` is the program followed by its arguments as a list, which the bridge runs as described for the CLI: without a shell, with the trimmed standard output as the token, killed after 60 seconds, and again whenever its session expires.
+The [External Secrets bridge](../integrations/external-secrets.md) takes the same two sources in its configuration, and names exactly one of them. `workload_token_file` is the projected service-account token shown above. `workload_token_command` is the program followed by its arguments as a list, which the bridge runs as described for the CLI: without a shell, with the trimmed standard output as the token, killed after 60 seconds, and again whenever its session expires.
 
 ```toml
 server = "https://pasejo.example"

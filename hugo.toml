@@ -22,7 +22,7 @@ pygmentsUseClasses = true
   shortName = "pasejo"
   # The key tip of the pasejo mark, the one node in the project's accent.
   projectAccent = "lilac"
-  mainSections = ["get-started", "clients", "commands", "self-hosting", "migrations", "compliance"]
+  mainSections = ["get-started", "clients", "integrations", "commands", "self-hosting", "migrations", "compliance"]
   author = "metio.wtf"
   # The header's GitHub link and the "Edit this page" and "History" links of
   # every page share this repository, which holds the site's sources. The
@@ -96,11 +96,6 @@ url: https://example.com"""
     name = "Command line"
     url = "/clients/cli/"
     weight = 4
-  [[menu.main]]
-    parent = "clients"
-    name = "fnox plugin"
-    url = "/clients/fnox-plugin/"
-    weight = 5
   [[menu.main]]
     identifier = "android"
     name = "Android app"
@@ -262,6 +257,21 @@ url: https://example.com"""
     url = "/commands/"
     weight = 21
   [[menu.main]]
+    identifier = "integrations"
+    name = "Integrations"
+    url = "/integrations/"
+    weight = 50
+  [[menu.main]]
+    parent = "integrations"
+    name = "fnox plugin"
+    url = "/integrations/fnox-plugin/"
+    weight = 1
+  [[menu.main]]
+    parent = "integrations"
+    name = "External Secrets bridge"
+    url = "/integrations/external-secrets/"
+    weight = 2
+  [[menu.main]]
     identifier = "organizations"
     name = "Organizations"
     url = "/organizations/"
@@ -311,11 +321,6 @@ url: https://example.com"""
     name = "Machine sign-in"
     url = "/self-hosting/machine-sign-in/"
     weight = 3
-  [[menu.main]]
-    parent = "self-hosting"
-    name = "External Secrets bridge"
-    url = "/self-hosting/external-secrets/"
-    weight = 4
   [[menu.main]]
     parent = "self-hosting"
     name = "Audit trail"

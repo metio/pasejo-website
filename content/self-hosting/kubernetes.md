@@ -7,7 +7,7 @@ weight: 3
 [kurly](https://github.com/metio/kurly) carries two Jsonnet workloads for pasejo:
 `workloads/pasejo/server.libsonnet` for [pasejo-server](server.md) and
 `workloads/pasejo/bridge.libsonnet` for the
-[External Secrets bridge](external-secrets.md). Both run the signed upstream
+[External Secrets bridge](../integrations/external-secrets.md). Both run the signed upstream
 images (`ghcr.io/metio/pasejo-server` and `ghcr.io/metio/pasejo-bridge`, pinned by
 tag and digest) as uid 65532 with a read-only
 root filesystem. kurly writes no Secret for either; you create the Secrets they
@@ -91,7 +91,7 @@ kubectl exec deploy/pasejo-server -- pasejo-server break-glass create
 
 The bridge runs as a machine device of one organization. Create its device keys
 and one credential per tenant with the `pasejo-bridge` binary, as described in
-[External Secrets bridge](external-secrets.md), then deploy it beside External
+[External Secrets bridge](../integrations/external-secrets.md), then deploy it beside External
 Secrets Operator:
 
 ```jsonnet {title="main.jsonnet"}
@@ -133,7 +133,7 @@ settings={
 
 Until an admin approves the device, every read answers 503 and `/readyz` keeps the
 pod out of the Service. Approve it and grant it stores with the commands in
-[External Secrets bridge](external-secrets.md#approval-and-access).
+[External Secrets bridge](../integrations/external-secrets.md#approval-and-access).
 
 | Parameter | Default | Meaning |
 |---|---|---|
