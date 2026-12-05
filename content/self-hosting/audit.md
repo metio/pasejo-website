@@ -14,7 +14,7 @@ The server keeps three kinds of chains:
 - Each account has a chain named `account:` followed by the user identifier. It holds the events outside any organization that the person or machine caused, such as sign-ins.
 - Events that name neither an organization nor a user, such as `server.start`, break-glass administration and refused requests that name no known organization or account, go to the operator's chain, named `server`.
 
-An event carries a sequence number that starts at 1 in each chain, the time in milliseconds since the Unix epoch, the organization, the acting user and device, the session kind (`person`, `machine`, `break-glass` or `emergency`), the client's address and user agent, the action, the store, object and version it touched, the outcome (`ok` or `denied`) and a free-text detail. Its `hash` is the SHA-256 of the previous event's hash followed by the JSON serialization of every other field, in that order. The first event of a chain follows a hash of 32 zero bytes. Hashes are base64url without padding, identifiers are 32 lowercase hexadecimal characters.
+An event carries a sequence number that starts at 1 in each chain, the time in milliseconds since the Unix epoch, the organization, the acting user and device, the session kind (`person`, `machine`, `break-glass`, `emergency` or `paper`), the client's address and user agent, the action, the store, object and version it touched, the outcome (`ok` or `denied`) and a free-text detail. Its `hash` is the SHA-256 of the previous event's hash followed by the JSON serialization of every other field, in that order. The first event of a chain follows a hash of 32 zero bytes. Hashes are base64url without padding, identifiers are 32 lowercase hexadecimal characters.
 
 ```json
 {
@@ -39,7 +39,7 @@ An event carries a sequence number that starts at 1 in each chain, the time in m
 
 The server writes the event before it answers. Every object a client reads produces its own `object.read` event before the server releases the ciphertext, and a request fails when its event cannot be stored. Refused requests on `/v1/`, `/scim/` and `/auth/` are recorded as `request.refused` with the method, path, status and error code in `detail`; requests to other paths are left out, so scanners probing for files cannot fill the chain. Reading the audit trail is itself recorded as `audit.read`.
 
-Other actions include `auth.oidc`, `auth.workload`, `auth.emergency`, `device.enroll`, `log.append`, `log.propose`, `commit`, `object.write`, `object.delete`, `keys.read`, `index.read`, `lookup.read`, `recovery.export`, `review.create`, `review.decide`, `scim.token.create`, `checkpoint.cosign`, `break-glass.login` and `object.read.offline`. The last one records reads a device reported from its offline copy while the organization allows offline reads.
+Other actions include `auth.oidc`, `auth.workload`, `auth.emergency`, `auth.paper`, `device.enroll`, `log.append`, `log.propose`, `commit`, `object.write`, `object.delete`, `keys.read`, `index.read`, `lookup.read`, `recovery.export`, `review.create`, `review.decide`, `scim.token.create`, `checkpoint.cosign`, `break-glass.login` and `object.read.offline`. The last one records reads a device reported from its offline copy while the organization allows offline reads.
 
 ## Checkpoints
 
@@ -122,7 +122,7 @@ Each request is a `POST` with a JSON body holding one chain's events in order:
 
 Each event carries the fields described in [Chains and events](#chains-and-events) plus an `id`, the chain name and the sequence number joined by a colon (`0f1e2d3c4b5a69788796a5b4c3d2e1f0:42`, `server:7`, `account:<user>:3`).
 
-`alert` is `true` when the batch contains a successful `break-glass.login` or `auth.paper` event. Such a sign-in also wakes the delivery at once; otherwise an idle server looks for new events every five seconds.
+`alert` is `true` when the batch contains a successful `break-glass.login` or a successful `auth.paper`, the sign-in of a [paper device](../organizations/paper-devices.md). Such a sign-in also wakes the delivery at once; otherwise an idle server looks for new events every five seconds.
 
 Two headers authenticate the request. `pasejo-timestamp` holds the sending time in milliseconds since the Unix epoch, and `pasejo-signature` holds `sha256=` followed by the lowercase hexadecimal HMAC-SHA256, keyed with the secret, of the timestamp, a `.` and the raw body. A receiver recomputes the HMAC over the exact bytes it received, compares it in constant time and rejects timestamps too far from its own clock:
 
