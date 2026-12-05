@@ -6,7 +6,7 @@ weight: 20
 
 Each client installs on its own:
 
-- [Android app](../clients/android.md#install): the signed APK from the releases page of pasejo-android.
+- [Android app](../clients/android/_index.md#install): the signed APK from the releases page of pasejo-android.
 - [Browser extension](../clients/browser-extension.md#install): built from source, together with the native-messaging host of the CLI.
 - [Command line](cli.md): signed release archives for Linux, macOS and Windows, or `cargo install`.
 - [pasejo-server](../self-hosting/server.md): the signed container image or the release binaries.

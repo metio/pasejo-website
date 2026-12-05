@@ -8,7 +8,7 @@ pasejo keeps secrets in stores encrypted with [age](https://age-encryption.org/)
 
 Several clients work with the same stores and organizations:
 
-- The [Android app](../clients/android.md) opens store files on the phone and the stores of a server, and fills logins in apps and browsers through Android's autofill framework.
+- The [Android app](../clients/android/_index.md) opens store files on the phone and the stores of a server, and fills logins in apps and browsers through Android's autofill framework.
 - The [browser extension](../clients/browser-extension.md) fills credentials from a store into web forms in Firefox and Chromium-family browsers, through the native-messaging host of the CLI.
 - The [browser console](../clients/console.md) administers an organization on a server.
 - The [command line](../clients/cli/_index.md) manages store files and the remote stores of a server.

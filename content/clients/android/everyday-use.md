@@ -1,13 +1,15 @@
 ---
-title: "Stores on Android"
+title: "Everyday use"
+aliases:
+  - /clients/android-stores/
 description: "Add stores in the pasejo Android app, connect it to a server and wait for approval, lock it, manage store files and their recipients, sync stores in git repositories, show one-time codes, and forget a server or remove the device."
 weight: 2
 ---
 
 The Android app holds the stores of one pasejo server, store files and store
 files kept in a git repository side by side, and one unlock opens all of them.
-Installation, device keys, autofill and managed configuration are described
-under [Android app](android.md).
+Installation, device keys and managed configuration are described under
+[Android app](_index.md), and autofill under [Autofill](autofill.md).
 
 ## First run
 
@@ -17,7 +19,7 @@ which offers two ways in:
 - **Add store** opens the [Add store sheet](#add-store-sheet).
 - **Move from Google Password Manager** creates a store file and opens the
   import; see
-  [Migrate from Google Password Manager](../migrations/migrate-from-google-password-manager.md).
+  [Migrate from Google Password Manager](../../migrations/migrate-from-google-password-manager.md).
 
 When managed configuration sets `server_url`, the app opens on the
 [server set-up](#server-set-up) instead of the welcome screen.
@@ -31,7 +33,7 @@ places:
 | Place | What it does |
 |---|---|
 | "On your organization's server" | Opens the [server set-up](#server-set-up). Shown only while the phone has no server; the app holds one server at a time. |
-| "In a git repository" | Sets up a store file that syncs with a git repository over SSH, with a deploy key the app creates for that store (see [Store files](android.md#store-files)). |
+| "In a git repository" | Sets up a store file that syncs with a git repository over SSH, with a deploy key the app creates for that store (see [Store files](_index.md#store-files)). |
 | "In a file" | **Open existing** adds a [store file you already have](#existing-store-files); **New** [creates one](#new-store-files). |
 
 ## Server set-up
@@ -48,7 +50,7 @@ places:
 **Continue** becomes available once the first three fields are filled. The app
 then creates the device keys and contacts the server. A note above the button
 says whether the phone keeps the device keys inside its secure hardware or seals
-them with keys kept there (see [Keys and unlocking](android.md#keys-and-unlocking)).
+them with keys kept there (see [Keys and unlocking](_index.md#keys-and-unlocking)).
 Fields that managed configuration sets are filled in, locked and marked "Set by
 your organization".
 
@@ -89,7 +91,7 @@ approver runs, ready to paste:
 pasejo org approve <device> --fingerprint '<device fingerprint>' --org <organization>
 ```
 
-See [Fingerprints and approval](../organizations/devices.md#fingerprints-and-approval)
+See [Fingerprints and approval](../../organizations/devices.md#fingerprints-and-approval)
 for the approver's side.
 The app asks the server again each time it shows the screen, for example when
 you return to the app. When the server cannot be reached, the screen names the
@@ -122,7 +124,7 @@ server's stores did not open while the store files did, with **Sign in**,
 **Try again** or [**Forget server**](#forget-server) where one of them helps.
 Below the list, "Stay unlocked for" chooses how long the stores stay open after
 an unlock, within the limit managed configuration or the organization set (see
-[Policy keys](android.md#policy-keys)).
+[Policy keys](_index.md#policy-keys)).
 
 The top bar holds the [This phone](#this-phone-screen) button, the
 [Lock](#lock) button and a menu with the import from and the export for Google
@@ -239,7 +241,7 @@ screen. It shows:
 - the phone's name among a store's recipients, which is its model name;
 - whether pasejo is the phone's autofill service, and for Chrome whether it
   hands its forms to that service, with buttons to the settings that change
-  either (see [Autofill status](android.md#autofill-status));
+  either (see [Autofill status](autofill.md#autofill-status));
 - the command that adds the phone to a store on a computer, with **Copy**;
 - under "Repositories", each store in a git repository with the short
   fingerprint of its deploy key; tapping one opens its [Sync screen](#git-sync).
@@ -255,18 +257,18 @@ phone cannot encrypt to." Such recipients are those of age plugins other than
 age-plugin-yubikey, SSH key types age does not encrypt to, and keys that do not
 parse. The phone reveals and copies secrets and shows time-based codes there,
 but offers no edits, no recipient changes and no HOTP codes, and the
-[save screen](android.md#saving-logins) leaves the store out. Remove the
+[save screen](autofill.md#saving-logins) leaves the store out. Remove the
 recipient on a computer to make the store writable on the phone again.
 
 ### Store files locked by policy
 
 While the phone is signed in to an organization whose
-[`file_stores_allowed`](../organizations/policies.md#policy-keys) policy is
+[`file_stores_allowed`](../../organizations/policies.md#policy-keys) policy is
 `false`, the app locks the store files that are open and refuses to open,
 create or save store files. The store files stay in the stores list, each with
 the line "The policy file_stores_allowed forbids this." The organization's
 `export_allowed` holds for store files the same way and stops their
-[export for Google Password Manager](../migrations/migrate-from-google-password-manager.md).
+[export for Google Password Manager](../../migrations/migrate-from-google-password-manager.md).
 
 ## Git sync
 

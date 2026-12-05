@@ -298,7 +298,7 @@ hashes from identical contents.
 - The popup is the only entry point. The extension draws nothing inside web pages,
   which a page could overlay.
 - The extension adds no secrets. New logins are added with the CLI or the
-  [Android app](android.md); the one exception is passkeys, which a website's
+  [Android app](android/_index.md); the one exception is passkeys, which a website's
   registration saves into the store you pick once passkeys are turned on in the
   extension's options.
 - Installing the extension grants it no access to any website. Its host

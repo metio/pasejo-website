@@ -6,7 +6,7 @@ weight: 10
 
 `pasejo export google-csv` writes a store as the CSV file that Google Password
 Manager imports, and that `pasejo import google-csv` reads back. The
-[Android app](../clients/android.md) writes the same format for a store file on
+[Android app](../clients/android/_index.md) writes the same format for a store file on
 the phone.
 
 ## Exporting with the command line
