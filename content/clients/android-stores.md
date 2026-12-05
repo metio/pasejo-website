@@ -1,6 +1,6 @@
 ---
 title: "Stores on Android"
-description: "Add stores in the pasejo Android app, connect it to a server and wait for approval, lock it, manage store files and their recipients, show one-time codes, and forget a server or remove the device."
+description: "Add stores in the pasejo Android app, connect it to a server and wait for approval, lock it, manage store files and their recipients, sync stores in git repositories, show one-time codes, and forget a server or remove the device."
 weight: 2
 ---
 
@@ -110,7 +110,7 @@ that says what it is or what waits:
 | "Git repository" | A store file kept in a git repository. |
 | "Unsaved changes" | A change was not written to the file. The **Try again** button beside it saves again. |
 | "Waiting to push" | A change to a store in a git repository is saved on the phone and goes to the repository once the phone reaches it. |
-| "Server key changed, sync stopped" | The git host presented another SSH host key than the one you confirmed. The store syncs again once you compare and confirm the new key in its Sync screen. |
+| "Server key changed, sync stopped" | The git host presented another SSH host key than the one you confirmed. The store syncs again once you compare and confirm the new key in its [Sync screen](#git-sync). |
 | An error | The store file did not open, for example "The store file is not encrypted to this phone." |
 
 A server's stores carry no line. Without any store, the list says "No store has
@@ -239,10 +239,10 @@ screen. It shows:
 - the phone's name among a store's recipients, which is its model name;
 - whether pasejo is the phone's autofill service, and for Chrome whether it
   hands its forms to that service, with buttons to the settings that change
-  either;
+  either (see [Autofill status](android.md#autofill-status));
 - the command that adds the phone to a store on a computer, with **Copy**;
 - under "Repositories", each store in a git repository with the short
-  fingerprint of its deploy key.
+  fingerprint of its deploy key; tapping one opens its [Sync screen](#git-sync).
 
 A phone without keys says so; the app creates them when you add or create a
 store file or connect to a server.
@@ -267,6 +267,83 @@ create or save store files. The store files stay in the stores list, each with
 the line "The policy file_stores_allowed forbids this." The organization's
 `export_allowed` holds for store files the same way and stops their
 [export for Google Password Manager](../migrations/migrate-from-google-password-manager.md).
+
+## Git sync
+
+A store in a git repository syncs on its own: every save commits and pushes, and
+a background job pushes what waits and fetches the branch while the app is
+closed. The Sync screen shows where each such store stands and syncs it on
+demand.
+
+### Sync screen
+
+"Sync *store*" opens from the **Sync** button in the top bar of the store's
+entries, from the store's row under "Repositories" on the
+[This phone screen](#this-phone-screen), and from the stores list for a store in
+a git repository that did not open. It shows:
+
+- the repository's address, branch and file path;
+- "Last synced *time*", or "Not synced yet";
+- "Saved on this phone. It goes to the repository once the phone reaches it."
+  while a commit waits to be pushed;
+- **Sync now**;
+- the deploy key, "Lets this phone sync *store* with its repository", with its
+  short fingerprint, the full key behind **Show full key**, and **Copy**,
+  **Share** and **Show QR**;
+- under "Server key", the SHA256 fingerprint of the SSH host key you confirmed,
+  with "Confirmed *time*".
+
+**Sync now** fetches the branch, merges it with the phone's changes after an
+authentication, and pushes. It works while the store is open and no changed
+host key stops the sync. When the same entries changed on both sides, nothing
+is pushed and the store opens with the conflicting entries named, as for a
+[store file](#secrets-in-store-files). When another device pushed between the
+fetch and the merge, the screen says "Another device changed the store while it
+synced. Your changes stay on this phone; sync again to merge them."
+
+### Commits waiting to push
+
+A save that cannot reach the repository stays on the phone as a commit. The
+stores list marks the store "Waiting to push", and the Sync screen says the save
+goes to the repository once the phone reaches it. The app pushes it as soon as
+the phone has a network, and **Sync now** pushes it as well.
+An HOTP code from that store shows only once the push of its advanced counter
+was accepted (see [One-time codes](#one-time-codes)). Removing the store from
+pasejo loses a commit that was not pushed.
+
+### Background sync
+
+While at least one store lives in a git repository, Android's WorkManager runs a
+sync every 15 minutes whenever the phone has a network, and once more soon after
+a save that waits. The job needs no authentication, because the deploy keys need
+none:
+
+- For an open store, it saves the phone's changes when the file did not move
+  on, pushes, and fetches the branch.
+- For a store that is not open, it pushes the commit an earlier save left.
+- A merge with changes from another device needs the phone's key, so it waits
+  for the next save, **Sync now** or unlock.
+- A store whose host presented another key is skipped.
+
+When a host cannot be reached, the job runs again later, waiting longer each
+time. Other failures show at the store's next sync in the app.
+
+### Changed host keys
+
+The app connects only to the SSH host key you confirmed during the set-up. When
+the host presents another key, every sync of that store stops, including the
+background sync. The stores list marks the store "Server key changed, sync
+stopped", an unlock that fails on it opens the Sync screen, and the Sync screen
+says "The git host presented another key than the one you confirmed. Syncing
+stops until you compare the new key and confirm it." with the fingerprint under
+"Key the host presented".
+
+Compare that fingerprint with the one your git host publishes for its SSH
+server. Only when they match, tap **Confirm the new key** and confirm the dialog
+"Confirm only if *fingerprint* is the fingerprint your git host publishes." The
+app then fetches the branch with the new key and pins it, with the current time
+as "Confirmed *time*". When the host presents yet another key by then, nothing is pinned and the
+screen shows that key's fingerprint instead.
 
 ## One-time codes
 
