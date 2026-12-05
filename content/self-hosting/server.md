@@ -77,7 +77,7 @@ The other tables are optional:
 | `[[workload]]` | Workload token issuers, such as a Kubernetes cluster or GitHub Actions, with rules mapping subjects to machine users; see [Machine sign-in](machine-sign-in.md) |
 | `[break_glass]` | `enabled` and the `networks` the [break-glass account](operations.md#break-glass-account) may sign in from (loopback by default) |
 | `[audit]` | [Checkpoint cadence](audit.md#checkpoints), the least time between two [audit tree heads](audit.md#audit-tree) (`tree_interval_seconds`, 3600 by default), [`retention_days`](audit.md#retention), a [copy of every event on stdout](audit.md#export-to-stdout), the operator's [signed webhook](audit.md#webhook) for every chain, and the URLs organization admins may give their [organization webhooks](audit.md#organization-webhooks) (`org_webhook_targets`: `public`, the default, for `https` to public hosts, or `any`) |
-| `[orgs]` | [Who may create organizations](../organizations/members.md#organization-creation): `anyone`, `nobody` or the `listed` `creators` |
+| `[orgs]` | [Who may create organizations](../organizations/members.md#organization-creation): `anyone`, `nobody` or the `listed` `creators`; [founding grants](#founding-grants) add single accounts on top |
 | `[plans]` | [Plan limits](plans.md#plan-catalog) for seats, devices, stores and storage, the plan new organizations get, and what happens to [lapsed organizations](plans.md#subscription-status) |
 | `[billing]` | [Paddle Billing](plans.md#paddle-billing) notifications that set organizations' plans from their subscriptions |
 | `[limits]` | [Sign-in attempts per minute and request body sizes](operations.md#limits) |
@@ -160,6 +160,35 @@ The import signs the archive's checkpoints again with this server's checkpoint k
 
 [Moving an organization](moving.md) describes the archive, every check of the import and what admins set up again afterwards.
 
+## Founding grants
+
+A founding grant lets one account create organizations whatever `[orgs]` allows, `creation = "nobody"` included. It names the account by its identifier, which makes it the way to let a passkey account found an organization on a server that lists `creators`: a passkey account has no email address the list could match. A person whose account may not create organizations finds its identifier on the start screen of the [browser console](../clients/console/_index.md#founding-an-organization), next to a **Copy** button, and passes it to you.
+
+```sh
+podman exec pasejo-server pasejo-server founding allow 6f1c0b9e2d4a48c7a3e5b0f19d2c7e84
+podman exec pasejo-server pasejo-server founding list
+podman exec pasejo-server pasejo-server founding revoke 6f1c0b9e2d4a48c7a3e5b0f19d2c7e84
+```
+
+`founding allow` refuses an identifier that no account on the server has, and reports an account that already holds a grant without changing anything. `founding list` prints one line per grant, the account's identifier and the time of the grant separated by a tab, oldest grant first. `founding revoke` takes the grant back. Organizations the account already created stay as they are, and the account keeps whatever right `[orgs]` gives it. Against a server with one account, the commands print:
+
+```text
+$ pasejo-server founding allow 6f1c0b9e2d4a48c7a3e5b0f19d2c7e84
+6f1c0b9e2d4a48c7a3e5b0f19d2c7e84 may found organizations
+$ pasejo-server founding allow 6f1c0b9e2d4a48c7a3e5b0f19d2c7e84
+6f1c0b9e2d4a48c7a3e5b0f19d2c7e84 already may found organizations
+$ pasejo-server founding list
+6f1c0b9e2d4a48c7a3e5b0f19d2c7e84	2026-12-05T12:59:43.522Z
+$ pasejo-server founding revoke 6f1c0b9e2d4a48c7a3e5b0f19d2c7e84
+revoked the founding grant of 6f1c0b9e2d4a48c7a3e5b0f19d2c7e84
+$ pasejo-server founding revoke 6f1c0b9e2d4a48c7a3e5b0f19d2c7e84
+6f1c0b9e2d4a48c7a3e5b0f19d2c7e84 had no founding grant
+$ pasejo-server founding allow 0123456789abcdef0123456789abcdef
+error: no account 0123456789abcdef0123456789abcdef
+```
+
+Each grant and each revocation that changed something is recorded in the `server` chain of the [audit trail](audit.md#chains-and-events) as `founding.allow` or `founding.revoke`, with the account's identifier as its detail. A grant leaves the plan limit [`orgs_per_account`](plans.md#plan-catalog) in force: the server still refuses a further organization once the account founded that many.
+
 ## Next steps
 
-Register a device with `pasejo server login <public_url>` and create an organization with `pasejo org create`; see [pasejo server](../commands/pasejo-cmd-server.md) and [pasejo org](../commands/pasejo-cmd-org.md). The [browser console](../clients/console/_index.md) is served at `<public_url>/console/` and creates an organization as well, with the browser as its first device; see [Organization creation](../organizations/members.md#organization-creation). To sign in CI jobs and other machines without a person, see [Machine sign-in](machine-sign-in.md). [Members and roles](../organizations/members.md) describes who may do what in an organization, and [Devices](../organizations/devices.md) how devices are approved. To serve secrets to Kubernetes, see [External Secrets bridge](../integrations/external-secrets.md).
+Register a device with `pasejo server login <public_url>` and create an organization with `pasejo org create`; see [pasejo server](../commands/pasejo-cmd-server.md) and [pasejo org](../commands/pasejo-cmd-org.md). The [browser console](../clients/console/_index.md) is served at `<public_url>/console/` and creates an organization as well, with the browser as its first device; see [Founding an organization](../clients/console/_index.md#founding-an-organization) and [Organization creation](../organizations/members.md#organization-creation). To sign in CI jobs and other machines without a person, see [Machine sign-in](machine-sign-in.md). [Members and roles](../organizations/members.md) describes who may do what in an organization, and [Devices](../organizations/devices.md) how devices are approved. To serve secrets to Kubernetes, see [External Secrets bridge](../integrations/external-secrets.md).
