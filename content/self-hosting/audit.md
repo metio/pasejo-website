@@ -48,7 +48,7 @@ The server writes a checkpoint for a chain when either condition in `[audit]` ho
 | `checkpoint_every` | `1000` | Events since the chain's last checkpoint that trigger a new one at once. Must be positive. |
 | `checkpoint_interval_seconds` | `3600` | Age of the last checkpoint after which a chain with newer events gets one. The server checks this once a minute. |
 
-Admins and auditors see every checkpoint nobody in the organization has co-signed yet as a [pending action](../clients/console/everyday-use.md#pending-actions). `pasejo org actions --run` co-signs it with the device's key after checking the server's signature and that the checkpoint's log head is one the device has seen. Co-signatures from members' devices make a checkpoint a statement of the organization as well as of the server.
+Admins and auditors see every checkpoint nobody in the organization has co-signed yet as a [pending action](../clients/console/everyday-use.md#pending-actions). `pasejo org actions --run` co-signs it with the device's key after checking the server's signature and that the checkpoint's log head is one the device has seen. In the browser console, **Run** beside the checkpoint co-signs it with the browser's key. Co-signatures from members' devices make a checkpoint a statement of the organization as well as of the server.
 
 ## Verification
 

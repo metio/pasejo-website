@@ -21,9 +21,16 @@ A browser device never receives the key that decrypts secret values; it can read
 
 A device's fingerprint is the first 20 bytes of the SHA-256 of its key type, agreement key and signing key, including the ML-DSA-65 key of a hybrid device, printed as five groups of eight hexadecimal characters. `pasejo server login` prints it, `pasejo org devices` lists it for every active device and pending enrollment, and `pasejo org approve DEVICE --fingerprint F` admits a pending device only when its fingerprint is `F`. Compare the fingerprint the device's owner reads from their own screen over a channel other than the server: a server or identity provider under an attacker's control can enroll a device of its own, and the comparison is what catches it.
 
-With `pasejo org settings --device-approval automatic`, `org actions --run` adds devices without anyone comparing fingerprints; [Auto-join](members.md#auto-join) describes what that admits. The policy [`approval_compare`](policies.md#policy-keys) makes approvers compare the fingerprint under manual approval.
+Every client shows its own fingerprint while it waits: the Android app on its [approval wait](../clients/android/everyday-use.md#approval-wait) screen and the browser console on its "Waiting for approval" screen, each together with the `pasejo org approve` command an approver runs for it. Two clients approve:
 
-`pasejo org revoke DEVICE` removes a device. The server ends the device's sessions, `pasejo org actions` lists a rotation of the keys of every store the device held, and a revoked device never returns: enrolling again creates a new device.
+- The command line, with `pasejo org approve DEVICE --fingerprint F`.
+- The [browser console](../clients/console/everyday-use.md#pending-actions): on the Pending actions tab, type the fingerprint into "Fingerprint shown on the device" beside the device's approval and choose **Approve**. The console computes the fingerprint from the device's record and refuses to sign when the typed one differs.
+
+The Android app does not approve devices, its own included.
+
+With `pasejo org settings --device-approval automatic`, `org actions --run`, or **Run** on the browser console's Pending actions tab, adds devices without anyone comparing fingerprints; [Auto-join](members.md#auto-join) describes what that admits. The policy [`approval_compare`](policies.md#policy-keys) makes approvers compare the fingerprint under manual approval.
+
+`pasejo org revoke DEVICE` removes a device. The server ends the device's sessions, `pasejo org actions` lists a rotation of the keys of every store the device held, and a revoked device never returns: enrolling again creates a new device. Only the command line revokes devices. The Android app's **Remove this device** deletes the device keys and the sign-in on the phone, and the device stays in the membership log until an admin revokes it.
 
 ## Key protection levels
 

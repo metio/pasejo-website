@@ -6,11 +6,11 @@ weight: 1
 
 Every person in an organization holds exactly one role: `admin`, `approver`, `auditor` or `member`. The role decides which entries of the membership log they may sign and which requests the server answers for them. Clients and the server replay the log with the same rules, so a server that accepted an entry the rules forbid would produce a log every client refuses.
 
-An admin assigns roles with `pasejo org role EMAIL ROLE` and removes a person with `pasejo org role EMAIL none`; see [pasejo org](../commands/pasejo-cmd-org.md).
+An admin assigns roles with `pasejo org role EMAIL ROLE` and removes a person with `pasejo org role EMAIL none`; see [pasejo org](../commands/pasejo-cmd-org.md). Only the command line changes roles. The [browser console](../clients/console/everyday-use.md#pending-actions) runs the role changes the server lists as pending actions: adding a person who asked to join or was provisioned, and removing a person the identity provider deprovisioned.
 
 ## Roles
 
-Access to secret values comes from store grants (`reader`, `writer` or `admin` on one store, given to a person or a team with `pasejo store grant`). The organization role adds the rights below on top of any grants.
+Access to secret values comes from store grants (`reader`, `writer` or `admin` on one store, given to a person or a team with `pasejo store grant`). The organization role adds the rights below on top of any grants. Only the command line gives and changes grants. The browser console lists each store's grants on its [Stores tab](../clients/console/everyday-use.md#tabs) and, as pending actions, revokes grants that expired or that an access review revoked.
 
 | Right | admin | approver | auditor | member |
 |---|---|---|---|---|
@@ -36,15 +36,15 @@ Admin and auditor devices receive [names-only keys](../self-hosting/audit.md#nam
 
 ## Role changes the log refuses
 
-The membership log refuses a role change that would leave the organization without an admin, so the last admin cannot demote or remove themselves. With `pasejo org settings --two-admin true`, granting the admin role, changing the role of an admin, changing settings and setting the recovery recipient each need the signatures of two admins: the first admin's change is recorded as a proposal and a second admin signs it with `pasejo org cosign`. Policy changes need the same two signatures; see [Changing policies](policies.md#changing-policies).
+The membership log refuses a role change that would leave the organization without an admin, so the last admin cannot demote or remove themselves. With `pasejo org settings --two-admin true`, granting the admin role, changing the role of an admin, changing settings and setting the recovery recipient each need the signatures of two admins: the first admin's change is recorded as a proposal and a second admin signs it with `pasejo org cosign`, or with **Co-sign** under "Changes awaiting a second admin" on the browser console's [Pending actions](../clients/console/everyday-use.md#pending-actions) tab. Only the command line changes organization settings such as `--two-admin`. Policy changes need the same two signatures; see [Changing policies](policies.md#changing-policies).
 
-Removing a person with `none` deactivates all their devices and removes them from every team and every store grant. The stores they could read then list a key rotation under `pasejo org actions`, which a store admin runs so that names added later stay hidden from the removed devices.
+Removing a person with `none` deactivates all their devices and removes them from every team and every store grant. The stores they could read then list a key rotation under `pasejo org actions`, which a store admin runs so that names added later stay hidden from the removed devices. A rotation needs the store's data keys, so it runs only through `pasejo org actions --run` on a command line device: the browser console marks it "Needs the store's keys", and the Android app runs no pending actions.
 
 ## Auto-join
 
-With `pasejo org settings --auto-join true`, anybody who signs in to the server and runs `pasejo org join` for the organization is listed under `pasejo org actions` to be added as a `member`. Without auto-join, an admin adds each person with `pasejo org role EMAIL member`.
+With `pasejo org settings --auto-join true`, anybody who signs in to the server and joins the organization, with `pasejo org join` or from the Android app's [server set-up](../clients/android/everyday-use.md#server-set-up), is listed under `pasejo org actions` to be added as a `member`. The browser console opens only organizations its user is a member of already, so it cannot join this way. Without auto-join, an admin adds each person with `pasejo org role EMAIL member`.
 
-Auto-join records the request when a person who is not yet a member enrolls a device. An admin's `pasejo org actions --run` then appends the role change. The device itself still needs [approval](devices.md#fingerprints-and-approval): under `--device-approval manual` an approver compares its fingerprint and runs `pasejo org approve`, and under `--device-approval automatic` the next `pasejo org actions --run` approves it once its owner is a member. Joining and approving therefore take two runs of `org actions --run` in automatic mode.
+Auto-join records the request when a person who is not yet a member enrolls a device. An admin's `pasejo org actions --run`, or **Run** beside the action on the browser console's Pending actions tab, then appends the role change. The device itself still needs [approval](devices.md#fingerprints-and-approval): under `--device-approval manual` an approver compares its fingerprint and runs `pasejo org approve`, or types it into the device's approval in the browser console and chooses **Approve**. Under `--device-approval automatic` the next `pasejo org actions --run`, or **Run** in the browser console, approves it once its owner is a member. Joining and approving therefore take two runs in automatic mode.
 
 Auto-join admits everyone your identity provider lets sign in to the server. Combined with automatic device approval, `org actions --run` adds new members and their devices without anyone comparing a fingerprint, and those devices become entitled to the keys of every store their owner is granted.
 
@@ -56,14 +56,14 @@ An invitation lets one person ask to join the organization without auto-join. An
 pasejo org invitation create --org example
 ```
 
-The command prints the invitation's identifier, its expiry and how to use it, then the token on standard output, shown only this once; the server keeps only the token's hash and sends no mail, so you pass the token on yourself. An invitation is redeemable once, within seven days. `pasejo org invitation list` lists the invitations with their creation and expiry times and whether each is open, used, revoked or expired, and `pasejo org invitation revoke INVITATION` revokes an open one. Only admins manage invitations, and the server refuses new ones while the organization's [plan](../self-hosting/plans.md) has no free seat.
+The command prints the invitation's identifier, its expiry and how to use it, then the token on standard output, shown only this once; the server keeps only the token's hash and sends no mail, so you pass the token on yourself. An invitation is redeemable once, within seven days. `pasejo org invitation list` lists the invitations with their creation and expiry times and whether each is open, used, revoked or expired, and `pasejo org invitation revoke INVITATION` revokes an open one. Only admins manage invitations, and only the command line creates, lists and revokes them. The server refuses new ones while the organization's [plan](../self-hosting/plans.md) has no free seat.
 
 The invited person redeems the token in one of two ways:
 
 - Someone without an account on a server that takes sign-ups by invitation opens `<public_url>/auth/signup?invitation=TOKEN` and creates an account with a passkey; see [Accounts and passkeys](accounts.md#sign-up).
-- Everyone invited, with an account or a new one, joins from the CLI with `pasejo org join URL ORG --fingerprint F --invitation TOKEN`, which redeems the invitation before it enrolls the device.
+- Everyone invited, with an account or a new one, joins from the CLI with `pasejo org join URL ORG --fingerprint F --invitation TOKEN`, which redeems the invitation before it enrolls the device. The Android app and the browser console do not redeem invitations.
 
-Redeeming an invitation lists the person under `pasejo org actions` to be added as a `member`, also when auto-join is off; an admin's `pasejo org actions --run` adds them. Their device still needs [approval](devices.md#fingerprints-and-approval). An invitation that was used, revoked or has expired is refused, as is one redeemed by somebody who is a member already. See [pasejo org](../commands/pasejo-cmd-org.md) for the commands.
+Redeeming an invitation lists the person under `pasejo org actions` to be added as a `member`, also when auto-join is off; an admin's `pasejo org actions --run`, or **Run** in the browser console, adds them. Their device still needs [approval](devices.md#fingerprints-and-approval). An invitation that was used, revoked or has expired is refused, as is one redeemed by somebody who is a member already. See [pasejo org](../commands/pasejo-cmd-org.md) for the commands.
 
 ## SCIM provisioning
 
@@ -73,9 +73,9 @@ The server implements SCIM 2.0 for users and groups at `<public_url>/scim/v2/<or
 pasejo org scim-token create --org example
 ```
 
-The token is printed once; the server keeps only its hash. `pasejo org scim-token list` lists live tokens and `pasejo org scim-token revoke TOKEN` revokes one. A token acts on its own organization only.
+The token is printed once; the server keeps only its hash. `pasejo org scim-token list` lists live tokens and `pasejo org scim-token revoke TOKEN` revokes one. A token acts on its own organization only. Only the command line manages SCIM tokens.
 
-SCIM changes reach the membership log as pending actions, because only devices sign log entries. An admin applies them with `pasejo org actions --run`, for example from a scheduled job on an admin's machine.
+SCIM changes reach the membership log as pending actions, because only devices sign log entries. An admin applies them with `pasejo org actions --run`, for example from a scheduled job on an admin's machine, or one at a time with **Run** on the browser console's Pending actions tab.
 
 | SCIM change | Effect |
 |---|---|
@@ -123,3 +123,7 @@ creators = ["alice@example.com", "bob@example.com"]
 | `listed` | People whose email address appears in `creators`, compared without regard to case |
 
 A person whose identity provider sends no verified email address can never match `creators`. The server refuses other creations and records each refusal as a denied `org.create` event in its [audit trail](../self-hosting/audit.md). The rest of the server configuration is described in [pasejo-server](../self-hosting/server.md).
+
+The operator can also let one account create organizations whatever `[orgs]` says, with `pasejo-server founding allow ACCOUNT`; `pasejo-server founding revoke ACCOUNT` takes that back, leaving the organizations the account created, and `pasejo-server founding list` lists the accounts allowed.
+
+Two clients create organizations: the command line with `pasejo org create`, and the [browser console](../clients/console/_index.md). The console offers "Create your organization" to a signed-in person who belongs to no organization yet: enter the "Name of the organization", at most 200 bytes, and choose **Create organization**. The browser becomes the organization's first device and its user the admin. A browser device never receives the keys to secret values, so enroll the command line or the Android app next and approve it in the console under Pending actions; clearing the browser's site data before then removes the organization's only device. When the server does not let the account create organizations, the console says so and shows the account identifier, which the operator passes to `pasejo-server founding allow`. The Android app does not create organizations.

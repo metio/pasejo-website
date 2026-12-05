@@ -4,7 +4,7 @@ description: "Administer an organization on pasejo-server: members, roles, devic
 weight: 50
 ---
 
-An organization on a [pasejo server](../self-hosting/server.md) shares remote stores among its members. Admins grant stores to people and teams, approve the devices that receive store keys and set the policies every client enforces. They do so with `pasejo org` on the command line, and the [browser console](../clients/console/_index.md) shows the organization's members, devices, stores, policies, pending actions, access reviews and audit log.
+An organization on a [pasejo server](../self-hosting/server.md) shares remote stores among its members. Admins grant stores to people and teams, approve the devices that receive store keys and set the policies every client enforces. The [command line](../clients/cli/_index.md) does all of this with `pasejo org`. The [browser console](../clients/console/_index.md) creates organizations, shows the organization's members, devices, stores, policies, pending actions, access reviews and audit log, approves devices, runs pending actions, co-signs changes waiting for a second admin and decides access reviews. Changing roles, grants, teams, settings and policies, managing invitations, SCIM tokens and the webhook, opening access reviews and revoking devices take the command line. The [Android app](../clients/android/_index.md) joins an organization as a device and administers nothing.
 
 - [Members and roles](members.md): what admins, approvers, auditors and members may do, and how people join through auto-join, invitations or SCIM provisioning.
 - [Devices](devices.md): device keys, fingerprints, key protection levels and hardware attestation.

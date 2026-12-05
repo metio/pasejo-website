@@ -51,7 +51,7 @@ Behind a reverse proxy, the server takes client addresses from the forwarded hea
 
 ## Changing policies
 
-Only organization admins change policies. Each change is an `org.policy` entry in the membership log, so every client verifies who set a policy and when. When the organization requires [two admins](members.md#role-changes-the-log-refuses) (`pasejo org settings --two-admin true`), the change becomes a proposal that a second admin signs.
+Only organization admins change policies. Each change is an `org.policy` entry in the membership log, so every client verifies who set a policy and when. When the organization requires [two admins](members.md#role-changes-the-log-refuses) (`pasejo org settings --two-admin true`), the change becomes a proposal that a second admin signs, with `pasejo org cosign` or with **Co-sign** in the [browser console](../clients/console/everyday-use.md#pending-actions). Only the command line sets and removes policies and changes the organization's settings; the browser console shows the policies in force, and the Android app names the policy behind each refusal.
 
 ```sh
 pasejo org policy set clipboard_allowed=false min_client_version=2026.12.7
@@ -66,7 +66,7 @@ Up to three layers set a policy, and the strictest value of each key is in force
 
 - **The organization**: the policies in its membership log.
 - **The server's operator**: the `[policy]` table of the server configuration, which every organization on the server is held to. See [pasejo-server](../self-hosting/server.md#configuration).
-- **The device**: a TOML file of the same keys that device management places on one computer, `/etc/pasejo/policy.toml` on Linux or the file named by `PASEJO_POLICY_FILE`. It also accepts `offline_reads` and `device_approval`.
+- **The device**: a TOML file of the same keys that device management places on one computer, `/etc/pasejo/policy.toml` on Linux or the file named by `PASEJO_POLICY_FILE`. It also accepts `offline_reads` and `device_approval`. On a phone, the Android app takes its device layer from the [managed configuration](../clients/android/_index.md#policy-keys) that a device policy controller sets.
 
 ```toml
 # /etc/pasejo/policy.toml

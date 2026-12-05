@@ -9,6 +9,12 @@ with GnuPG and writes the secrets into a pasejo store in one step. The store
 keeps its secrets under the same names, so `email/work.gpg` becomes
 `email/work`.
 
+Only the command line imports a pass store. The Android app reads the imported
+secrets afterwards, from a store file once the phone is one of its recipients
+(see [Existing store
+files](../clients/android/everyday-use.md#existing-store-files)) or from a store
+on a server where the phone is an approved device.
+
 ## Before you start
 
 The import needs a pasejo store that you can decrypt and encrypt:
