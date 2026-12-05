@@ -4,11 +4,15 @@ description: "What pasejo-server records, how clients verify it, and how to expo
 weight: 4
 ---
 
-`pasejo-server` records every access in hash-chained audit events and signs checkpoints over each chain with a key that clients pin. Admins and auditors can recompute an organization's chain and check every checkpoint with `pasejo audit verify`, so a server that drops, reorders or alters events fails verification instead of serving a quiet edit. Every event can also leave the server as it is written, on stdout or through a signed webhook, so a copy outside the server's database exists before anyone could tamper with it.
+`pasejo-server` records every access in hash-chained audit events, signs checkpoints over each chain and signs tree heads over the heads of all chains, all with a key that clients pin. Admins and auditors can recompute an organization's chain, check every checkpoint and the chain's place in the latest tree head with `pasejo audit verify`, and every person can do the same for the trail of their own account with `pasejo audit account`. A server that drops, reorders or alters events, or rolls a chain back after a client saw it, fails verification instead of serving a quiet edit. Every event can also leave the server as it is written, on stdout or through a signed webhook, so a copy outside the server's database exists before anyone could tamper with it.
 
 ## Chains and events
 
-Each organization has a chain of its own, named after the organization's identifier. Events outside any organization, such as `server.start`, break-glass administration and refused requests that name no known organization, go to a separate chain named `server`.
+The server keeps three kinds of chains:
+
+- Each organization has a chain of its own, named after the organization's identifier.
+- Each account has a chain named `account:` followed by the user identifier. It holds the events outside any organization that the person or machine caused, such as sign-ins.
+- Events that name neither an organization nor a user, such as `server.start`, break-glass administration and refused requests that name no known organization or account, go to the operator's chain, named `server`.
 
 An event carries a sequence number that starts at 1 in each chain, the time in milliseconds since the Unix epoch, the organization, the acting user and device, the session kind (`person`, `machine`, `break-glass` or `emergency`), the client's address and user agent, the action, the store, object and version it touched, the outcome (`ok` or `denied`) and a free-text detail. Its `hash` is the SHA-256 of the previous event's hash followed by the JSON serialization of every other field, in that order. The first event of a chain follows a hash of 32 zero bytes. Hashes are base64url without padding, identifiers are 32 lowercase hexadecimal characters.
 
@@ -50,6 +54,25 @@ The server writes a checkpoint for a chain when either condition in `[audit]` ho
 
 Admins and auditors see every checkpoint nobody in the organization has co-signed yet as a [pending action](../clients/console/everyday-use.md#pending-actions). `pasejo org actions --run` co-signs it with the device's key after checking the server's signature and that the checkpoint's log head is one the device has seen. In the browser console, **Run** beside the checkpoint co-signs it with the browser's key. Co-signatures from members' devices make a checkpoint a statement of the organization as well as of the server.
 
+## Audit tree
+
+A tree head is the server's signed statement about every chain at once. The server takes the head of each chain, organization, account and operator chains alike, as one leaf (the chain's name, its last sequence number and its last hash), sorts the leaves by chain name and builds a Merkle tree over them, hashing leaves and inner nodes as RFC 9162 does. The signed payload holds the tree head's own sequence number, the time, the number of chains, the root and the SHA-256 of the previous tree head's payload, so the tree heads form a chain of their own. The server signs it with the checkpoint key.
+
+A client reads only its own chain and an inclusion proof that places the chain's leaf under the root, so it learns nothing about other organizations' or accounts' events. The tree heads themselves name no chain, only roots and sizes.
+
+| Key | Default | Meaning |
+|---|---|---|
+| `tree_interval_seconds` | `3600` | Least time between two tree heads. |
+
+The server looks once a minute whether a tree head is due. The first one is signed as soon as any chain exists; after that, a new one is signed once the latest is older than `tree_interval_seconds` and at least one chain moved since. A chain that started after the latest tree head is part of none until the next one.
+
+| Route | Answers | For |
+|---|---|---|
+| `GET /v1/audit/trees` | Signed tree heads after `since`, up to `until` | Every signed-in session |
+| `GET /v1/orgs/{org}/audit/tree` | The latest tree head and the inclusion proof of the organization's chain | The organization's devices |
+| `GET /v1/me/audit/tree` | The latest tree head and the inclusion proof of the session's account chain | The signed-in account |
+| `GET /v1/audit/tree` | The latest tree head and the inclusion proof of the `server` chain, or of an account chain named in `chain` | Break-glass sessions |
+
 ## Verification
 
 `pasejo audit verify` fetches the organization's checkpoints and events and fails when any of the following does not hold:
@@ -59,9 +82,20 @@ Admins and auditors see every checkpoint nobody in the organization has co-signe
 - the events form an unbroken chain: consecutive sequence numbers, each `prev_hash` equal to the previous event's `hash`, each `hash` recomputed from the event's fields;
 - every checkpoint at a sequence number the events cover carries that event's hash.
 
-The client remembers the last event it verified, per organization, in its data directory, and the next run checks only what came after. When events between that point and the server's first remaining event are missing, verification fails. `pasejo audit log` prints the events, optionally limited to one store with `--store` or to events after a sequence number with `--since`, and names the periods in which offline reads were allowed. Both commands need the admin or auditor [role](../organizations/members.md#roles); see [pasejo audit](../commands/pasejo-cmd-audit.md).
+It then checks the chain's place in the server's latest tree head:
 
-The [browser console](../clients/console/everyday-use.md#audit-log) runs the same checks in its audit view. The [break-glass page](operations.md#break-glass-account) at `<public_url>/console/break-glass.html` verifies the `server` chain against its checkpoints, which only break-glass sessions may read through `GET /v1/audit` and `GET /v1/audit/checkpoints`, and pins the checkpoint key in the browser when the browser allows it.
+- every tree head carries the server's signature under the pinned key, and each one after the pinned tree head follows its predecessor by sequence number and names its digest;
+- the inclusion proof is for this chain and places its leaf under the latest root;
+- once a tree head included the chain, every later one includes it too, and its leaf never moves back: an equal sequence number has to carry the same hash;
+- the leaf is no further than the events the server returned, and within them it names the event's hash.
+
+On success the command prints how many events and checkpoints it verified and either "The chain up to event N is part of audit tree head M." or, for a chain younger than the latest tree head or a server that has signed none yet, "The server has signed no audit tree head that includes this chain yet."
+
+The client remembers the last event it verified and the tree head and leaf it accepted, in `servers/<device>/audit/<organization id>.json` under its data directory, and the next run checks only what came after and holds the server to that tree head. When events between that point and the server's first remaining event are missing, verification fails. A first run, or a run on another computer, has no pin, so it trusts the latest tree head the server shows it; the guarantee builds up from the first verification onwards. Clients do not exchange their pins, so a server that showed different sequences of tree heads to clients that never verify against each other's pins is not caught by the check alone.
+
+`pasejo audit account` prints the events of the signed-in account's chain (`GET /v1/me/audit`) and verifies that chain the same way, against `GET /v1/me/audit/checkpoints` and `GET /v1/me/audit/tree`, with checkpoints that must name the account's chain and no organization. It keeps its position and pin in `account.json` next to the organization files, and every person may run it for their own account. `pasejo audit log` prints the events, optionally limited to one store with `--store` or to events after a sequence number with `--since`, and names the periods in which offline reads were allowed. Both commands need the admin or auditor [role](../organizations/members.md#roles); see [pasejo audit](../commands/pasejo-cmd-audit.md).
+
+The [browser console](../clients/console/everyday-use.md#audit-log) runs the same checks in its audit view, including the chain's place in the latest tree head, and pins the tree head per chain in the browser's IndexedDB. The [break-glass page](operations.md#break-glass-account) at `<public_url>/console/break-glass.html` verifies the `server` chain against its checkpoints and the latest tree head, which only break-glass sessions may read through `GET /v1/audit`, `GET /v1/audit/checkpoints` and `GET /v1/audit/tree`. It pins the checkpoint key and the tree head in the browser when the browser keeps data; otherwise it shows the checkpoint key, so you can compare it with `checkpoint_key` in a CLI configuration. The same three routes return an account's chain to break-glass sessions when the request names it in `chain`, as `chain=account:<user>`.
 
 ## Export to stdout
 
@@ -86,7 +120,9 @@ Each request is a `POST` with a JSON body holding one chain's events in order:
 {"chain": "0f1e2d3c4b5a69788796a5b4c3d2e1f0", "alert": false, "events": [ … ]}
 ```
 
-`alert` is `true` when the batch contains a successful `break-glass.login`. Such a sign-in also wakes the delivery at once; otherwise an idle server looks for new events every five seconds.
+Each event carries the fields described in [Chains and events](#chains-and-events) plus an `id`, the chain name and the sequence number joined by a colon (`0f1e2d3c4b5a69788796a5b4c3d2e1f0:42`, `server:7`, `account:<user>:3`).
+
+`alert` is `true` when the batch contains a successful `break-glass.login` or `auth.paper` event. Such a sign-in also wakes the delivery at once; otherwise an idle server looks for new events every five seconds.
 
 Two headers authenticate the request. `pasejo-timestamp` holds the sending time in milliseconds since the Unix epoch, and `pasejo-signature` holds `sha256=` followed by the lowercase hexadecimal HMAC-SHA256, keyed with the secret, of the timestamp, a `.` and the raw body. A receiver recomputes the HMAC over the exact bytes it received, compares it in constant time and rejects timestamps too far from its own clock:
 
@@ -98,7 +134,20 @@ def verify(secret: bytes, timestamp: str, body: bytes, signature: str) -> bool:
     return hmac.compare_digest(expected, signature)
 ```
 
-The server keeps a delivery position per chain and advances it only after a 2xx answer. A failed delivery is retried with a delay that starts at one second and doubles up to five minutes, and events are never skipped. A batch the receiver accepted can arrive again when the server could not record its position, and every replica of a [multi-replica deployment](operations.md#several-replicas) runs the delivery, so treat delivery as at least once and drop events whose chain and `seq` you already hold.
+The server keeps a delivery position per chain and advances it only after a 2xx answer. A failed delivery is retried with a delay that starts at one second and doubles up to five minutes, and events are never skipped. A batch the receiver accepted can arrive again when the server could not record its position, and every replica of a [multi-replica deployment](operations.md#several-replicas) runs the delivery, so treat delivery as at least once. The `id` of an event stays the same across retries: drop events whose `id` you already hold.
+
+## Organization webhooks
+
+Admins of an organization can point their organization's chain at a webhook of their own with [`pasejo org webhook set`](../commands/pasejo-cmd-org.md#webhook). The webhook receives that organization's events only, in the same body with the same `id` per event and the same two headers as the operator's webhook. The server generates the signing secret, shows it to the admin once and keeps it sealed with a key derived from the [master key](server.md#master-key). Each organization's delivery backs off on its own, starting at one second and doubling up to five minutes, so one failing receiver does not hold up the others; the server looks for new events every five seconds.
+
+`org_webhook_targets` in `[audit]` bounds the URLs admins may set:
+
+| Value | Accepted URLs |
+|---|---|
+| `public` (default) | `https` URLs naming a public host. Host names without a dot and names ending in `localhost`, `local`, `internal`, `localdomain`, `home.arpa` or `lan` are refused, as are loopback, private, link-local, shared, reserved, documentation and multicast addresses. When it connects, the server resolves the host and uses only its public addresses, so a name that resolves to an internal address is refused as well. |
+| `any` | `http` and `https` URLs naming any host, for servers whose operator runs receivers on their own network. |
+
+URLs with a user name or password, and URLs longer than 2048 bytes, are refused in both modes. The server checks the stored URL again before every delivery, so switching to `public` stops deliveries to webhooks that no longer qualify; they fail and are retried. Deliveries to organization webhooks never follow redirects: a redirect counts as a refused batch.
 
 ## Retention
 
