@@ -284,6 +284,11 @@ pygmentsUseClasses = true
     url = "/integrations/external-secrets/"
     weight = 2
   [[menu.main]]
+    parent = "integrations"
+    name = "secretspec provider"
+    url = "/integrations/how-to-use-pasejo-with-secretspec/"
+    weight = 3
+  [[menu.main]]
     identifier = "organizations"
     name = "Organizations"
     url = "/organizations/"
