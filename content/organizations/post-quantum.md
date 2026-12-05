@@ -14,7 +14,7 @@ The server keeps one wrapping of a store's keys per device and key epoch, encryp
 |---|---|---|
 | CLI | an age recipient `age1pq1…`, or a tagged hardware recipient `age1tagpq1…` | an age X25519 recipient, an SSH key, an `age1yubikey1…` or `age1tag1…` recipient, or the recipient of another age plugin |
 | Kubernetes bridge | the hybrid age identity `pasejo-bridge keygen` writes | a device file holding an X25519 identity |
-| Browser console | an X-Wing key (ML-KEM-768 + X25519), which the console creates for new browser devices | an X25519 key |
+| Browser console | an X-Wing key (ML-KEM-768 + X25519), which the console creates for every browser device | none |
 | Paper device | the hybrid age identity `org paper-device create` writes | none |
 
 `pasejo server login` takes the device's recipient from `--recipient`, or else from the first global identity it can derive one from, a post-quantum identity included. [Move a store to post-quantum recipients](../clients/cli/how-to-move-to-post-quantum.md) shows how to create a post-quantum age identity.
@@ -53,8 +53,6 @@ When the setting turns on, pasejo names how many active devices still have class
 ```
 
 The setting cannot turn on while the organization's recovery recipient is classic; set a post-quantum one first with `pasejo org recovery set age1pq1…`. With `--two-admin true` the change needs a second admin's signature, like every settings change.
-
-A browser device with an X25519 key receives no store names in such an organization, since the names key reaches browsers through the same wrappings.
 
 ### Server-wide requirement
 
