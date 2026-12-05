@@ -12,7 +12,7 @@ pasejo encrypts every secret value, every secret name and every store name on th
 - **Secret objects, the index and the lookup object of a remote store:** AES-256-GCM with random 96-bit nonces, under keys derived with HKDF-SHA256 from the store's epoch keys
 - **Delivering a store's epoch keys to a CLI, Android or bridge device:** age, to the device's agreement key
 - **Delivering a store's names key to a browser console:** HPKE (RFC 9180) with X25519, HKDF-SHA256 and AES-256-GCM
-- **Membership log entries, store indexes, request proofs and audit checkpoints:** hybrid signatures of Ed25519 and ML-DSA-65 (the composite `id-MLDSA65-Ed25519-SHA512` of RFC 10073), or Ed25519 alone from devices created before hybrid signing until they add their ML-DSA-65 key; an organization can [require hybrid signatures](../organizations/hybrid-signatures.md)
+- **Membership log entries, store indexes, request proofs, sign-in claims, audit checkpoints, audit tree heads and organization archives:** the composite `id-MLDSA87-ECDSA-P384-SHA512` of RFC 10073, ML-DSA-87 (FIPS 204) together with ECDSA P-384 over SHA-384, both over a message representative holding the SHA-512 of the signed data; a signature verifies only when both halves do, and no other signing algorithm is accepted. See [Composite signatures](../organizations/composite-signatures.md).
 - **Audit event chain:** SHA-256 hash chain
 - **Audit webhook:** HMAC-SHA256 over the timestamp and body
 - **Break-glass account:** Argon2id password hash and a TOTP second factor

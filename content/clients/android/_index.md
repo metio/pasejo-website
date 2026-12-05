@@ -126,10 +126,13 @@ describes both, including what the import leaves out.
 
 ## Keys and unlocking
 
-- On phones whose key store supports Curve25519 (KeyMint 2), the signing key
-  (Ed25519) and the age identity (X25519) are generated and used inside the
-  trusted execution environment. Other phones seal both under key-store keys, the
-  age identity under one that needs a biometric or the screen lock for every use.
+- The signing key is a [composite](../../organizations/composite-signatures.md)
+  of ML-DSA-87 and ECDSA P-384: pasejo's mobile core takes the P-384 half from
+  the phone's key store and the ML-DSA-87 half from a seed the app keeps sealed.
+- On phones whose key store supports Curve25519 (KeyMint 2), the age identity
+  (X25519) is generated and used inside the trusted execution environment. Other
+  phones seal it under a key-store key that needs a biometric or the screen lock
+  for every use.
   The app refuses to enroll when the key store keeps any of these keys in
   software, and keys are never backed up.
 - Store keys stay in memory for five minutes after an unlock, or less when
@@ -153,7 +156,7 @@ number of seconds of zero or less.
 | `server_url` | string | The `https` URL of the pasejo server. While the phone has neither a server nor a store file, the app opens on the set-up screen instead of the welcome screen. |
 | `organization` | string | The identifier of the organization the phone joins. |
 | `genesis_hash` | string | The organization fingerprint, pinned when the phone joins. |
-| `checkpoint_key` | string | The server's checkpoint key, pinned when the phone joins. |
+| `checkpoint_key` | string | The server's checkpoint key, pinned when the phone joins: the unpadded base64url of its [composite public key](../../organizations/composite-signatures.md#checkpoint-key), as the `key` of `checkpoint_key` in a CLI configuration holds it. |
 
 Each key that is set fills the matching field of the set-up screen, marks it as
 set by your organization and locks it. Surrounding spaces are removed, and an

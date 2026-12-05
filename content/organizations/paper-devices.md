@@ -24,14 +24,15 @@ The file is TOML and holds everything the paper device needs on a computer with 
 
 | Field | Content |
 |---|---|
+| `version` | the file format, `2` |
 | `server` | the URL of the pasejo server |
 | `org`, `org_name` | the organization's identifier and name |
 | `genesis` | the hash of the organization's first log entry, so a server cannot show the paper device another log |
 | `device`, `user` | the paper device's identifier and the admin it belongs to |
-| `signing_key`, `ml_dsa_key` | the hybrid Ed25519 and ML-DSA-65 signing key |
+| `signing_key` | the [composite](composite-signatures.md) ML-DSA-87 and ECDSA P-384 signing key, as `v1:mldsa87-p384:…` |
 | `identity` | a post-quantum age identity (`AGE-SECRET-KEY-PQ-1…`), to which store keys are wrapped |
 
-The keys are in clear text: anyone who reads the sheet holds the device. Because the signing key is hybrid and the identity post-quantum, a paper device keeps working in an organization that requires hybrid signatures or post-quantum wrappings.
+The keys are in clear text: anyone who reads the sheet holds the device. Because the identity is post-quantum, a paper device keeps working in an organization that requires post-quantum wrappings. pasejo refuses a file of another format version as not a paper key file.
 
 ## Recovery after losing every device
 

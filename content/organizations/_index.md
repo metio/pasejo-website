@@ -11,4 +11,4 @@ An organization on a [pasejo server](../self-hosting/server.md) shares remote st
 - [Policies](policies.md): what devices may do with the secrets of remote stores, and where the organization may be reached from.
 - [Accounts and passkeys](accounts.md): signing up and signing in with a passkey, recovery codes and the account page.
 - [Paper devices](paper-devices.md): printed devices that let an admin approve a new device of their own after losing every other one.
-- [Hybrid signatures](hybrid-signatures.md): move devices to Ed25519 and ML-DSA-65 signing keys, require hybrid signatures and compare the organization's new fingerprint.
+- [Composite signatures](composite-signatures.md): the ML-DSA-87 and ECDSA P-384 signatures of devices and the server, their sizes, and where each client keeps its signing key.
