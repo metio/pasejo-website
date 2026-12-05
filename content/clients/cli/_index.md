@@ -45,6 +45,9 @@ with `cargo install pasejo`, then follow the
 - [Add one-time passwords](how-to-add-otp.md): TOTP and HOTP entries by secret, URL or QR code.
 - [Show secrets](how-to-show-secret.md): print a secret, one of its lines or a QR code, or copy it to the clipboard.
 - [Enable shell completions](how-to-enable-shell-completions.md): bash, elvish, fish, PowerShell and zsh.
+- [Check password strength](how-to-audit-secrets.md): score the passwords of a store with `secret audit`.
+- [Search secrets](how-to-search-secrets.md): find secrets by their content with `secret grep`, as plain text or a regular expression.
+- [Move a file store to a server](how-to-migrate-store.md): copy a file store into a remote store of an organization with `store migrate`.
 
 ## Reference
 
