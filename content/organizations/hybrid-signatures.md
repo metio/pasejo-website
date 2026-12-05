@@ -15,7 +15,7 @@ A device signs with the signing key its record in the membership log names: a cl
 | CLI | `pasejo server login` creates both keys | add the ML-DSA-65 key with `pasejo org upgrade-key` |
 | Browser console | both keys | the console adds the ML-DSA-65 key on its next load and records it in every organization it opens |
 | Android app | both keys | the app adds the ML-DSA-65 key and records it |
-| Kubernetes bridge | `pasejo-bridge keygen` writes both keys | write an upgraded device file with `pasejo-bridge upgrade-key`; see [External Secrets bridge](../self-hosting/external-secrets.md#hybrid-signing-key) |
+| Kubernetes bridge | `pasejo-bridge keygen` writes both keys | write an upgraded device file with `pasejo-bridge upgrade-key`; see [External Secrets bridge](../integrations/external-secrets.md#hybrid-signing-key) |
 | Paper device | `pasejo org paper-device create` writes both keys | none |
 
 An organization whose first device is hybrid requires hybrid signatures from its first log entry on, so `pasejo org create` on a CLI device created by `server login` makes a hybrid organization, and nothing below applies to it.

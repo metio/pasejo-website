@@ -31,9 +31,10 @@ approved devices of its organization, whichever client each device is.
   from a terminal, administers organizations, imports from and exports to other
   password managers, and hands secrets to scripts and services. It runs on
   Linux, macOS and Windows.
-- [fnox plugin](fnox-plugin.md) gives commands environment variables from a
-  pasejo store through [fnox](https://fnox.jdx.dev/). It reads the stores through
-  the command line.
+
+Other tools read pasejo stores as well: the fnox plugin through the command
+line, and the External Secrets bridge from a pasejo server. See
+[Integrations](../integrations/_index.md).
 
 ## Capabilities
 

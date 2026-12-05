@@ -26,7 +26,7 @@ PCI DSS applies to entities that store, process or transmit payment card data, a
 
 ## 8.6.2 No passwords of application and system accounts hard coded in scripts or configuration
 
-**What pasejo provides:** `pasejo exec` and `pasejo secret resolve` hand values to processes at run time, [machine users](../self-hosting/machine-sign-in.md) sign in with workload identity tokens, and the [External Secrets bridge](../self-hosting/external-secrets.md) serves values to Kubernetes.
+**What pasejo provides:** `pasejo exec` and `pasejo secret resolve` hand values to processes at run time, [machine users](../self-hosting/machine-sign-in.md) sign in with workload identity tokens, and the [External Secrets bridge](../integrations/external-secrets.md) serves values to Kubernetes.
 
 **What your organisation does:** Remove credentials from scripts and configuration and read them through pasejo.
 
