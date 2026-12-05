@@ -13,6 +13,8 @@ exampl = "exampl"
 exmaple = "exmaple"
 
 [default.extend-identifiers]
+# The genesis hash in the sample output of pasejo-server import (self-hosting/moving.md).
+RdynWmRRUe4ARamiH8o9P4_jdUTEU67ISN85hxZm9j4 = "RdynWmRRUe4ARamiH8o9P4_jdUTEU67ISN85hxZm9j4"
 OTPs = "OTPs"
 
 [files]
