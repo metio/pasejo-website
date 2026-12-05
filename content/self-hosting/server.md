@@ -32,7 +32,7 @@ podman run --rm ghcr.io/metio/pasejo-server:<version> keygen | podman secret cre
 
 | Derived key | Use | With a different master key |
 |---|---|---|
-| Checkpoint key (Ed25519 and ML-DSA-65) | Signs the [audit checkpoints](audit.md#checkpoints) with hybrid signatures; the Ed25519 half also signs an endorsement of the ML-DSA-65 half for clients that pinned only the Ed25519 half | The server signs with a different checkpoint key. Clients pinned the old one: `pasejo server login` refuses a server whose checkpoint key changed, and checkpoints no longer verify against the pinned key |
+| Checkpoint key (composite ML-DSA-87 and ECDSA P-384) | Signs the [audit checkpoints](audit.md#checkpoints), the audit tree heads and organization archives with [composite signatures](../organizations/composite-signatures.md#checkpoint-key) | The server signs with a different checkpoint key. Clients pinned the old one: `pasejo server login` refuses a server whose checkpoint key changed, and checkpoints no longer verify against the pinned key |
 | Break-glass TOTP key | Encrypts the [break-glass account's](operations.md#break-glass-account) TOTP secret in the database | The server cannot verify the account's codes until `pasejo-server break-glass create` replaces the account |
 | Passkey key | Seals passkey ceremonies and the cookie of the [passkey account page](#passkeys) | Ceremonies and account page visits in progress fail; registered passkeys keep working |
 | Paper-device key | Authenticates the challenges paper devices sign | Challenges issued before fail; they expire after five minutes anyway |
@@ -146,6 +146,17 @@ podman exec pasejo-server pasejo-server audit prune --days 400
 ```
 
 `break-glass create` prints the account's password and TOTP secret once. The account is independent of your identity provider and signs in on `<public_url>/console/break-glass.html` from the networks `[break_glass]` allows. [Operations](operations.md) describes what the account can do, the emergency sign-in window and running several replicas.
+
+## Organization import
+
+`pasejo-server import FILE --source-key KEY` reads an organization archive that another server exported and writes the organization into this server's database. `KEY` is the exporting server's checkpoint key: the unpadded base64url of its 2689-byte [composite public key](../organizations/composite-signatures.md#checkpoint-key), as `pasejo org export` prints it and as the `key` of `checkpoint_key` in a CLI configuration holds it. The import refuses a key in any other form and an archive that key did not sign. An admin exports on a computer with the CLI, and the operator runs the import where `pasejo-server` reads the new server's configuration:
+
+```sh
+key=$(pasejo org export --output acme.json)
+pasejo-server import acme.json --source-key "$key"
+```
+
+The import signs the archive's checkpoints again with this server's checkpoint key, records an `org.import` event naming the source key, and prints the organization, its genesis hash, the number of stores and audit events, and this server's checkpoint key. It refuses an organization or store that exists on this server already, and a user that exists here with another identity.
 
 ## Next steps
 

@@ -315,8 +315,8 @@ pygmentsUseClasses = true
     weight = 5
   [[menu.main]]
     parent = "organizations"
-    name = "Hybrid signatures"
-    url = "/organizations/hybrid-signatures/"
+    name = "Composite signatures"
+    url = "/organizations/composite-signatures/"
     weight = 6
   [[menu.main]]
     identifier = "self-hosting"
