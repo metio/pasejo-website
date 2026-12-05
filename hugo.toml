@@ -167,6 +167,21 @@ url: https://example.com"""
     url = "/clients/cli/how-to-enable-shell-completions/"
     weight = 9
   [[menu.main]]
+    parent = "cli"
+    name = "Check password strength"
+    url = "/clients/cli/how-to-audit-secrets/"
+    weight = 10
+  [[menu.main]]
+    parent = "cli"
+    name = "Search secrets"
+    url = "/clients/cli/how-to-search-secrets/"
+    weight = 11
+  [[menu.main]]
+    parent = "cli"
+    name = "Move a file store to a server"
+    url = "/clients/cli/how-to-migrate-store/"
+    weight = 12
+  [[menu.main]]
     identifier = "guides"
     name = "Guides"
     url = "/guides/"
