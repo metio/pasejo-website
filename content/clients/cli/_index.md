@@ -1,7 +1,7 @@
 ---
 title: "Command line"
 description: "The pasejo CLI: stores, identities, recipients, secrets and one-time passwords from a terminal."
-weight: 4
+weight: 5
 ---
 
 The `pasejo` command line manages local store files and the remote stores of a
