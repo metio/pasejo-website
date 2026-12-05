@@ -10,3 +10,4 @@ An organization on a [pasejo server](../self-hosting/server.md) shares remote st
 - [Devices](devices.md): device keys, fingerprints, key protection levels and hardware attestation.
 - [Policies](policies.md): what devices may do with the secrets of remote stores, and where the organization may be reached from.
 - [Accounts and passkeys](accounts.md): signing up and signing in with a passkey, recovery codes and the account page.
+- [Hybrid signatures](hybrid-signatures.md): move devices to Ed25519 and ML-DSA-65 signing keys, require hybrid signatures and compare the organization's new fingerprint.

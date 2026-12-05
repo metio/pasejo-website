@@ -79,6 +79,28 @@ pasejo store grant machine:cluster-1 reader --store prod
 
 `/readyz` answers 200 once the device is active and 503 before; `/healthz` answers 200 while the process runs.
 
+## Hybrid signing key
+
+A device file without an ML-DSA-65 key signs with Ed25519 alone, and `pasejo org require-hybrid` refuses while such a bridge is an active device of the organization. Give the bridge the missing key before an admin [requires hybrid signatures](../organizations/hybrid-signatures.md#requiring-hybrid-signatures):
+
+```sh
+kubectl get secret pasejo-bridge-device -o jsonpath='{.data.device\.json}' | base64 -d > device.json
+pasejo-bridge upgrade-key --input device.json --output device-hybrid.json
+kubectl create secret generic pasejo-bridge-device --from-file=device.json=device-hybrid.json \
+  --dry-run=client -o yaml | kubectl apply -f -
+```
+
+`upgrade-key` keeps the device's identifier, Ed25519 key and age identity, adds an ML-DSA-65 key and writes the result to a new file of mode `0600`. It refuses an output path that exists and a device file that has an ML-DSA-65 key already, and prints the device's new fingerprint:
+
+```text
+Wrote device <identifier> with a hybrid signing key to device-hybrid.json.
+Fingerprint: <fingerprint>
+```
+
+Restart the bridge's pod once the Secret holds the upgraded file. On start the bridge records the new key in the organization's membership log with a `device.signing` entry and logs `recorded the hybrid signing key`. `pasejo org devices` then lists the bridge with the new fingerprint, and the admin can run `pasejo org require-hybrid`. Delete the local copies of the device file afterwards.
+
+When the organization requires hybrid signatures before the bridge recorded its key, the bridge keeps serving reads, since reading signs nothing the membership log checks, but it can no longer sign anything there. A bridge started with an upgraded device file then logs the warning `the organization requires hybrid signatures and knows this device's classic key only; enroll new device keys`. Create new keys with `pasejo-bridge keygen`, revoke the old device with `pasejo org revoke` and approve the new one as in [Approval and access](#approval-and-access).
+
 ## SecretStore
 
 Each namespace gets its own SecretStore and credential, which gives every read the namespace's tenant label:

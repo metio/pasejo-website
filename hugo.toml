@@ -267,6 +267,11 @@ url: https://example.com"""
     url = "/organizations/accounts/"
     weight = 4
   [[menu.main]]
+    parent = "organizations"
+    name = "Hybrid signatures"
+    url = "/organizations/hybrid-signatures/"
+    weight = 6
+  [[menu.main]]
     identifier = "self-hosting"
     name = "Self-hosting"
     url = "/self-hosting/"
