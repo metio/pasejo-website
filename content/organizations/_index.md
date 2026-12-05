@@ -12,3 +12,4 @@ An organization on a [pasejo server](../self-hosting/server.md) shares remote st
 - [Accounts and passkeys](accounts.md): signing up and signing in with a passkey, recovery codes and the account page.
 - [Paper devices](paper-devices.md): printed devices that let an admin approve a new device of their own after losing every other one.
 - [Composite signatures](composite-signatures.md): the ML-DSA-87 and ECDSA P-384 signatures of devices and the server, their sizes, and where each client keeps its signing key.
+- [Post-quantum keys](post-quantum.md): require post-quantum wrappings of store keys, change device keys and purge classic wrappings.

@@ -8,10 +8,10 @@ pasejo encrypts every secret value, every secret name and every store name on th
 
 ## Algorithms
 
-- **File stores:** The [age](https://age-encryption.org/) format: X25519 or SSH recipients, or age plugin recipients such as age-plugin-yubikey, with ChaCha20-Poly1305 for the payload. Passphrase-protected age identities use scrypt.
+- **File stores:** The [age](https://age-encryption.org/) format: hybrid ML-KEM-768 + X25519 recipients (`age1pq1…`), tagged ML-KEM-768 + P-256 recipients of hardware tokens (`age1tagpq1…`), X25519 or SSH recipients, or age plugin recipients such as age-plugin-yubikey, with ChaCha20-Poly1305 for the payload. A file is encrypted to post-quantum or to classic recipients, never to both; see [Move a store to post-quantum recipients](../clients/cli/how-to-move-to-post-quantum.md). Passphrase-protected age identities use scrypt.
 - **Secret objects, the index and the lookup object of a remote store:** AES-256-GCM with random 96-bit nonces, under keys derived with HKDF-SHA256 from the store's epoch keys
 - **Delivering a store's epoch keys to a CLI, Android or bridge device:** age, to the device's agreement key
-- **Delivering a store's names key to a browser console:** HPKE (RFC 9180) with X25519, HKDF-SHA256 and AES-256-GCM
+- **Delivering a store's names key to a browser console:** HPKE (RFC 9180) with X-Wing (ML-KEM-768 + X25519), HKDF-SHA256 and AES-256-GCM. An organization can [require post-quantum wrappings](../organizations/post-quantum.md) for every device.
 - **Membership log entries, store indexes, request proofs, sign-in claims, audit checkpoints, audit tree heads and organization archives:** the composite `id-MLDSA87-ECDSA-P384-SHA512` of RFC 10073, ML-DSA-87 (FIPS 204) together with ECDSA P-384 over SHA-384, both over a message representative holding the SHA-512 of the signed data; a signature verifies only when both halves do, and no other signing algorithm is accepted. See [Composite signatures](../organizations/composite-signatures.md).
 - **Audit event chain:** SHA-256 hash chain
 - **Audit webhook:** HMAC-SHA256 over the timestamp and body

@@ -240,39 +240,44 @@ pygmentsUseClasses = true
     weight = 14
   [[menu.main]]
     parent = "cli"
+    name = "Move to post-quantum recipients"
+    url = "/clients/cli/how-to-move-to-post-quantum/"
+    weight = 15
+  [[menu.main]]
+    parent = "cli"
     name = "Use pasejo with Git"
     url = "/clients/cli/how-to-use-pasejo-with-git/"
-    weight = 15
+    weight = 16
   [[menu.main]]
     parent = "cli"
     name = "Use hooks"
     url = "/clients/cli/how-to-use-hooks/"
-    weight = 16
+    weight = 17
   [[menu.main]]
     parent = "cli"
     name = "Use pasejo with systemd"
     url = "/clients/cli/how-to-use-pasejo-with-systemd/"
-    weight = 17
+    weight = 18
   [[menu.main]]
     parent = "cli"
     name = "Use YubiKeys"
     url = "/clients/cli/how-to-use-yubikeys/"
-    weight = 18
+    weight = 19
   [[menu.main]]
     parent = "cli"
     name = "Use the Secret Service"
     url = "/clients/cli/how-to-use-pasejo-as-secret-service/"
-    weight = 19
+    weight = 20
   [[menu.main]]
     parent = "cli"
     name = "Serve systemd credentials"
     url = "/clients/cli/how-to-serve-secrets-to-systemd-units/"
-    weight = 20
+    weight = 21
   [[menu.main]]
     parent = "cli"
     name = "Command reference"
     url = "/commands/"
-    weight = 21
+    weight = 22
   [[menu.main]]
     identifier = "integrations"
     name = "Integrations"
@@ -328,6 +333,11 @@ pygmentsUseClasses = true
     name = "Composite signatures"
     url = "/organizations/composite-signatures/"
     weight = 6
+  [[menu.main]]
+    parent = "organizations"
+    name = "Post-quantum keys"
+    url = "/organizations/post-quantum/"
+    weight = 7
   [[menu.main]]
     identifier = "self-hosting"
     name = "Self-hosting"
