@@ -14,7 +14,7 @@ Each key has a default that restricts nothing. A key an organization leaves unse
 |---|---|---|
 | `clipboard_allowed` | `true` or `false` | When `false`, `secret show --clip`, `otp show --clip` and copying in the Android app are refused. Machine users are exempt. |
 | `clipboard_clear_seconds` | 5 to 3600 | A copied value is cleared after at most this many seconds, whatever the CLI's `clipboard_timeout` or the app asks for. |
-| `export_allowed` | `true` or `false` | When `false`, `export bitwarden`, `export google-csv` and `store decrypt` are refused on the organization's stores. |
+| `export_allowed` | `true` or `false` | When `false`, `export bitwarden`, `export google-csv` and `store decrypt` are refused on the organization's stores, and so is copying or moving an entry out of one into a file store or another organization's store (`secret copy`, `secret move`, `otp copy` and `otp move` with `--to-store`). |
 | `stdout_reveal_allowed` | `true` or `false` | When `false`, `secret show` refuses to print a value and asks for `--clip`. `otp show`, `exec`, `secret resolve` and machine users are not affected. |
 | `file_stores_allowed` | `true` or `false` | When `false`, an installation that holds one of the organization's remote stores refuses to add, open or write file stores, and the Android app refuses its store files. |
 | `min_client_version` | a release such as `2026.12.7` | Older clients refuse to release values of the organization's stores and to change the organization, and ask for an upgrade. The server refuses their requests concerning the organization, except reading the membership log and their own enrollment, so they can show why. A build from source reports `1.0.0`, which is older than every release. |
