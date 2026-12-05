@@ -1,5 +1,5 @@
 ---
 title: "Migrations"
-description: "Move a password store to pasejo, or away from it."
+description: "Import passwords from another password manager into pasejo, or export a store for another one."
 weight: 70
 ---

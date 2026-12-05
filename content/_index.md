@@ -31,8 +31,9 @@ ever seeing a secret.
   Kubernetes through External Secrets Operator, and deploy both with
   [kurly](/self-hosting/kubernetes/).
 - [Commands](/commands/): every subcommand of the CLI with its help output.
-- [Migrations](/migrations/): move from pass, passage, gopass or Google Password
-  Manager, or export to Bitwarden.
+- [Migrations](/migrations/): import from pass, passage, gopass, Bitwarden,
+  KeePassXC, Firefox, Apple Passwords or Google Password Manager, or export to
+  Bitwarden or Google Password Manager.
 - [Compliance](/compliance/): which controls of ISO/IEC 27001, SOC 2, NIST,
   BSI, NIS2, DORA and PCI DSS pasejo supports, and what your organisation does
   itself.
