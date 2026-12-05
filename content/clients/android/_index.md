@@ -236,11 +236,29 @@ enrolls a post-quantum device:
   sealed tier asks once when the phone holds no store file, and drops the X25519
   identity; with store files it asks twice, once to open the X25519 secret,
   which stays for the store files, and once to seal the new key.
-- A device of yours that holds the phone's signing key and recipient is taken
-  over, so no admin approves it again. After a move at unlock, the app creates
-  a new signing key first, because the earlier device holds the classic
+- An active device of yours that holds the phone's signing key and recipient
+  is taken over, so no admin approves it again. After a move at unlock, the app
+  creates a new signing key first, because the earlier device holds the classic
   recipient. The set-up then enrolls a new device that an admin approves, and
   the earlier device stays in the organization until an admin revokes it.
+
+### Keys of a revoked phone
+
+A phone whose device an admin revoked keeps its keys, and the server refuses
+to enroll a signing key that any device of the organization held. A set-up
+after [Forget server](everyday-use.md#forget-server) keeps the signing key
+unless the phone's recipient changed since its last device, as after a move to
+post-quantum keys, so the join after the next sign-in fails with "The server
+refused: the server answered 409: this signing key belonged to a revoked
+device; create new device keys". The message appears on an error screen, or
+beside the store files when the phone holds some.
+
+[Remove this device](everyday-use.md#remove-this-device) deletes the keys, and
+the next server set-up creates new ones and enrolls a new device that an admin
+approves. It also forgets the phone's store files, so add another device as a
+[recipient](everyday-use.md#recipients) first to a store file whose only
+recipient is the phone. See [Revoked device keys](../../organizations/devices.md#revoked-device-keys)
+for the CLI.
 
 ### Attestation
 
