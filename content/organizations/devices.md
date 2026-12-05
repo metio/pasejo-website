@@ -62,6 +62,7 @@ Each device declares how it protects its keys when `org create` or `org join` en
 | `file` | the CLI with an unprotected identity file or without a global identity; any device enrolled by a release that predates protection levels |
 | `browser` | the browser console |
 | `machine` | devices of machine users; the server refuses this declaration for a person's device |
+| `paper` | an admin's [paper device](paper-devices.md), whose keys are printed and which meets no level above `any` |
 
 The CLI declares the weakest of its global identities, since any of them opens the store keys. The declaration is a claim the server cannot check. An organization that needs proof requires an attestation.
 

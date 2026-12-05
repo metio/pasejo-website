@@ -310,6 +310,11 @@ pygmentsUseClasses = true
     weight = 4
   [[menu.main]]
     parent = "organizations"
+    name = "Paper devices"
+    url = "/organizations/paper-devices/"
+    weight = 5
+  [[menu.main]]
+    parent = "organizations"
     name = "Hybrid signatures"
     url = "/organizations/hybrid-signatures/"
     weight = 6
