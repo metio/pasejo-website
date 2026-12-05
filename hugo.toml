@@ -46,12 +46,24 @@ pygmentsUseClasses = true
     [[params.hero.actions]]
       name = "Self-hosting"
       url = "/self-hosting/"
-    [params.hero.example]
-      title = "Show a secret"
-      command = "pasejo secret show example.com"
-      output = """correct-horse-battery-staple
-username: alice
-url: https://example.com"""
+    # Every client in alphabetical order, each linking to its section, so the
+    # home page favours none of them.
+    [[params.hero.links]]
+      name = "Android app"
+      url = "/clients/android/"
+      description = "Read stores and autofill logins on your phone"
+    [[params.hero.links]]
+      name = "Browser console"
+      url = "/clients/console/"
+      description = "Administer an organization from a browser"
+    [[params.hero.links]]
+      name = "Browser extension"
+      url = "/clients/browser-extension/"
+      description = "Fill logins into web forms"
+    [[params.hero.links]]
+      name = "Command line"
+      url = "/clients/cli/"
+      description = "Manage stores and secrets from a terminal"
 
 # Navigation: one group per content section, in the order a reader meets them.
 # Each group heading links to its section landing page.
