@@ -4,7 +4,7 @@ description: "Keep the passwords of desktop applications in a pasejo store inste
 weight: 14
 ---
 
-`pasejo secret-service` serves store files to desktop applications as the [freedesktop Secret Service](https://specifications.freedesktop.org/secret-service/), the D-Bus interface that GNOME Keyring and KWallet implement and that libsecret, `secret-tool`, Python's `secretstorage`, Chromium, Evolution and many other programs use to keep passwords. Their passwords then live in an age-encrypted store that you sync, back up and share like any other. The service runs on Linux only; its command reference is [`pasejo secret-service`](https://github.com/metio/pasejo/blob/main/docs/commands/pasejo-cmd-secret-service.md).
+`pasejo secret-service` serves store files to desktop applications as the [freedesktop Secret Service](https://specifications.freedesktop.org/secret-service/), the D-Bus interface that GNOME Keyring and KWallet implement and that libsecret, `secret-tool`, Python's `secretstorage`, Chromium, Evolution and many other programs use to keep passwords. Their passwords then live in an age-encrypted store that you sync, back up and share like any other. The service runs on Linux only; its command reference is [`pasejo secret-service`](../commands/pasejo-cmd-secret-service.md).
 
 Every program running as your user can read every item of an unlocked collection over D-Bus, as with GNOME Keyring. Export a dedicated store that holds only application passwords, and keep stores with anything more valuable out of the configuration.
 

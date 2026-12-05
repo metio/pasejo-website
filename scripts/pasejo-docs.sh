@@ -1,18 +1,18 @@
 # SPDX-FileCopyrightText: The pasejo Authors
 # SPDX-License-Identifier: 0BSD
 
-# Writes the command pages of one pasejo release into content/commands/.
+# Writes the command pages of pasejo's main branch into content/commands/.
 #
-# The pages live in metio/pasejo under docs/commands/, where its trycmd suite
-# runs every command they show against the binary, so their help output is the
-# release's own. We fetch them at a pinned commit instead of keeping a copy that
-# would drift. The commit is the trust anchor: the fetch asks GitHub for that
-# object and refuses anything else, so a moved tag changes nothing. Renovate
-# bumps the version and the commit together.
+# The site documents main. The pages live in metio/pasejo under docs/commands/,
+# where its trycmd suite runs every command they show against the binary, so
+# their help output is main's own. We fetch them at a pinned commit of main
+# instead of keeping a copy that would drift. The commit is the trust anchor:
+# the fetch asks GitHub for that object and refuses anything else, so a moved
+# branch changes nothing until Renovate moves the commit to main's new head.
 
-# renovate: datasource=github-tags depName=metio/pasejo
-pasejo_version="2026.11.26"
-pasejo_commit="992a9c891e4cd86d6404ac9cd15626a706060c8b"
+# renovate: datasource=git-refs depName=https://github.com/metio/pasejo
+pasejo_branch="main"
+pasejo_commit="97e6f04bd10f544ecf2272ef390f40b2baca7f59"
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 target="${repo_root}/content/commands"
@@ -55,9 +55,9 @@ convert() {
     printf -- '---\n'
     printf 'title: "%s"\n' "${title}"
     printf 'weight: %s\n' "${weight}"
-    printf 'pasejoVersion: "%s"\n' "${pasejo_version}"
+    printf 'pasejoCommit: "%s"\n' "${pasejo_commit}"
     printf -- '---\n'
-    printf '\n> [!NOTE]\n> This page shows pasejo %s. It is generated from the pasejo repository, whose tests run every command on it.\n' "${pasejo_version}"
+    printf '\n> [!NOTE]\n> This page shows the %s branch of pasejo at commit [%s](https://github.com/metio/pasejo/commit/%s). It is generated from the pasejo repository, whose tests run every command on it.\n' "${pasejo_branch}" "${pasejo_commit:0:7}" "${pasejo_commit}"
     tail -n +2 "${source}"
   } > "${destination}"
 }
@@ -69,4 +69,4 @@ for page in "${work}"/tree/docs/commands/pasejo-cmd-*.md; do
   convert "${page}" "${target}/$(basename "${page}")" "" "${weight}"
 done
 
-echo "wrote $(find "${target}" -name '*.md' | wc -l) command pages of pasejo ${pasejo_version} into content/commands"
+echo "wrote $(find "${target}" -name '*.md' | wc -l) command pages of pasejo ${pasejo_branch} at ${pasejo_commit:0:7} into content/commands"

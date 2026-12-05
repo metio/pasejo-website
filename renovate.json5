@@ -5,14 +5,13 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "The pasejo release whose command pages scripts/pasejo-docs.sh fetches: the release tag and the commit it names, bumped together.",
+      "description": "The commit of pasejo's main branch whose command pages scripts/pasejo-docs.sh fetches: moved to main's head.",
       "managerFilePatterns": [
         "/^scripts/pasejo-docs\\.sh$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+pasejo_version=\"(?<currentValue>[^\"]+)\"\\s+pasejo_commit=\"(?<currentDigest>[0-9a-f]{40})\""
-      ],
-      "versioningTemplate": "loose"
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+pasejo_branch=\"(?<currentValue>[^\"]+)\"\\s+pasejo_commit=\"(?<currentDigest>[0-9a-f]{40})\""
+      ]
     }
   ],
   "extends": [
@@ -20,5 +19,14 @@
   ],
   "git-submodules": {
     "enabled": true
-  }
+  },
+  "packageRules": [
+    {
+      "description": "A commit of a branch carries no release date, and the shared minimum release age can hold back an update that has none.",
+      "matchDepNames": [
+        "https://github.com/metio/pasejo"
+      ],
+      "minimumReleaseAge": null
+    }
+  ]
 }

@@ -10,7 +10,7 @@ Nothing here is legal advice, and none of it replaces your auditor's or lawyer's
 
 ## Scope
 
-Every feature cited for a control is part of pasejo's main branch. [Organization policies](#organization-policies) add further technical controls.
+Every feature cited for a control is part of pasejo's main branch, which the [command pages](../commands/_index.md) show. [Organization policies](#organization-policies) add further technical controls.
 
 pasejo relies on the age crate, which is itself in beta, and is therefore not intended for production use. An organisation that relies on pasejo for a control has to weigh that in its own risk assessment.
 
