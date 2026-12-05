@@ -114,6 +114,9 @@ later for a post-quantum key.
    pasejo secret show my-secret
    ```
 
+   A new store takes post-quantum recipients (`age1pq1…`) only; for an SSH key
+   or a classic age key, add `--allow-classic` to `pasejo recipient add`.
+
 The [command line section](../clients/cli/_index.md) continues with everyday
 tasks such as one-time passwords, recipients from Codeberg, GitHub or GitLab,
 Git and hooks, and the [command reference](../commands/_index.md) lists every

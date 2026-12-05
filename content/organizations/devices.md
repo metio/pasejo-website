@@ -10,10 +10,10 @@ Every device in an organization holds two keys: a signing key that authenticates
 
 | Client | Signing key | Agreement key |
 |---|---|---|
-| CLI | composite ML-DSA-87 and ECDSA P-384, in a file of mode `0600` in the data directory | the age recipient given to `server login --recipient`, or derived from the first global identity: X25519, SSH or an age plugin such as age-plugin-yubikey |
+| CLI | composite ML-DSA-87 and ECDSA P-384, in a file of mode `0600` in the data directory | the age recipient given to `server login --recipient`, or derived from the first global identity: post-quantum (`age1pq1…`, `age1tagpq1…`), X25519, SSH or an age plugin such as age-plugin-yubikey; [`server keys`](post-quantum.md#changing-a-devices-key) changes it |
 | Android app, hardware tier | composite ML-DSA-87 and ECDSA P-384: the P-384 half in the phone's key store, the ML-DSA-87 half a seed the app keeps sealed | X25519, generated there; the app receives only the shared secret |
 | Android app, sealed tier | composite ML-DSA-87 and ECDSA P-384: the P-384 half in the phone's key store, the ML-DSA-87 half a seed the app keeps sealed | X25519, sealed to a key of the phone's secure hardware that needs an authentication for every use |
-| Browser console | composite ML-DSA-87 and ECDSA P-384: P-384 as a non-extractable WebCrypto key, ML-DSA-87 as a seed sealed by one | an X25519 key for HPKE, which only ever receives names-only wrappings |
+| Browser console | composite ML-DSA-87 and ECDSA P-384: P-384 as a non-extractable WebCrypto key, ML-DSA-87 as a seed sealed by one | an X-Wing key (ML-KEM-768 + X25519) for HPKE, which only ever receives names-only wrappings |
 
 A browser device never receives the key that decrypts secret values; it can read store and secret names for administration, as [Names-only devices](../self-hosting/audit.md#names-only-devices) and the [browser console](../clients/console/_index.md#browser-keys) describe. The Android app chooses its tier when it enrolls: the hardware tier where the phone's key store generates Curve25519 keys in its trusted execution environment, the sealed tier on every other phone. Keys never leave the device, so a new computer or phone is a new device that needs approval again; see [Android app](../clients/android/_index.md). Every signing key is a composite of ML-DSA-87 and ECDSA P-384; [Composite signatures](composite-signatures.md) gives the sizes and what each key signs.
 
