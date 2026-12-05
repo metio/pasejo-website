@@ -82,10 +82,6 @@ the device's state:
 | Approval pending | "This device waits for approval in *organization*." | Not available |
 | Not a member | "This device is not a member of *organization*." | Not available |
 | Approved | "This device is approved in *organization*." | Available |
-| Set up before hybrid signatures | "This organization requires post-quantum signatures, and this phone was set up before it had them. Set it up again: an admin approves the new device and removes the old one." | Only for store files |
-
-In the last state the screen also offers **Set up again**; see
-[Setting the phone up again](_index.md#setting-the-phone-up-again).
 
 While the device is pending or not a member, the screen shows the device
 fingerprint, which the admin compares before approving, and the command an
@@ -390,11 +386,8 @@ next one.
 The device keys and the store files stay, and "On your organization's server"
 returns to the [Add store sheet](#add-store-sheet). The app offers it beside the
 store files when the phone's join of the organization failed, for example for a
-mistyped organization identifier, when the saved server device can no longer
-be opened, and when the organization requires hybrid signatures from a phone
-set up before them. In that last case it opens the server set-up right after,
-which enrolls a new device. It asks for confirmation first ("Forget this
-server?").
+mistyped organization identifier, or when the saved server device can no longer
+be opened. It asks for confirmation first ("Forget this server?").
 
 ## Remove this device
 
