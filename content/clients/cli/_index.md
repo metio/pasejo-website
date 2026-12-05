@@ -20,7 +20,7 @@ pasejo server. Its main features:
 - `pasejo exec` and `pasejo secret resolve`, which hand secrets to other
   programs;
 - `pasejo browser host`, the native-messaging host behind the
-  [browser extension](../browser-extension.md);
+  [browser extension](../browser-extension/_index.md);
 - `pasejo secret-service`, which serves stores to desktop applications as the
   freedesktop [Secret Service](how-to-use-pasejo-as-secret-service.md)
   on Linux;

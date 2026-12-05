@@ -8,7 +8,7 @@ A pasejo server whose operator enabled [passkeys](../self-hosting/server.md#pass
 
 ## Sign-in
 
-With passkeys enabled, every browser sign-in starts on the server's passkey page: `pasejo server login` on the command line, the Android app and the [browser console](../clients/console.md) all send you there. **Sign in with a passkey** asks the browser for a passkey of the server. On a server that also has an identity provider configured, the page offers **Sign in with your identity provider** as well, which continues the same sign-in there.
+With passkeys enabled, every browser sign-in starts on the server's passkey page: `pasejo server login` on the command line, the Android app and the [browser console](../clients/console/_index.md) all send you there. **Sign in with a passkey** asks the browser for a passkey of the server. On a server that also has an identity provider configured, the page offers **Sign in with your identity provider** as well, which continues the same sign-in there.
 
 A sign-in started by `pasejo server login` ends with **Approve this device?**: the page shows your name, the device's label and its fingerprint. Choose **Approve** only when the device shows the same fingerprint, then return to it; it signs in within a few seconds. **Deny** ends the sign-in without signing the device in.
 
