@@ -39,7 +39,7 @@ An event carries a sequence number that starts at 1 in each chain, the time in m
 
 The server writes the event before it answers. Every object a client reads produces its own `object.read` event before the server releases the ciphertext, and a request fails when its event cannot be stored. Refused requests on `/v1/`, `/scim/` and `/auth/` are recorded as `request.refused` with the method, path, status and error code in `detail`; requests to other paths are left out, so scanners probing for files cannot fill the chain. Reading the audit trail is itself recorded as `audit.read`.
 
-Other actions include `auth.oidc`, `auth.workload`, `auth.emergency`, `auth.paper`, `device.enroll`, `log.append`, `log.propose`, `commit`, `object.write`, `object.delete`, `keys.read`, `index.read`, `lookup.read`, `recovery.export`, `review.create`, `review.decide`, `scim.token.create`, `checkpoint.cosign`, `break-glass.login` and `object.read.offline`. The last one records reads a device reported from its offline copy while the organization allows offline reads.
+Other actions include `auth.oidc`, `auth.workload`, `auth.emergency`, `auth.paper`, `device.enroll`, `log.append`, `log.propose`, `commit`, `object.write`, `object.delete`, `keys.read`, `index.read`, `lookup.read`, `recovery.export`, `review.create`, `review.decide`, `scim.token.create`, `checkpoint.cosign`, `break-glass.login`, `founding.allow`, `founding.revoke` and `object.read.offline`. The last one records reads a device reported from its offline copy while the organization allows offline reads.
 
 ## Checkpoints
 

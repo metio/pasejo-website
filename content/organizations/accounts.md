@@ -4,7 +4,7 @@ description: "Create an account on pasejo-server with a passkey, sign in with it
 weight: 4
 ---
 
-A pasejo server whose operator enabled [passkeys](../self-hosting/server.md#passkeys) lets people sign in with a passkey saved on their computer, on their phone or on a security key, and, depending on its registration setting, create an account with one. A passkey account needs only a display name and a passkey; the server stores no email address for it. The account signs a person in to the server. Reading a remote store still needs a device the organization approved; see [Devices](devices.md).
+A pasejo server whose operator enabled [passkeys](../self-hosting/server.md#passkeys) lets people sign in with a passkey saved on their computer, on their phone or on a security key, and, depending on its registration setting, create an account with one. A passkey account needs only a display name and a passkey; the server stores no email address for it. On a server whose [`[orgs]`](members.md#organization-creation) table lists organization creators by email address, a passkey account therefore creates organizations only with a [founding grant](../self-hosting/server.md#founding-grants) from the server's operator. The account signs a person in to the server. Reading a remote store still needs a device the organization approved; see [Devices](devices.md).
 
 ## Sign-in
 
