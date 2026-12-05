@@ -4,7 +4,7 @@ description: "Restrict what devices may do with the secrets of an organization's
 weight: 2
 ---
 
-Organization policies restrict what devices may do with the secrets of an organization's remote stores: copying to the clipboard, printing, exporting, using file stores, how old a client may be and how well a device must protect its keys. Admins set them in the organization's signed membership log, every pasejo client enforces them before it releases a value, and the server enforces the policies that need no client's cooperation. File stores belong to no organization, so the policies never restrict what you do with a file store's secrets; `file_stores_allowed` only decides whether an installation that holds an organization's remote stores may use file stores at all.
+Organization policies restrict what devices may do with the secrets of an organization's remote stores: copying to the clipboard, printing, exporting, using file stores, how old a client may be and how well a device must protect its keys. Admins set them in the organization's signed membership log, every pasejo client enforces them before it releases a value, and the server enforces the policies that need no client's cooperation. File stores belong to no organization, so the policies do not restrict copying, printing or exporting a file store's secrets, with one exception: while the Android app is signed in to an organization whose `export_allowed` is `false`, it refuses to export its store files in Google Password Manager's format. `file_stores_allowed` decides whether an installation that holds an organization's remote stores may use file stores at all.
 
 ## Policy keys
 

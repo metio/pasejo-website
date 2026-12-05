@@ -1,0 +1,46 @@
+---
+title: "Accounts and passkeys"
+description: "Create an account on pasejo-server with a passkey, sign in with it, keep recovery codes and manage passkeys on the account page."
+weight: 4
+---
+
+A pasejo server whose operator enabled [passkeys](../self-hosting/server.md#passkeys) lets people sign in with a passkey saved on their computer, on their phone or on a security key, and, depending on its registration setting, create an account with one. A passkey account needs only a display name and a passkey; the server stores no email address for it. The account signs a person in to the server. Reading a remote store still needs a device the organization approved; see [Devices](devices.md).
+
+## Sign-in
+
+With passkeys enabled, every browser sign-in starts on the server's passkey page: `pasejo server login` on the command line, the Android app and the [browser console](../clients/console.md) all send you there. **Sign in with a passkey** asks the browser for a passkey of the server. On a server that also has an identity provider configured, the page offers **Sign in with your identity provider** as well, which continues the same sign-in there.
+
+A sign-in started by `pasejo server login` ends with **Approve this device?**: the page shows your name, the device's label and its fingerprint. Choose **Approve** only when the device shows the same fingerprint, then return to it; it signs in within a few seconds. **Deny** ends the sign-in without signing the device in.
+
+## Sign-up
+
+**Create an account** on the passkey page, or `<public_url>/auth/signup`, asks for a display name of 1 to 64 characters and creates the account with a new passkey. The server's `registration` setting decides who may do that:
+
+| `registration` | Who may create an account |
+|---|---|
+| `nobody` (default) | No one; the server signs in existing accounts only |
+| `invited` | People holding an open [invitation](members.md#invitations) |
+| `anyone` | Everybody who reaches the sign-up page |
+
+When sign-up is closed, the page says "This server does not take sign-ups. Ask its operator for an account." An invitation link has the form `<public_url>/auth/signup?invitation=<token>`. Signing up through it redeems the invitation, which asks the organization's admins to add you as a member. An invitation that was used, revoked or has expired is refused with "This invitation was used, revoked or has expired. Ask for a new one.", and the sign-up is also refused while the organization's [plan](../self-hosting/plans.md) admits no further member.
+
+## Recovery codes
+
+A new account receives ten recovery codes, shown once right after the sign-up. Write them down or keep them in a safe place. Each code signs you in once if you lose your passkeys, and the server keeps only their hashes. The codes give back sign-in only: reading stores still needs a device your organization approved.
+
+The same screen offers **Add a passkey** for a second passkey, such as a security key or a passkey with another provider, so that losing one device does not lock you out.
+
+**Use a recovery code** on the passkey page takes a code. Spaces, dashes and letter case do not matter when typing it. A code that is accepted is used up, and the page then asks you to register a new passkey before the sign-in continues; replacing the recovery codes is refused until that new passkey exists. An unknown or spent code is refused with "The server did not accept the passkey or the code."
+
+## Account page
+
+`<public_url>/auth/account` shows your account after you sign in with a passkey. It lists your passkeys, each with the date it was added and when it was last used, and the number of unused recovery codes.
+
+- **Add a passkey** registers another passkey for the account. A passkey the account already holds is refused with "This passkey is registered already."
+- **Replace the recovery codes** creates ten new codes, shows them once and makes the earlier codes unusable.
+
+The page keeps its sign-in for five minutes. After that, sign in on it again.
+
+## Account events
+
+The server records every account creation, passkey sign-in, recovery-code sign-in, added passkey and replacement of the recovery codes in a hash chain of the account's own events, and also as `auth.passkey` events in its [audit trail](../self-hosting/audit.md), including refused passkey sign-ins and refused recovery codes.

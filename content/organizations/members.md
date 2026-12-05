@@ -1,6 +1,6 @@
 ---
 title: "Members and roles"
-description: "What admins, approvers, auditors and members may do, and how people join an organization through auto-join or SCIM provisioning."
+description: "What admins, approvers, auditors and members may do, and how people join an organization through auto-join, invitations or SCIM provisioning."
 weight: 1
 ---
 
@@ -47,6 +47,23 @@ With `pasejo org settings --auto-join true`, anybody who signs in to the server 
 Auto-join records the request when a person who is not yet a member enrolls a device. An admin's `pasejo org actions --run` then appends the role change. The device itself still needs [approval](devices.md#fingerprints-and-approval): under `--device-approval manual` an approver compares its fingerprint and runs `pasejo org approve`, and under `--device-approval automatic` the next `pasejo org actions --run` approves it once its owner is a member. Joining and approving therefore take two runs of `org actions --run` in automatic mode.
 
 Auto-join admits everyone your identity provider lets sign in to the server. Combined with automatic device approval, `org actions --run` adds new members and their devices without anyone comparing a fingerprint, and those devices become entitled to the keys of every store their owner is granted.
+
+## Invitations
+
+An invitation lets one person ask to join the organization without auto-join. An admin creates it:
+
+```sh
+pasejo org invitation create --org example
+```
+
+The command prints the invitation's identifier, its expiry and how to use it, then the token on standard output, shown only this once; the server keeps only the token's hash and sends no mail, so you pass the token on yourself. An invitation is redeemable once, within seven days. `pasejo org invitation list` lists the invitations with their creation and expiry times and whether each is open, used, revoked or expired, and `pasejo org invitation revoke INVITATION` revokes an open one. Only admins manage invitations, and the server refuses new ones while the organization's [plan](../self-hosting/plans.md) has no free seat.
+
+The invited person redeems the token in one of two ways:
+
+- Someone without an account on a server that takes sign-ups by invitation opens `<public_url>/auth/signup?invitation=TOKEN` and creates an account with a passkey; see [Accounts and passkeys](accounts.md#sign-up).
+- Everyone invited, with an account or a new one, joins from the CLI with `pasejo org join URL ORG --fingerprint F --invitation TOKEN`, which redeems the invitation before it enrolls the device.
+
+Redeeming an invitation lists the person under `pasejo org actions` to be added as a `member`, also when auto-join is off; an admin's `pasejo org actions --run` adds them. Their device still needs [approval](devices.md#fingerprints-and-approval). An invitation that was used, revoked or has expired is refused, as is one redeemed by somebody who is a member already. See [pasejo org](../commands/pasejo-cmd-org.md) for the commands.
 
 ## SCIM provisioning
 

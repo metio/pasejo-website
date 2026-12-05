@@ -18,7 +18,7 @@ Every request the console sends is signed with the browser's key, like the reque
 
 ## Sign-in and approval
 
-**Sign in** sends you to your organization's identity provider. Afterwards the console lists the organizations you belong to; **Open** enrolls the browser as a device of that organization.
+**Sign in** sends you to the server's [passkey page](../organizations/accounts.md#sign-in) when the server has passkeys enabled, and to your organization's identity provider otherwise. Afterwards the console lists the organizations you belong to; **Open** enrolls the browser as a device of that organization.
 
 The first time a browser opens an organization, it shows the organization's fingerprint. Compare it with the one an admin gives you, for example the fingerprint `pasejo org create` printed when the organization was created, and continue with **The fingerprints match** only when both are equal. The browser pins the organization's first log entry from then on and refuses a log that does not start with it. On its first visit it also pins the server's checkpoint key, and later refuses a server presenting a different one.
 
@@ -29,6 +29,10 @@ pasejo org approve <device> --fingerprint "<fingerprint>"
 ```
 
 Another device of yours or an approver runs it after [comparing the fingerprint](../organizations/devices.md#fingerprints-and-approval); **Check again** reloads the organization once that happened. In an organization with `device_approval` set to `automatic`, the console shows a warning on every visit: a device with full keys running `pasejo org actions --run` then adds every device a member enrolls without anybody comparing a fingerprint.
+
+## Language
+
+The console shows its text in the first language of the browser's preferred languages (`navigator.languages`) that it supports: English, German, Spanish, French, Italian, Japanese, Korean or Chinese, the same eight languages as the CLI. Only the language part of a preference counts, so `de-AT` selects German. Without a supported preference, and for any text a translation lacks, it uses English. Dates follow the chosen language. The server's passkey pages choose their language the same way.
 
 ## Tabs
 
@@ -74,6 +78,24 @@ The console lists the reviews you may see: admins and auditors see all of them, 
 ### Audit log
 
 **Load and verify** fetches the organization's audit events and checkpoints, checks the hash chain, the checkpoints against the pinned checkpoint key and the auditors' co-signatures as [`pasejo audit verify`](../self-hosting/audit.md#verification) does, and reports how many of each it verified before listing the events. While offline reads are or were allowed, the tab names those periods, because reads from offline copies appear in the log only as far as devices reported them. Only admins and auditors can read the audit log; other members see "Only admins and auditors read the audit log".
+
+## Refusals and errors
+
+When the server or the console's own checks refuse something, the console shows the reason in place of the screen or section that needed it:
+
+| Message | Cause |
+|---|---|
+| "Verification failed, so nothing is shown: …" | The membership log, a store index or the audit trail did not verify. |
+| "This organization uses a newer pasejo than this copy of the console. Reload the page to load the current console." | The membership log holds an entry of a kind this copy of the console does not know, which a newer pasejo wrote. |
+| "The organization's policy {policy} forbids this." | The server refused the request under one of the organization's [policies](../organizations/policies.md#policies-the-server-enforces), for example `allowed_networks` for a request from an address outside the allowed networks; `{policy}` is the policy key. |
+| "The organization's plan allows no more of this. An admin can change the plan." | The organization's [plan](../self-hosting/plans.md) limit is reached. |
+| "The organization's subscription lapsed. It is read-only until it is paid again." | The organization's subscription lapsed. |
+| "The organization's subscription lapsed, and today's updates of existing entries are used up. More are possible tomorrow, or as soon as it is paid again." | A lapsed organization used up the updates of existing entries the server allows per day. |
+| "The organization is disabled because its subscription lapsed. Only its data export remains." | The organization is disabled after its subscription lapsed. |
+| "You may not see this." | Any other refusal of access by the server. |
+| "Only admins and auditors read the audit log." | A member without the admin or auditor role opened the audit log. |
+
+Anything else appears as "Something went wrong: …" with the error's message.
 
 ## Break-glass access
 
