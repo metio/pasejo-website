@@ -13,6 +13,8 @@ pasejo server. Its main features:
 - SSH and age keys as identities and recipients, and identities on YubiKeys
   through age-plugin-yubikey;
 - text secrets and one-time passwords (TOTP and HOTP);
+- [passkeys](../passkeys.md) with `pasejo passkey`, which lists
+  and removes them and decides which stores accept them;
 - clipboard support for secrets and one-time passwords;
 - completions for bash, elvish, fish, PowerShell and zsh;
 - hooks that run commands before a store is read and after it is written, which
