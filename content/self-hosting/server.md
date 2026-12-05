@@ -58,13 +58,32 @@ The other tables are optional:
 | `[plans]` | [Plan limits](plans.md#plan-catalog) for seats, devices, stores and storage, the plan new organizations get, and what happens to [lapsed organizations](plans.md#subscription-status) |
 | `[billing]` | [Paddle Billing](plans.md#paddle-billing) notifications that set organizations' plans from their subscriptions |
 | `[limits]` | [Sign-in attempts per minute and request body sizes](operations.md#limits) |
+| `[passkeys]` | [Passkey sign-in and sign-up](#passkeys) on the server's own pages, and who may create an account |
 | `[apps]` | `redirect_uris` the Android and iOS apps may return to after signing in (`wtf.metio.pasejo:/auth` by default) |
 | `[policy]` | [Organization policies](../organizations/policies.md) every organization on this server is held to, such as `key_protection = "verified"` or `device_approval = "manual"` |
 | `metrics_listen` | A separate address serving [Prometheus metrics](operations.md#metrics); the main listener never serves them |
 
 The `[policy]` table takes the keys of `pasejo org policy set` plus `offline_reads` and `device_approval`. The server refuses to start with a key or value it does not know, publishes the table in `GET /v1/server` so clients merge it into every organization's policy, and refuses organization changes that would set a looser value. It enforces `key_protection` when devices enroll and `min_client_version` on every request from a pasejo client. [Policy layers](../organizations/policies.md#policy-layers) describes how the table combines with the organization's own policies and a computer's policy file.
 
-A server of a release that predates the `[policy]` table refuses to start with a configuration that contains it, because it rejects keys it does not know.
+### Passkeys
+
+The `[passkeys]` table lets people sign in with passkeys on the server's own pages and, when `registration` allows it, create accounts with them. Passkey accounts carry a display name and no email address; [Accounts and passkeys](../organizations/accounts.md) describes sign-up, recovery codes and the account page from the user's side.
+
+```toml
+[passkeys]
+enabled = true
+registration = "invited"
+```
+
+| Key | Default | Meaning |
+|---|---|---|
+| `enabled` | `false` | Serves the passkey pages and their endpoints. Every browser sign-in, from `pasejo server login`, the apps and the browser console, then starts on the passkey page, which also links to the identity provider when `[oidc]` is configured. |
+| `rp_id` | the host of `public_url` | The relying party identifier passkeys are scoped to. It must be a domain. |
+| `origins` | the origin of `public_url` | The origins whose pages may run passkey ceremonies. Each must be a bare origin (scheme, host and port, no path) whose host is `rp_id` or a subdomain of it. |
+| `app_origins` | empty | Origins of native apps that run passkey ceremonies as their own WebAuthn clients, in the form `android:apk-key-hash:<hash>`, where the hash is the unpadded base64url SHA-256 of the app's signing certificate. With the list empty, apps sign in through the browser. |
+| `registration` | `nobody` | Who may create an account: `anyone`, `invited` (people holding an open [invitation](../organizations/members.md#invitations)) or `nobody`, which signs in existing accounts only. |
+
+The server refuses to start when `rp_id` is no domain, an origin is no bare origin on `rp_id`, or an entry of `app_origins` is not an app origin. A sign-up that redeems an invitation is admitted under `invited` and `anyone`, and refused when the invitation is used, revoked or expired or the organization's [plan](plans.md) admits no further member.
 
 ## Run the container
 

@@ -252,6 +252,11 @@ url: https://example.com"""
     url = "/organizations/policies/"
     weight = 3
   [[menu.main]]
+    parent = "organizations"
+    name = "Accounts and passkeys"
+    url = "/organizations/accounts/"
+    weight = 4
+  [[menu.main]]
     identifier = "self-hosting"
     name = "Self-hosting"
     url = "/self-hosting/"
