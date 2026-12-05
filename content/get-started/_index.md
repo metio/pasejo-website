@@ -17,5 +17,5 @@ Several clients work with the same stores and organizations:
 
 ## Pages
 
-- [Concepts](concepts.md): stores, identities, recipients, secrets and one-time passwords, the words every other page uses.
-- [Quickstart](quickstart.md): from an installed CLI to a first secret in six commands.
+- [Concepts](concepts.md): stores, secrets, recipients and identities, organizations, devices and policies, and which clients handle each.
+- [Quickstart](quickstart.md): a short first path for each client.
