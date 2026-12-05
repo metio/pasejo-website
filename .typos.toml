@@ -8,6 +8,9 @@ extend-ignore-re = []
 edn = "edn"
 # German requirement titles of the BSI IT-Grundschutz-Kompendium.
 Faktor = "Faktor"
+# Look-alike domains on the browser extension page.
+exampl = "exampl"
+exmaple = "exmaple"
 
 [default.extend-identifiers]
 OTPs = "OTPs"
