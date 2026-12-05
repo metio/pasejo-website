@@ -355,9 +355,14 @@ pygmentsUseClasses = true
     weight = 7
   [[menu.main]]
     parent = "self-hosting"
+    name = "Moving an organization"
+    url = "/self-hosting/moving/"
+    weight = 8
+  [[menu.main]]
+    parent = "self-hosting"
     name = "Upgrading"
     url = "/self-hosting/upgrading/"
-    weight = 8
+    weight = 9
   [[menu.main]]
     identifier = "migrations"
     name = "Migrations"

@@ -158,6 +158,8 @@ pasejo-server import acme.json --source-key "$key"
 
 The import signs the archive's checkpoints again with this server's checkpoint key, records an `org.import` event naming the source key, and prints the organization, its genesis hash, the number of stores and audit events, and this server's checkpoint key. It refuses an organization or store that exists on this server already, and a user that exists here with another identity.
 
+[Moving an organization](moving.md) describes the archive, every check of the import and what admins set up again afterwards.
+
 ## Next steps
 
 Register a device with `pasejo server login <public_url>` and create an organization with `pasejo org create`; see [pasejo server](../commands/pasejo-cmd-server.md) and [pasejo org](../commands/pasejo-cmd-org.md). The [browser console](../clients/console/_index.md) is served at `<public_url>/console/` and creates an organization as well, with the browser as its first device; see [Organization creation](../organizations/members.md#organization-creation). To sign in CI jobs and other machines without a person, see [Machine sign-in](machine-sign-in.md). [Members and roles](../organizations/members.md) describes who may do what in an organization, and [Devices](../organizations/devices.md) how devices are approved. To serve secrets to Kubernetes, see [External Secrets bridge](../integrations/external-secrets.md).
