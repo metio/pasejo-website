@@ -1,16 +1,88 @@
 ---
 title: "Migrate from Google Password Manager"
-description: "Move the passwords of Google Password Manager into a store file with the Android app, and write a store file back in Google's CSV format."
-weight: 5
+description: "Export the passwords of Google Password Manager as CSV and import them with pasejo import google-csv or the Android app, and write a store back in Google's CSV format."
+weight: 8
 ---
 
-The [Android app](../clients/android.md) imports the CSV file that Google
-Password Manager exports into a [store file](../clients/android.md#store-files)
-on the phone, and writes a store file as a CSV file in Google's format for the
-way back. Both work only with store files; stores on a pasejo server are offered
-for neither.
+Google Password Manager exports its passwords as a CSV file. On a computer,
+`pasejo import google-csv` imports that file into any store, and
+`pasejo export google-csv` writes a store back in the same format. On a phone,
+the [Android app](../clients/android.md) does both for
+[store files](../clients/android.md#store-files).
 
-## Starting the import
+## Exporting from Google
+
+Google describes the export in Chrome in
+[Import or export passwords with Chrome](https://support.google.com/chrome/answer/13068232):
+
+1. Open Chrome, select More › Passwords and autofill › Google Password
+   Manager, then Settings.
+2. Under "Export passwords", select "Download file".
+
+The file holds every password unencrypted. Google's own import advice applies
+to it as well: anyone who uses the device can open a password file that is not
+deleted.
+
+## Importing with the command line
+
+The import needs a pasejo store that you can decrypt and encrypt: [add a
+store](../clients/cli/how-to-add-store.md), [your
+identity](../clients/cli/how-to-add-identity.md) and [a
+recipient](../clients/cli/how-to-add-recipient.md) for everybody who should
+read the secrets. Then import the file:
+
+```console
+$ pasejo import google-csv passwords.csv
+Secrets imported: 3
+$ pasejo secret list
+example.com/alice
+example.com/bob
+mail.example.org
+$ pasejo secret show example.com/alice
+hunter2
+login: alice
+uri: https://example.com/
+Recovery codes are in the safe
+```
+
+Pass `-` instead of a file name to read standard input. Delete the export once
+the import is done, for example with `shred --remove passwords.csv`.
+
+Each row becomes one secret with the password on the first line, then `login:`
+and `uri:` lines for the username and the URL, then the note. `--username-key`
+and `--uri-key` choose other field names than `login` and `uri`. A secret is
+named after the row's `name` column, or after the host of its URL when the name
+is empty. Google writes one row per account and website, so several accounts on
+one site share a name; those rows are named `<name>/<username>`, as for
+`example.com` above, and a name still taken after that gets `-2`, `-3` and so on
+in the order of the file. Rows for Android apps keep their `android://` URL as
+it is.
+
+The import reads the whole file and checks every row before it opens the
+store, so a refused import changes nothing. It is refused, naming the lines,
+when a required column is missing or appears twice, a row has an empty
+password, a row has a line break in its name, URL, username or password, or a
+row has neither a name nor a URL with a host. The store's pull hooks run before
+the import and its push hooks after it.
+
+A secret or one-time password of the same name in the store refuses the whole
+import:
+
+```console
+$ pasejo import google-csv passwords.csv
+Error: These secrets already exist: example.com/alice, example.com/bob, mail.example.org. Use --force to overwrite them or --skip-existing to keep them. Nothing was imported.
+$ pasejo import google-csv --skip-existing passwords.csv
+These secrets already exist and were kept: example.com/alice, example.com/bob, mail.example.org
+Secrets imported: 0
+```
+
+`--force` overwrites the existing secrets instead. Google's export holds
+passwords only: passkeys, payment methods and addresses stay in the Google
+account, and the file carries no one-time passwords.
+
+## Importing with the Android app
+
+### Starting the import
 
 On a phone with no store file that is not signed in to a server, the welcome
 screen offers "Move from Google Password Manager". It creates a new store file
@@ -18,7 +90,7 @@ with the phone as its only recipient and then opens the import. Once stores
 exist, the menu in the top bar of the stores screen holds "Import from Google
 Password Manager" and "Export for Google Password Manager".
 
-## Exporting from Google
+### Steps on Google's side
 
 The import screen lists the steps on Google's side:
 
@@ -42,7 +114,7 @@ username, `password` or `login_password` for the password, and `note`, `notes`,
 `comment` or `comments` for the note. The `name` column, which Google writes,
 names the secret.
 
-## Preview
+### Preview
 
 Before anything is written, the app shows what importing the file into the
 chosen store file would do:
@@ -65,7 +137,7 @@ The store files to import into are those this phone can write: a store file
 listing a recipient the phone cannot encrypt to is not offered. Without such a
 store file, the app asks you to create or add one first.
 
-## Imported secrets
+### Imported secrets
 
 A secret is named after the entry's name, or after the host of its address when
 the name is empty. Its first line holds the password, followed by these lines:
@@ -84,7 +156,7 @@ certificate's SHA-256 fingerprint, spelled `AB:CD:…`, which are the fields the
 app's [autofill](../clients/android.md#filling-logins) matches apps by. A hash
 that does not decode to a SHA-256 digest keeps the address as Google wrote it.
 
-## Saving the import
+### Saving the import
 
 The import is saved like any other edit in the app. When the store file changed
 elsewhere, the app merges three ways; when the same entries changed on both
@@ -96,7 +168,7 @@ After the save, the app names how many logins are in the store file, how many
 secrets of the same name stayed as they were, and how many entries were not
 imported.
 
-## Deleting the exported file
+### Deleting the exported file
 
 The app then asks whether to delete the exported file, which still holds every
 password unencrypted. "Delete the exported file" removes it through the app that
@@ -104,7 +176,7 @@ provides the file; when that app refuses, the reason is shown and the file stays
 "Keep the file" leaves it on the phone, and the next screen reminds you to delete
 it once you no longer need it.
 
-## Filling with pasejo
+### Filling with pasejo
 
 The last screen offers three settings, so that pasejo fills the imported logins
 instead of Google Password Manager:
@@ -124,31 +196,8 @@ instead of Google Password Manager:
 When the phone lacks one of these settings, the app says so, and the setting has
 to be changed in the system's settings.
 
-## Exporting for Google Password Manager
+## Going back to Google Password Manager
 
-"Export for Google Password Manager" writes one store file as a CSV file that
-Google Password Manager and other password managers import. Choose the store
-file, then the place to save the file, which is suggested as `<store>.csv`. The
-file holds every password unencrypted; save it where nobody else can read it,
-import it at passwords.google.com under Settings › Import passwords, and delete
-it afterwards.
-
-The file has the header `name,url,username,password,note` and one row per
-secret. The username is the first `username`, `user`, `login` or `email` field
-of the secret, the address the first `uri`, `url`, `link` or `site` field, and
-every other field and line goes into the note. After writing, the app names what
-the file does not carry:
-
-- Secrets without an address. They are in the file, and Google Password Manager
-  skips them when it imports it.
-- Secrets without a password, which have no row.
-- One-time passwords, which the format has no column for.
-
-Two policies stop the export:
-
-- The organization's [`export_allowed`](../organizations/policies.md#policy-keys)
-  policy, while the phone is signed in to an organization whose policy sets it
-  to `false`.
-- The managed configuration key `export_allowed` set to `false`, which a device
-  policy controller sets. The app then says that the phone's management forbids
-  exports.
+`pasejo export google-csv` and the Android app write a store in the CSV format
+Google Password Manager imports; see
+[Migrate to Google Password Manager](migrate-to-google-password-manager.md).

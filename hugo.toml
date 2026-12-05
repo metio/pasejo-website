@@ -288,14 +288,39 @@ url: https://example.com"""
     weight = 3
   [[menu.main]]
     parent = "migrations"
+    name = "From Bitwarden"
+    url = "/migrations/migrate-from-bitwarden/"
+    weight = 4
+  [[menu.main]]
+    parent = "migrations"
+    name = "From KeePassXC"
+    url = "/migrations/migrate-from-keepassxc/"
+    weight = 5
+  [[menu.main]]
+    parent = "migrations"
+    name = "From Firefox"
+    url = "/migrations/migrate-from-firefox/"
+    weight = 6
+  [[menu.main]]
+    parent = "migrations"
+    name = "From Apple Passwords"
+    url = "/migrations/migrate-from-apple-passwords/"
+    weight = 7
+  [[menu.main]]
+    parent = "migrations"
     name = "From Google Password Manager"
     url = "/migrations/migrate-from-google-password-manager/"
-    weight = 4
+    weight = 8
   [[menu.main]]
     parent = "migrations"
     name = "To Bitwarden"
     url = "/migrations/migrate-to-bitwarden/"
-    weight = 5
+    weight = 9
+  [[menu.main]]
+    parent = "migrations"
+    name = "To Google Password Manager"
+    url = "/migrations/migrate-to-google-password-manager/"
+    weight = 10
   [[menu.main]]
     identifier = "compliance"
     name = "Compliance"
