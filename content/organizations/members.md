@@ -6,7 +6,11 @@ weight: 1
 
 Every person in an organization holds exactly one role: `admin`, `approver`, `auditor` or `member`. The role decides which entries of the membership log they may sign and which requests the server answers for them. Clients and the server replay the log with the same rules, so a server that accepted an entry the rules forbid would produce a log every client refuses.
 
-An admin assigns roles with `pasejo org role EMAIL ROLE` and removes a person with `pasejo org role EMAIL none`; see [pasejo org](../commands/pasejo-cmd-org.md). Only the command line changes roles. The [browser console](../clients/console/everyday-use.md#pending-actions) runs the role changes the server lists as pending actions: adding a person who asked to join or was provisioned, and removing a person the identity provider deprovisioned.
+An admin assigns roles with `pasejo org role EMAIL ROLE` and removes a person with `pasejo org role EMAIL none`; see [pasejo org](../commands/pasejo-cmd-org.md). `pasejo org members` lists every member with their role and teams, one line each, admins first. Only the command line changes roles. The [browser console](../clients/console/everyday-use.md#pending-actions) runs the role changes the server lists as pending actions: adding a person who asked to join or was provisioned, and removing a person the identity provider deprovisioned.
+
+## Teams
+
+`pasejo org team create NAME`, `pasejo org team add TEAM EMAIL` and `pasejo org team remove TEAM EMAIL` manage teams, and a store grant to a team applies to all its members. `pasejo org team list` prints one line per team with its members, or says the organization has no teams. `pasejo org team delete NAME` deletes a team together with every store grant it holds; only admins delete teams.
 
 ## Roles
 
@@ -26,7 +30,7 @@ Access to secret values comes from store grants (`reader`, `writer` or `admin` o
 | Export every store with the recovery identity (`org recover`) | yes | no | no | no |
 | Create stores | yes | yes | yes | yes |
 
-Every member may create a store and becomes its first store admin. A store admin manages that store's grants, rotates its keys and deletes it; an organization admin manages the grants of a store only when no member holds an admin grant on it any more, which rescues a store whose last store admin left.
+Every member may create a store and becomes its first store admin. A store admin manages that store's grants, rotates its keys and deletes it with `pasejo store delete-remote`, which removes the store on the server for every device and asks for confirmation, or takes `--force` when no terminal is attached. Under `--two-admin true` the deletion waits for a second admin and the local registration stays until it is recorded. An organization admin manages the grants of a store only when no member holds an admin grant on it any more, which rescues a store whose last store admin left.
 
 An approver adds devices to the log. A member may approve a new device of their own from a device that is already active, which the log accepts because the author and the device's owner are the same person.
 
