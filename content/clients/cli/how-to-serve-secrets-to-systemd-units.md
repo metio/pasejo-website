@@ -80,7 +80,7 @@ store = "services"
 secret = "report/api-token"
 ```
 
-`unit` and `credential` are compared byte for byte, so the unit's type suffix belongs in `unit`. An entry needs all four fields and refuses unknown ones, so a misspelt field makes the configuration fail to load instead of widening what a service receives. pasejo does not yet refuse on the socket when its configuration fails to load: `serve` then exits without sending a refusal, and systemd starts the service with an empty credential. Run any pasejo command, such as `pasejo store list`, after editing the file to see that it still loads. When two entries name the same unit and credential, `serve` refuses that pair. The service receives the whole secret, every line of it, byte for byte; an empty secret is refused, because the service could not tell it from a missing one.
+`unit` and `credential` are compared byte for byte, so the unit's type suffix belongs in `unit`. An entry needs all four fields and refuses unknown ones, so a misspelt field makes the configuration fail to load instead of widening what a service receives. When the configuration fails to load, `serve` refuses the request and the service fails to start. Run any pasejo command, such as `pasejo store list`, after editing the file to see that it still loads. When two entries name the same unit and credential, `serve` refuses that pair. The service receives the whole secret, every line of it, byte for byte; an empty secret is refused, because the service could not tell it from a missing one.
 
 The allowlist is part of the configuration file, which every pasejo command running as the same user may rewrite.
 
