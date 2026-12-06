@@ -249,7 +249,7 @@ screen. It shows:
 
 - the phone's recipient, which lets computers add the phone to a store:
   `age1pq1…`, or the classic `age1…` on a phone set up before post-quantum keys
-  (see [Move to post-quantum keys](_index.md#move-to-post-quantum-keys)), with a
+  until they [move](_index.md#move-to-post-quantum-keys), with a
   short fingerprint to compare, the full key behind **Show full key**, and
   **Copy**, **Share** and **Show QR**;
 - the phone's name among a store's recipients, which is its model name;
