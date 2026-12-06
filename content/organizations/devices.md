@@ -32,6 +32,34 @@ With `pasejo org settings --device-approval automatic`, `org actions --run`, or 
 
 `pasejo org revoke DEVICE` removes a device. The server ends the device's sessions, `pasejo org actions` lists a rotation of the keys of every store the device held, and a revoked device never returns: enrolling again creates a new device. Only the command line revokes devices. The Android app's **Remove this device** deletes the device keys and the sign-in on the phone, and the device stays in the membership log until an admin revokes it.
 
+## Revoked device keys
+
+A signing key belongs to the first device that held it. The server refuses to enroll a signing key that any device of the organization holds or held, revoked devices included, and answers with a `409` conflict:
+
+```text
+this signing key belonged to a revoked device; create new device keys
+```
+
+The keys of a revoked device therefore never enroll again, under any device identifier, and the installation needs new device keys first. The Android app gets them through [Remove this device](../clients/android/_index.md#keys-of-a-revoked-phone), the CLI through `server logout --forget` and a new `server login`:
+
+```sh
+pasejo server logout https://pasejo.example.com --forget
+pasejo server login https://pasejo.example.com
+pasejo org join https://pasejo.example.com <organization identifier> --fingerprint "<organization fingerprint>"
+```
+
+`server login` on a server that is still registered signs in with the device identifier and signing key the installation already has. After `--forget` it creates a new device identifier and signing key, and `org join` enrolls a new device that an admin approves. Run `org join` for every organization of that server, since `--forget` removes their registrations as well, and compare the organization's fingerprint again.
+
+## Sign-out and forgotten servers
+
+| Command | Removes | Keeps |
+|---|---|---|
+| `pasejo server logout [URL]` | the session, on the server and in the data directory | the server registration, the device identifier and signing key, the registered organizations and their verified logs; the next `server login` signs in as the same device |
+| `pasejo server logout [URL] --forget` | the session, the server registration with its pinned checkpoint key and registered organizations, and the device's directory in the data directory: signing key, verified logs, audit positions and the caches of the server's stores | the device in each organization, which stays active until an admin runs `pasejo org revoke`; the store registrations of the server's stores |
+| `pasejo store remove NAME` | the store registration; with `--remove-data` also the store's cache directory | the server registration, the device and its session |
+
+None of them changes the organization's membership log. A device left behind by `--forget` keeps its access to the stores it holds keys for until it is revoked, so revoke it once its replacement is approved. The store registrations of a forgotten server open again once the installation has joined the organization again and its new device holds the store keys.
+
 ## Key protection levels
 
 The [policy](policies.md) `key_protection` sets the protection every person's device needs before it reads secret values:
