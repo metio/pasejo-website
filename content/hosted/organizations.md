@@ -12,6 +12,8 @@ On the hosted service, an organization is what a subscription pays for. Creating
 2. Without an organization or an invitation, the console offers to start a subscription and opens Paddle's checkout.
 3. When the checkout completes, the console creates the organization. You are its founder and first admin.
 
+While the service is in [early access](early-access.md), the console offers no checkout: an account creates an organization once the operator has granted its request for early access.
+
 The console creates the organization with the browser's own device key, so the browser is the organization's first device. A browser device receives [names only](../self-hosting/audit.md#names-only-devices) and never reads secret values, so the next step is to enroll the [command line](../clients/cli/_index.md) or the [Android app](../clients/android/_index.md) and approve it from the console. That device receives full keys and creates the first store.
 
 > [!WARNING]
