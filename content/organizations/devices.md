@@ -28,6 +28,22 @@ Every client shows its own fingerprint while it waits: the Android app on its [a
 
 The Android app does not approve devices, its own included.
 
+### Store keys of an approved device
+
+An approved device reads a store once a device that holds the store's keys has wrapped them for it. `pasejo org approve` does that right after it records the approval, for every store on which the approver holds a role, and prints each wrap as `org actions --run` does:
+
+```text
+done: give 1 devices the keys of store <store identifier>
+```
+
+It reads the approver's identities, which may ask for a passphrase or a touch, only when such a store exists. The keys of every other store reach the device when a device that holds them runs `pasejo org actions --run`, where each store lists a "give devices the keys" action. An admin sees those actions for every store, so after an approval that leaves any of them, because the admin holds no role on a store or a wrap failed, `org approve` warns:
+
+```text
+2 stores have not handed <device identifier> their keys yet; run 'pasejo org actions --run' on a device that holds them.
+```
+
+An approver who is not an admin sees only the actions of the stores on which they hold a role, so the warning leaves out stores they hold no role on. An approval that waits for a second admin hands over no keys, because the device becomes active only once the second admin co-signs; its keys then arrive through `org actions --run`. The [browser console](../clients/console/everyday-use.md#pending-actions) holds no store keys and never wraps them, and says so after an approval.
+
 With `pasejo org settings --device-approval automatic`, `org actions --run`, or **Run** on the browser console's Pending actions tab, adds devices without anyone comparing fingerprints; [Auto-join](members.md#auto-join) describes what that admits. The policy [`approval_compare`](policies.md#policy-keys) makes approvers compare the fingerprint under manual approval.
 
 `pasejo org revoke DEVICE` removes a device. The server ends the device's sessions, `pasejo org actions` lists a rotation of the keys of every store the device held, and a revoked device never returns: enrolling again creates a new device. Only the command line revokes devices. The Android app's **Remove this device** deletes the device keys and the sign-in on the phone, and the device stays in the membership log until an admin revokes it.

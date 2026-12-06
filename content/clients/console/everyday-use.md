@@ -35,6 +35,8 @@ The server computes the changes a membership or grant implies and lists each one
 - **Run** adding a member who signed in or was provisioned, removing a deprovisioned member, synchronizing a team, revoking an expired grant or a grant an access review revoked, and co-signing an audit checkpoint.
 - Rotating a store's keys and giving new devices a store's keys need the store's data keys. The console marks those actions "Needs the store's keys" and leaves them to `pasejo org actions --run` on a device with full keys.
 
+A device the console approves therefore gets no store keys from the browser. When a store still has to give the approved device its keys, the console answers the approval with "Approved. The device gets its store keys once a device holding them runs pasejo org actions --run, or when an admin with those keys approves it with pasejo org approve." See [Store keys of an approved device](../../organizations/devices.md#store-keys-of-an-approved-device).
+
 When the organization requires attested device keys through the [`attestation_required`](../../organizations/devices.md#hardware-attestation) policy, the console verifies the attestation in a device's record before it signs the approval, and refuses a device whose attestation is missing, does not verify, names other keys, keeps its keys outside secure hardware or reports an operating system the organization does not accept.
 
 When a change needs a second admin, running it creates a proposal. Proposals appear under "Changes awaiting a second admin", where another admin signs them with **Co-sign**.
