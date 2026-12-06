@@ -56,6 +56,23 @@ describes. Paper device files of the old format are refused as not a paper key
 file; create new ones with `pasejo org paper-device create` in the new
 organization.
 
+The browser host speaks protocol version 4, in which the extension names the
+page of a search or a fill by its origin instead of its hostname. A copy of the
+[browser extension](../clients/browser-extension/_index.md) built from
+pasejo-web-extension before commit
+[`adccbd3`](https://github.com/metio/pasejo-web-extension/commit/adccbd3)
+accepts only versions 2 and 3 and refuses the new host. Rebuild the extension
+from its current `main` and load it again before you upgrade the CLI; that build
+accepts hosts of protocol 2, 3 and 4, so it also accepts the hosts of earlier
+releases.
+
+A page served over `http` fills only from URL fields stored with an explicit
+`http://`. A secret for a router, an appliance or a development server on
+`http://localhost` whose URL field is stored for `https://` or without a scheme
+stops filling on that page; change the field to `url: http://…`, as
+[Sites served over http](../clients/browser-extension/everyday-use.md#sites-served-over-http)
+describes.
+
 ## 2026.12.4
 
 The browser host speaks protocol version 3, which adds the `policy_forbidden` error

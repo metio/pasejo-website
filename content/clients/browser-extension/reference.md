@@ -19,7 +19,11 @@ Time	Domain	Store	Secret	Caller	Kind
 ```
 
 Each entry names the time in UTC, the domain the credential was released for, the
-store, the secret's name, the extension that asked and the kind of release.
+store, the secret's name, the extension that asked and the kind of release. For a
+password, the domain is the host of the page; the log file also keeps the page's
+origin, such as `http://192.168.1.1`, in each entry's `origin` field, which
+`pasejo browser log` does not print, so a release to a page served over `http`
+can be told apart from one over `https`.
 Passwords, one-time codes and other field values are never logged, and neither
 are searches or refused fills. When the host cannot write the entry, it releases
 nothing and the popup says "pasejo could not record the release in its release

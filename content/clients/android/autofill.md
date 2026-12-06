@@ -67,9 +67,17 @@ that asks for nothing but a code gets the entry as well.
   through their name, as in the
   [browser extension](../browser-extension/everyday-use.md#filling-a-credential). A server's
   store matches through the URL and username fields its settings name.
+- A page the browser reports on `http`, or on any scheme other than `https`,
+  gets only entries whose URL field is stored for `http://`, as in the browser
+  extension's [Sites served over http](../browser-extension/everyday-use.md#sites-served-over-http):
+  a URL field stored for `https://` or without a scheme and a match through the
+  entry's name are refused there. When the browser reports a domain without a
+  scheme, the site is matched by its host alone, with no scheme check.
+  Apps are matched through their associations and are not affected.
 - The chosen credential is released only when its secret still matches the
   request.
-- A form whose fields come from frames of different domains gets no entry.
+- A form whose fields come from frames of different domains, or from one
+  domain on different schemes, gets no entry.
 
 ## Fill screen
 
@@ -183,7 +191,7 @@ A new secret holds the password on its first line and these fields after it:
 | Field | Value |
 |---|---|
 | `username` | The typed username; left out when the form had none. |
-| `url` | `https://<domain>` in a browser from the list of privileged browsers, `androidapp://<package>` in any other app. |
+| `url` | `https://<domain>` in a browser from the list of privileged browsers, or `http://<domain>` when the browser reports the page on a scheme other than `https`, so the page finds the login again; `androidapp://<package>` in any other app. |
 | `android-cert` | For an app, the SHA-256 fingerprint of each certificate it is signed with, one field per certificate: spelled `AB:CD:…` in a store file, and as uppercase hex without colons in a server's store. |
 
 These are the fields the [filling](#filling-logins) above reads, so a saved
