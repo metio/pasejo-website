@@ -101,6 +101,27 @@ it. The ["This phone" screen](everyday-use.md#this-phone-screen), reached from
 the top bar of the stores screen, shows the recipient with a short fingerprint, a
 QR code and the command above.
 
+The phone's recipient is post-quantum (`age1pq1…`). A phone set up before
+post-quantum keys shows its classic recipient (`age1…`) until its next unlock in
+the app [moves](#move-to-post-quantum-keys) its keys. age encrypts a file to
+post-quantum or to classic recipients, never to both, so the command above works
+only when the store's recipients are post-quantum as well. For a store with
+classic recipients, the CLI refuses:
+
+```console
+Error: Cannot encrypt store
+
+Caused by:
+    The post-quantum recipient 'age1pq1…' cannot be combined with the classic recipient 'age1…': whoever breaks the classic recipient's key could decrypt the store. Replace every recipient at once with 'pasejo recipient add --replace ...'.
+```
+
+Such a store opens on the phone once it moves to post-quantum recipients. Put
+the phone's recipient into the file of post-quantum recipients that replaces
+every recipient at once, as
+[Move a store to post-quantum recipients](../cli/how-to-move-to-post-quantum.md)
+describes, and name it afterwards with the command above, which renames a
+recipient the store lists already.
+
 In store files the app adds, edits, renames and removes secrets, generates
 passwords under the same rules and defaults as `pasejo secret generate`, adds and
 removes [recipients](everyday-use.md#recipients), and advances
@@ -126,20 +147,145 @@ describes both, including what the import leaves out.
 
 ## Keys and unlocking
 
-- The signing key is a [composite](../../organizations/composite-signatures.md)
-  of ML-DSA-87 and ECDSA P-384: pasejo's mobile core takes the P-384 half from
-  the phone's key store and the ML-DSA-87 half from a seed the app keeps sealed.
-- On phones whose key store supports Curve25519 (KeyMint 2), the age identity
-  (X25519) is generated and used inside the trusted execution environment. Other
-  phones seal it under a key-store key that needs a biometric or the screen lock
-  for every use.
-  The app refuses to enroll when the key store keeps any of these keys in
-  software, and keys are never backed up.
+- The signing key is an RFC 10073 `id-MLDSA87-ECDSA-P384-SHA512`
+  [composite](../../organizations/composite-signatures.md) of ML-DSA-87 and
+  ECDSA P-384. Signing needs no authentication.
+- The age identity is post-quantum, an X-Wing key (ML-KEM-768 plus X25519)
+  whose recipient starts with `age1pq1`. Phones set up before it existed
+  [move to it](#move-to-post-quantum-keys).
+- On phones whose key store supports Curve25519 (KeyMint 2), the P-384 key and
+  the X25519 key are generated and used inside the trusted execution
+  environment (the hardware tier). Other phones seal both keys under key-store
+  keys (the sealed tier). The app refuses keys that the key store keeps in
+  software, and keys are never backed up, so a new phone is a new device.
 - Store keys stay in memory for five minutes after an unlock, or less when
   managed configuration says so, and are dropped when the screen turns off.
 - Screens are excluded from screenshots and the recents list. Copied passwords
   are marked sensitive and cleared after 45 seconds, or sooner under
   [managed configuration](#policy-keys).
+
+### Device keys
+
+KeyMint holds no ML-DSA or ML-KEM keys, and StrongBox holds no P-384 or
+Curve25519 keys. The hardware tier therefore keeps its P-384 and X25519 keys in
+KeyMint's trusted execution environment, also on phones with StrongBox. Every
+key the app keeps sealed is encrypted with AES-256-GCM under a key of the
+phone's key store, which the app creates in StrongBox where StrongBox accepts
+it and in the trusted execution environment otherwise.
+
+| Key | Hardware tier | Sealed tier |
+|---|---|---|
+| P-384 half of the signing key | Generated and used inside KeyMint's trusted execution environment, never in StrongBox; KeyMint signs with SHA-384. | A scalar sealed under a key-store key that needs no authentication. |
+| ML-DSA-87 half of the signing key | A seed sealed under a key-store key of its own that needs no authentication. | The same. |
+| X25519 half of the age identity | Generated and used inside KeyMint; the app receives only the shared secret. It opens for 15 seconds after a biometric or the screen lock. | Part of the X-Wing seed below. |
+| ML-KEM-768 half of the age identity | Sealed under a key-store key that opens for the same 15 seconds. | The X-Wing seed, both halves, is sealed under a key-store key that needs a biometric or the screen lock for every use. |
+
+### Key creation
+
+The app creates the keys the first time it needs them: when you open or create a
+store file, set up a store in a git repository, or continue the
+[server set-up](everyday-use.md#server-set-up).
+The system's prompt "Unlock pasejo" asks once for a biometric or the screen lock,
+with the line "Protect this phone's new keys with your screen lock", because the
+age identity's seed is sealed under a key that needs an authentication to seal
+as well. While it creates them for a store file it opens or creates, the app
+shows "Creating this phone's keys…". A phone without a secure lock screen gets no
+keys at all.
+
+Every later unlock asks once: the hardware tier's prompt opens the
+X25519 key and the ML-KEM seed for 15 seconds, and the sealed tier's prompt
+opens the X-Wing seed for that one use.
+
+### Installations from before composite signatures
+
+Servers accept no signing key other than the composite one, and the app's
+earlier signing keys were Ed25519 keys. On its first start, an installation
+with such a key replaces it with a new composite signing key. The age identity,
+the store files, the git repositories and their deploy keys stay as they were.
+A server set-up is removed once, together with the server's checkpoint key the
+set-up remembered, and the dialog "Set up the server again" says so:
+
+> pasejo now signs with post-quantum composite keys (ML-DSA-87 with ECDSA
+> P-384), and servers accept no other signing key. This phone's signing key was
+> replaced, and its server set-up was removed, since the server cannot take the
+> old key. Set up the server again; an admin approves the new device and removes
+> the old one. Store files, git repositories and this phone's age key stay as
+> they were.
+
+The dialog shows over every screen until you dismiss it or set up a server
+again. The [server set-up](everyday-use.md#server-set-up) then enrolls a new
+device, which an admin approves; the old device stays in the organization until
+an admin revokes it.
+
+### Move to post-quantum keys
+
+Phones set up before the post-quantum age identity hold a classic X25519 age
+identity, whose secret the sealed tier seals under an RSA-3072 key that needs an
+authentication for every use. The next unlock in the app moves the identity to
+an X-Wing key in place. Its prompt says "Open the stores and move this phone to
+post-quantum keys, once". The hardware tier needs no further prompt: the app
+seals an ML-KEM seed within the unlock's 15 seconds, and the X25519 key in
+KeyMint becomes the X-Wing key's classic half. The sealed tier asks once more,
+with the line "Seal this phone's new post-quantum keys with your screen lock",
+seals the new X-Wing seed and the old X25519 secret together under an
+AES-256-GCM key that needs an authentication for every use, and then deletes
+the RSA-3072 key. When the move fails, for example because you cancel the
+second prompt, the keys stay classic, the stores open as before, and the next
+unlock tries again. Unlocks from the fill and save screens never move anything,
+so autofill asks for no extra authentication; they open the stores with both
+identities.
+
+The classic X25519 identity stays as the phone's previous identity while
+something is still encrypted to its recipient, and the same unlock moves the
+rest:
+
+- Every store file still encrypted to the classic recipient is written again to
+  the X-Wing recipient, which takes the phone's place among the store's
+  recipients under the same name. A store that lists other classic recipients
+  stays on the classic recipient, since age encrypts a file to one kind only,
+  and the stores screen names it: "These stores still use this phone's old
+  classic key, because they list other classic keys: …". It moves at a later
+  unlock once it lists no other classic recipient. A store with changes that
+  are not saved yet moves at a later unlock as well.
+- A server device that still has the classic recipient changes its key to the
+  X-Wing identity. Its stores open with the previous identity until an admin's
+  client wraps their keys to the new recipient, and the stores screen says
+  "Some of the server's stores still use this phone's old classic key until an
+  admin of the organization opens pasejo, which gives them new keys."
+
+Once an unlock opens every store file with the X-Wing identity and no server
+store keeps keys for the classic recipient, the app drops the classic identity:
+the hardware tier at once, and the sealed tier at the next unlock, which asks
+once more with the line "Drop this phone's old classic key, which nothing uses
+any more" to seal the X-Wing seed alone.
+
+### Setting the phone up again
+
+A server set-up after [Forget server](everyday-use.md#forget-server) always
+enrolls a post-quantum device:
+
+- Keys that are still classic move first. The hardware tier asks once. The
+  sealed tier asks once when the phone holds no store file, and drops the X25519
+  identity; with store files it asks twice, once to open the X25519 secret,
+  which stays for the store files, and once to seal the new key.
+- The app keeps the signing key while the phone's recipient is the one its last
+  device enrolled with or moved to. A device of yours that holds the phone's
+  signing key and recipient is then taken over, so no admin approves it again.
+  When the recipient changed since, as after a move while no server was set up,
+  the app creates a new signing key first. The set-up then enrolls a new device
+  that an admin approves, and the earlier device stays in the organization
+  until an admin revokes it.
+
+### Attestation
+
+The hardware tier attaches the Android Key Attestation chains of its two
+key-store keys when it enrolls: the P-384 half of the signing key and the X25519
+key. The ML-DSA-87 and ML-KEM-768 halves are sealed, so no attestation covers
+them, and the sealed tier carries no attestation at all. The server compares
+the attested X25519 key with the device's recipient, and an `age1pq1…`
+recipient names no X25519 key it compares. A phone's device has an `age1pq1…`
+recipient, so it does not meet
+[`attestation_required`](../../organizations/devices.md#hardware-attestation).
 
 ## Managed configuration
 

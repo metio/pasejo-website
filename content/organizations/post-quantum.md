@@ -13,6 +13,7 @@ The server keeps one wrapping of a store's keys per device and key epoch, encryp
 | Device | Post-quantum key | Classic key |
 |---|---|---|
 | CLI | an age recipient `age1pq1…`, or a tagged hardware recipient `age1tagpq1…` | an age X25519 recipient, an SSH key, an `age1yubikey1…` or `age1tag1…` recipient, or the recipient of another age plugin |
+| Android app | the X-Wing identity (ML-KEM-768 + X25519, `age1pq1…`) | the X25519 key of a phone set up before post-quantum keys, until its next unlock in the app [moves](../clients/android/_index.md#move-to-post-quantum-keys) them |
 | Kubernetes bridge | the hybrid age identity `pasejo-bridge keygen` writes | a device file holding an X25519 identity |
 | Browser console | an X-Wing key (ML-KEM-768 + X25519), which the console creates for every browser device | none |
 | Paper device | the hybrid age identity `org paper-device create` writes | none |
@@ -31,6 +32,8 @@ pasejo server keys --recipient age1pq1…
 Without `--recipient`, the command takes the recipient of the first global identity. The device signs the change in each organization's membership log itself, so no admin approves it again, and the device keeps its identifier. A hardware attestation recorded for the old recipient is dropped with it.
 
 Stores whose keys the device held then get new keys, wrapped to the new recipient, once a store admin runs `pasejo org actions --run`. Until then the device opens those stores with its old identity, so keep the old identity configured until the rotation has run.
+
+The Android app changes its device's key without a command: the unlock that [moves a phone to post-quantum keys](../clients/android/_index.md#move-to-post-quantum-keys) changes the key of its server device to the X-Wing identity, and the stores the device held get new keys the same way as after `server keys`.
 
 ## Requiring post-quantum wrappings
 

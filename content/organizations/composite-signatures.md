@@ -39,7 +39,7 @@ Public keys travel tagged with their algorithm, as `{"algorithm":"mldsa87-p384",
 |---|---|---|
 | CLI | in `signing.key`, a file of mode `0600` in the data directory | in the same file, as a seed |
 | Browser console | a non-extractable WebCrypto key in IndexedDB | a seed sealed by a non-extractable AES-GCM key, opened only while one signature is made |
-| Android app | a key in the phone's key store, which pasejo's mobile core reaches through the app | a seed the app keeps sealed and hands to the core |
+| Android app | hardware tier: a key in KeyMint's trusted execution environment, never in StrongBox, which pasejo's mobile core reaches through the app; sealed tier: a scalar sealed under a key of the phone's key store | a seed sealed under a key of the phone's key store, which the app hands to the core |
 | Kubernetes bridge | in the device file of `pasejo-bridge keygen`, mode `0600` | in the same file, as a seed |
 | Paper device | printed on the sheet | printed on the sheet, as a seed |
 | pasejo-server | derived from its [master key](../self-hosting/server.md#master-key) | derived from its master key |

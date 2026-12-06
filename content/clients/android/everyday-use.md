@@ -159,6 +159,12 @@ reachable from the phone, for example through a sync app or a cloud folder, and
 pick it with **Choose file**. A file that is not encrypted to the phone yet is
 refused with that reason.
 
+The CLI adds a post-quantum phone recipient (`age1pq1…`) only to a store whose
+recipients are post-quantum, and a classic one (`age1…`) only to a store whose
+recipients are classic, because age never encrypts a file to both kinds. A
+store with classic recipients first moves to post-quantum recipients, with the
+phone's among them; see [Store files](_index.md#store-files).
+
 ### New store files
 
 **New** asks for the "Name of the store", then **Choose where to save** opens
@@ -166,7 +172,9 @@ the system's document picker with `<name>.age` as the file name. The app creates
 an empty store whose only recipient is the phone, named after the phone model,
 saves it at the chosen place and opens it. Picking a file that is already in the
 list as another store is refused, because the empty store would replace its
-secrets. Add your other devices as [recipients](#recipients) afterwards.
+secrets. Add your other devices as [recipients](#recipients) afterwards. A
+phone with post-quantum keys creates a post-quantum store, which takes only
+post-quantum recipients.
 
 ### Secrets in store files
 
@@ -210,10 +218,14 @@ marked "This phone", and a recipient the phone cannot encrypt to is marked "This
 phone cannot encrypt to this recipient".
 
 In a store the phone can write, **Add recipient** takes a name and a public key:
-an age key (`age1…`), an SSH key (`ssh-ed25519`, `ssh-rsa`) or an
-age-plugin-yubikey recipient (`age1yubikey1…`). The app refuses keys it cannot
-encrypt to, such as the recipients of other age plugins, so adding a recipient
-never makes the store read-only. It also refuses a key that is listed already.
+a post-quantum age key (`age1pq1…`), a classic age key (`age1…`), an SSH key
+(`ssh-ed25519`, `ssh-rsa`), an age-plugin-yubikey recipient (`age1yubikey1…`)
+or a tagged hardware recipient (`age1tag1…`, `age1tagpq1…`). The app refuses
+keys it cannot encrypt to, such as the recipients of other age plugins, so
+adding a recipient never makes the store read-only. A post-quantum key next to
+classic ones counts among them, and so does a classic key next to post-quantum
+ones, since age encrypts a file to one kind only. It also refuses a key that is
+listed already.
 The trash button removes any recipient except the phone's own, since the phone
 has to read what it saves. Later saves are no longer encrypted to a removed
 recipient, while copies and earlier versions of the file, such as backups or git
@@ -235,7 +247,9 @@ The computer can read the store once its public key is among the recipients.
 "This phone" opens from the smartphone button in the top bar of the stores
 screen. It shows:
 
-- the phone's recipient, which lets computers add the phone to a store, with a
+- the phone's recipient, which lets computers add the phone to a store:
+  `age1pq1…`, or the classic `age1…` on a phone set up before post-quantum keys
+  until they [move](_index.md#move-to-post-quantum-keys), with a
   short fingerprint to compare, the full key behind **Show full key**, and
   **Copy**, **Share** and **Show QR**;
 - the phone's name among a store's recipients, which is its model name;
@@ -255,8 +269,10 @@ A store file that lists a recipient the phone cannot encrypt to opens read-only:
 "This phone cannot write this store: it lists the recipient *key*, which this
 phone cannot encrypt to." Such recipients are those of age plugins other than
 age-plugin-yubikey, SSH key types age does not encrypt to, and keys that do not
-parse. The phone reveals and copies secrets and shows time-based codes there,
-but offers no edits, no recipient changes and no HOTP codes, and the
+parse. A store that lists post-quantum and classic recipients side by side opens
+read-only as well, naming a recipient of the kind other than the phone's own.
+The phone reveals and copies secrets and shows time-based codes there, but
+offers no edits, no recipient changes and no HOTP codes, and the
 [save screen](autofill.md#saving-logins) leaves the store out. Remove the
 recipient on a computer to make the store writable on the phone again.
 
