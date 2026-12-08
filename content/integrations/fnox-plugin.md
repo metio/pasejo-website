@@ -49,3 +49,7 @@ pasejo runs with fnox's environment, so `PASEJO_CONFIG` and `PASEJO_DEFAULT_STOR
 fnox hands the plugin every reference of a provider at once, and the plugin passes them to a single `pasejo secret resolve`. The store is therefore decrypted once per `fnox exec`, which matters for hardware keys that ask for a touch per decryption.
 
 pasejo resolves all references or none. When one secret or field is missing, every secret of that provider fails, and the error names the reference as written in `fnox.toml`. fnox's own default for a failed secret is a warning, after which it runs the command without the variable. Set `if_missing = "error"` on each secret, or pass `--if-missing error`, so the command does not start with values missing.
+
+## Hardware keys and passphrases
+
+fnox captures the plugin's output, so `pasejo secret resolve` runs without a terminal on stderr and asks for YubiKey PINs, touch confirmations and identity passphrases through pinentry: the program named by `PINENTRY_PROGRAM`, else `pinentry` from `PATH`. [Use YubiKeys](../clients/cli/how-to-use-yubikeys.md#programs-that-run-pasejo) describes what happens without one.
