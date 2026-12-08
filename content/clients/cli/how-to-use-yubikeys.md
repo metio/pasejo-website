@@ -47,6 +47,12 @@ A pinentry dialog closes itself after 30 seconds. When no pinentry can be found,
 
 While one store waits for a touch or a PIN, the host keeps answering requests for other stores, and the store itself stays unlocked, so `pasejo` commands in a terminal are not held up. Messages the plugin prints go to the host's standard error, which browsers keep in their logs rather than in the popup. See [`pasejo browser`](../../commands/pasejo-cmd-browser.md) for setting up the host.
 
+## Programs that run pasejo
+
+Programs such as [fnox](../../integrations/fnox-plugin.md) start `pasejo secret resolve` or `pasejo exec` and capture its output, so no terminal shows a prompt. When stderr is not a terminal, both commands send every question an identity asks to pinentry: the PIN or the touch confirmation of a YubiKey, and the passphrase of an encrypted identity file. pasejo starts the program named by `PINENTRY_PROGRAM`, else `pinentry` from the `PATH`, and a dialog closes itself after 30 seconds. They never prompt on the terminal they may share with the program that started them. When stderr is a terminal, the questions appear there as for any other command; stdin plays no part in the choice, since `secret resolve` reads its references from it.
+
+Without a pinentry, the plugin's requests are refused and the plugin reports its own error, and encrypted identity files are left out. When every identity of the store is an encrypted file, the command fails with an error that says a pinentry is needed. Such programs often run with a reduced environment, so set `PINENTRY_PROGRAM` to a graphical pinentry such as `/usr/bin/pinentry-gnome3` in the environment of the program that starts pasejo.
+
 ## Desktop applications
 
 The Secret Service holds an unlocked store in memory until it locks, so a YubiKey identity there needs one touch per unlock, and one more after another program changes the store file, instead of one per password. An identity with the touch policy `never` and the PIN policy `never` lets the service unlock a store with nobody present, and every program of your user can then read that store whenever the key is plugged in. See [Use pasejo as the desktop's Secret Service](how-to-use-pasejo-as-secret-service.md#unattended-unlock-with-a-yubikey).
