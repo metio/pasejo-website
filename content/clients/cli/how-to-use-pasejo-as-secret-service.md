@@ -89,7 +89,9 @@ systemctl --user daemon-reload
 systemctl --user enable --now pasejo-secret-service.service
 ```
 
-Both files run `pasejo secret-service serve` with the binary that ran `install`, or the one `--binary` names. `--pinentry` writes `PINENTRY_PROGRAM` into the unit, and `PASEJO_CONFIG` is written into it when it is set while `install` runs. `--print` prints both files instead of writing them. The unit runs with the systemd user manager's environment instead of your shell's, so age plugins such as `age-plugin-yubikey` have to be on the `PATH` that `systemctl --user show-environment` prints.
+Both files run `pasejo secret-service serve` with the binary that ran `install`, or the one `--binary` names. `--pinentry` writes `PINENTRY_PROGRAM` into the unit, and `PASEJO_CONFIG` and `PASEJO_DATA_DIR` are written into it when they are set while `install` runs. `--print` prints both files instead of writing them. The unit runs with the systemd user manager's environment instead of your shell's, so age plugins such as `age-plugin-yubikey` have to be on the `PATH` that `systemctl --user show-environment` prints.
+
+The unit sandboxes the service with systemd: it gets a private `/tmp`, the file system is read-only to it (`ProtectSystem=strict`), and it may write only to the directories `ReadWritePaths=` names. `install` computes those from the configuration it reads: pasejo's data directory, the directory of each file store, or the Git work tree around it when the store sits in one, so that pull and push hooks can update the repository, and the cache directory of each remote store. Run `pasejo secret-service install` again, followed by `systemctl --user daemon-reload` and a restart of the service, after you register a store in a new directory or move the data directory; until then the service cannot write there and a write to that store fails. The service also marks its process as not dumpable, so other programs of your user cannot attach a debugger to it or read its memory through `/proc`, and it leaves no core dump.
 
 ## Replacing GNOME Keyring or KWallet
 
