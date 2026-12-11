@@ -275,9 +275,14 @@ pygmentsUseClasses = true
     weight = 21
   [[menu.main]]
     parent = "cli"
+    name = "Run commands with secrets"
+    url = "/clients/cli/how-to-run-commands-with-secrets/"
+    weight = 22
+  [[menu.main]]
+    parent = "cli"
     name = "Command reference"
     url = "/commands/"
-    weight = 22
+    weight = 23
   [[menu.main]]
     identifier = "integrations"
     name = "Integrations"
