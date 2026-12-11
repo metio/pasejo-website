@@ -295,14 +295,19 @@ pygmentsUseClasses = true
     weight = 1
   [[menu.main]]
     parent = "integrations"
+    name = "varlock plugin"
+    url = "/integrations/varlock-plugin/"
+    weight = 2
+  [[menu.main]]
+    parent = "integrations"
     name = "External Secrets bridge"
     url = "/integrations/external-secrets/"
-    weight = 2
+    weight = 3
   [[menu.main]]
     parent = "integrations"
     name = "secretspec provider"
     url = "/integrations/how-to-use-pasejo-with-secretspec/"
-    weight = 3
+    weight = 4
   [[menu.main]]
     identifier = "organizations"
     name = "Organizations"

@@ -1,7 +1,7 @@
 ---
 title: "External Secrets bridge"
 description: "Serve secrets of remote stores to Kubernetes through pasejo-bridge and External Secrets Operator."
-weight: 2
+weight: 3
 aliases:
   - /self-hosting/external-secrets/
 ---

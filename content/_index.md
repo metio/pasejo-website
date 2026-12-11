@@ -42,4 +42,5 @@ ever seeing a secret.
 - The Android app: [github.com/metio/pasejo-android](https://github.com/metio/pasejo-android)
 - The browser extension: [github.com/metio/pasejo-web-extension](https://github.com/metio/pasejo-web-extension)
 - The fnox plugin: [github.com/metio/fnox-plugin-pasejo](https://github.com/metio/fnox-plugin-pasejo)
+- The varlock plugin: [github.com/metio/varlock-plugin-pasejo](https://github.com/metio/varlock-plugin-pasejo)
 - This site: [github.com/metio/pasejo-website](https://github.com/metio/pasejo-website)

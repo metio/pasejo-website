@@ -1,7 +1,7 @@
 ---
 title: "Use pasejo with secretspec"
 description: "Resolve the secrets a secretspec.toml declares from pasejo stores through pasejo provider."
-weight: 3
+weight: 4
 ---
 
 [secretspec](https://secretspec.dev) declares the secrets an application needs in a `secretspec.toml` and resolves them from a provider when the application runs. `pasejo provider` is such a provider: once registered, every provider URI starting with `pasejo://` makes secretspec read from your pasejo stores, through the same store lock, pull hooks and identities as `pasejo secret show`. The provider only reads. It speaks secretspec's [Secret Provider Protocol](https://secretspec.dev/reference/provider-protocol) version 1, so it needs secretspec 0.21 or later; the examples below ran with secretspec 0.21.1. The command reference, with every flag, is [`pasejo provider`](../commands/pasejo-cmd-provider.md).
