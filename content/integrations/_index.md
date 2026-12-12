@@ -1,6 +1,6 @@
 ---
 title: "Integrations"
-description: "pasejo with other tools: environment variables through fnox and varlock, secrets in Kubernetes through External Secrets Operator, the secrets a secretspec.toml declares through secretspec, and secrets in OpenTofu and Terraform configurations through the pasejo provider."
+description: "pasejo with other tools: environment variables through fnox and varlock, secrets in Kubernetes through External Secrets Operator, the secrets a secretspec.toml declares through secretspec, secrets in OpenTofu and Terraform configurations through the pasejo provider, and secrets for the commands breto run starts."
 weight: 40
 ---
 
@@ -17,3 +17,5 @@ pasejo server.
   secrets a `secretspec.toml` declares from pasejo stores.
 - [OpenTofu provider](opentofu-provider.md): read secrets into OpenTofu and
   Terraform configurations, kept out of the state by an ephemeral resource.
+- [breto](breto.md): give the commands `breto run` starts secrets from pasejo
+  stores, per project, command or profile.

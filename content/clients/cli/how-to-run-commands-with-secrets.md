@@ -36,3 +36,5 @@ While redacting, pasejo runs the program as a child and exits with its exit code
 ## Related commands
 
 The [exec command reference](../../commands/pasejo-cmd-exec.md) lists every option. [`pasejo secret resolve`](../../commands/pasejo-cmd-secret.md) offers the same lookup to other programs: it reads references as JSON on stdin and prints the values as JSON, which is how the [fnox plugin](../../integrations/fnox-plugin.md) and the [varlock plugin](../../integrations/varlock-plugin.md) read secrets.
+
+[breto](../../integrations/breto.md) runs `pasejo secret show` for each variable of a project that names a secret, and only for the commands `breto run` starts.
