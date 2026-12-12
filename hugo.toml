@@ -22,7 +22,7 @@ pygmentsUseClasses = true
   shortName = "pasejo"
   # The key tip of the pasejo mark, the one node in the project's accent.
   projectAccent = "lilac"
-  mainSections = ["get-started", "clients", "integrations", "commands", "self-hosting", "migrations", "compliance"]
+  mainSections = ["get-started", "clients", "integrations", "commands", "hosted", "self-hosting", "migrations", "compliance"]
   author = "metio.wtf"
   # The header's GitHub link and the "Edit this page" and "History" links of
   # every page share this repository, which holds the site's sources. The
@@ -348,6 +348,36 @@ pygmentsUseClasses = true
     name = "Post-quantum keys"
     url = "/organizations/post-quantum/"
     weight = 7
+  [[menu.main]]
+    identifier = "hosted"
+    name = "Hosted service"
+    url = "/hosted/"
+    weight = 75
+  [[menu.main]]
+    parent = "hosted"
+    name = "Account and sign-in"
+    url = "/hosted/account/"
+    weight = 1
+  [[menu.main]]
+    parent = "hosted"
+    name = "Organizations and plans"
+    url = "/hosted/organizations/"
+    weight = 2
+  [[menu.main]]
+    parent = "hosted"
+    name = "Data export"
+    url = "/hosted/export/"
+    weight = 3
+  [[menu.main]]
+    parent = "hosted"
+    name = "Security"
+    url = "/hosted/security/"
+    weight = 4
+  [[menu.main]]
+    parent = "hosted"
+    name = "Audit webhooks"
+    url = "/hosted/audit/"
+    weight = 5
   [[menu.main]]
     identifier = "self-hosting"
     name = "Self-hosting"
