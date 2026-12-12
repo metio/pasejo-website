@@ -309,6 +309,11 @@ pygmentsUseClasses = true
     url = "/integrations/how-to-use-pasejo-with-secretspec/"
     weight = 4
   [[menu.main]]
+    parent = "integrations"
+    name = "OpenTofu provider"
+    url = "/integrations/opentofu-provider/"
+    weight = 5
+  [[menu.main]]
     identifier = "organizations"
     name = "Organizations"
     url = "/organizations/"
