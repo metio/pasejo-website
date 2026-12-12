@@ -240,24 +240,48 @@ something is still encrypted to its recipient, and the same unlock moves the
 rest:
 
 - Every store file still encrypted to the classic recipient is written again to
-  the X-Wing recipient, which takes the phone's place among the store's
-  recipients under the same name. A store that lists other classic recipients
-  stays on the classic recipient, since age encrypts a file to one kind only,
-  and the stores screen names it: "These stores still use this phone's old
-  classic key, because they list other classic keys: …". It moves at a later
-  unlock once it lists no other classic recipient. A store with changes that
-  are not saved yet moves at a later unlock as well.
-- A server device that still has the classic recipient changes its key to the
-  X-Wing identity. Its stores open with the previous identity until an admin's
-  client wraps their keys to the new recipient, and the stores screen says
-  "Some of the server's stores still use this phone's old classic key until an
-  admin of the organization opens pasejo, which gives them new keys."
+  the X-Wing recipient in one save, since age cannot encrypt a file to both
+  kinds. The X-Wing recipient takes the phone's place among the store's
+  recipients under the same name; a store that lists it already keeps that
+  entry and loses the classic one. When another device changed the file
+  meanwhile, the save merges its changes, read with the classic identity, as
+  any save does. A store in a git repository is written locally and pushed
+  like any other change. A store with changes that are not saved yet, and a
+  store whose save fails, stay on the classic recipient and move at a later
+  unlock.
+- A store that lists other people's classic recipients stays on the classic
+  recipient, since a post-quantum recipient cannot share a file with them. The
+  stores screen names each such store with those recipients, as in "These
+  stores still use this phone's old classic key, because they list other
+  classic keys: Team (laptop, Alex). They move once those people have
+  post-quantum keys." The store moves once it lists no other classic
+  recipient: the next unlock writes it to the X-Wing recipient when the other
+  classic recipients were removed, and nothing is left to do when those people
+  [moved it to post-quantum recipients](../cli/how-to-move-to-post-quantum.md)
+  themselves with the phone's X-Wing recipient among them.
+- A server device that still has the classic recipient changes its keys to the
+  X-Wing identity. The change needs the server; when it cannot be reached, the
+  next unlock tries again. Until an admin's client wraps the stores' keys to
+  the new recipient, the app opens the server's stores with both identities,
+  and the stores screen says "Some of the server's stores still use this
+  phone's old classic key until an admin of the organization opens pasejo,
+  which gives them new keys."
 
-Once an unlock opens every store file with the X-Wing identity and no server
-store keeps keys for the classic recipient, the app drops the classic identity:
-the hardware tier at once, and the sealed tier at the next unlock, which asks
-once more with the line "Drop this phone's old classic key, which nothing uses
-any more" to seal the X-Wing seed alone.
+Store files the phone creates are always encrypted to its current recipient,
+which is `age1pq1…` once the keys moved, and the
+["This phone" screen](everyday-use.md#this-phone-screen) shows that recipient
+from then on.
+
+The classic identity goes once nothing needs it: every listed store file opens,
+none is still encrypted to the classic recipient, the unlock is a later one than
+the unlock that wrote any of them, so the X-Wing identity proved it opens them,
+and no store of the server device keeps keys for the classic recipient alone. A
+store file that fails to open keeps the classic identity in place. The hardware
+tier then drops the classic identity at once, without a prompt. The sealed tier
+drops it at the next unlock in the app, which asks once more with the line "Drop
+this phone's old classic key, which nothing uses any more" and seals the X-Wing
+seed alone. Autofill never moves keys, store files or server devices and never
+drops the classic identity.
 
 ### Setting the phone up again
 
