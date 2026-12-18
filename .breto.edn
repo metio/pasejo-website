@@ -6,5 +6,7 @@
                         :description "Write the command pages of the pinned pasejo release into content/commands"}
             "website" {:run ["bash" "-euo" "pipefail" "scripts/website.sh"]
                        :description "Build the site into public"}
+            "claims" {:run ["bash" "-euo" "pipefail" "scripts/page-claims.sh"]
+                      :description "Check that pages keep the statements their security depends on"}
             "serve" {:run ["bash" "-euo" "pipefail" "scripts/serve.sh"]
                      :description "Serve the site with live reload"}}}
