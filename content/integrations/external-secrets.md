@@ -43,6 +43,8 @@ pasejo-bridge credential --tenant team-a
 
 The command prints a bearer token and a `[[credentials]]` block. The token goes into the tenant's namespace; the block goes into the bridge's configuration, which keeps only the token's SHA-256.
 
+The tenant is what the audit trail records for each read: a credential is an audit label, not an access boundary. The bridge serves every store its device is granted to every credential it holds, and the store is whatever the request's URL names, so any tenant reads any of those stores by writing a SecretStore that names another one. Grant a bridge only stores that every one of its tenants may read. Teams that must not read each other's secrets need one bridge per team, each with its own device keys and machine identity and granted only that team's stores.
+
 ## Configuration
 
 ```toml
@@ -81,6 +83,37 @@ pasejo store grant machine:cluster-1 reader --store prod
 
 `/readyz` answers 200 once the device is active and 503 before; `/healthz` answers 200 while the process runs.
 
+## Network access
+
+The bridge listens on plain HTTP and has no TLS option, so the bearer token and every decrypted value cross the cluster network unencrypted. Keep port 8080 reachable only from the ESO controller, for example with a NetworkPolicy in the bridge's namespace. Adjust the labels to those of your bridge pods and of the namespace ESO runs in:
+
+```yaml
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: pasejo-bridge
+  namespace: pasejo
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: pasejo-bridge
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: external-secrets
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: external-secrets
+      ports:
+        - protocol: TCP
+          port: 8080
+```
+
+The policy takes effect only where the cluster's network plugin enforces NetworkPolicies. Without one, run the bridge only on a network that nobody untrusted can observe.
+
 ## Device files in another format
 
 The bridge reads a device file's signing key only in the form `keygen` writes, `v1:mldsa87-p384:…`, and refuses to start with any other:
@@ -93,7 +126,7 @@ Create new keys with `pasejo-bridge keygen`, replace the Secret, revoke the old 
 
 ## SecretStore
 
-Each namespace gets its own SecretStore and credential, which gives every read the namespace's tenant label:
+Each namespace gets its own SecretStore and credential, which gives every read the namespace's tenant label. The label does not keep the namespace to the store its SecretStore names; see [Device keys and credentials](#device-keys-and-credentials).
 
 ```yaml
 apiVersion: v1
@@ -159,4 +192,4 @@ The bridge answers 404 only for a name it looked up in an index it fetched and v
 
 ## Limits
 
-The bridge holds a plaintext value only while it answers one request. Once ESO has written the value to a Kubernetes Secret, Kubernetes' own controls protect it. The audit trail names the tenant label of the credential, not the ExternalSecret, because ESO does not tell the webhook which ExternalSecret asked.
+The bridge holds a plaintext value only while it answers one request. Once ESO has written the value to a Kubernetes Secret, Kubernetes' own controls protect it. The audit trail names the tenant label of the credential, not the ExternalSecret, because ESO does not tell the webhook which ExternalSecret asked. A tenant label records who read; it refuses nothing, and every credential reads every store granted to the bridge.

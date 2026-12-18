@@ -51,6 +51,8 @@ jobs:
       - uses: metio/ci/breto@ea51f93c544bfae83c8aaa180ea6c5ff2e8da2b3 # 2026.11.29225659
         with:
           registries: github:metio/toolchains
+      - name: Check required statements on pages
+        run: breto run claims
       - name: Build the site
         run: breto run website
       - name: Lint rendered HTML (htmltest)
