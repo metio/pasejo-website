@@ -23,7 +23,7 @@ This will add a TOTP with the secret code `TOTP_SECRET_CODE` and the name `some-
 You can also add a TOTP from a URL like this:
 
 ```shell
-pasejo otp add --url otpauth://totp/Example:alice@example.com?secret=JEQDYMZAN5YGK3RAONXXK4TDMU&issuer=Example some-name
+pasejo otp add --url 'otpauth://totp/Example:alice@example.com?secret=JEQDYMZAN5YGK3RAONXXK4TDMU&issuer=Example' some-name
 ```
 
 ## Add a TOTP from a QR code
@@ -49,7 +49,7 @@ This will add a HOTP with the secret code `HOTP_SECRET`, a counter value of `1`,
 You can also add a HOTP from a URL like this:
 
 ```shell
-pasejo otp add --url otpauth://hotp/Example:alice@example.com?secret=JEQDYMZAN5YGK3RAONXXK4TDMU&counter=1&issuer=Example some-name
+pasejo otp add --url 'otpauth://hotp/Example:alice@example.com?secret=JEQDYMZAN5YGK3RAONXXK4TDMU&counter=1&issuer=Example' some-name
 ```
 
 ## Add a HOTP from a QR code

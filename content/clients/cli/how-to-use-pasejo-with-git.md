@@ -20,10 +20,10 @@ This command initializes a new Git repository at the specified path. Make sure t
 
 ```shell
 pasejo store add --path /path/to/your/repo/pasejo.store --name my-git-store
-pasejo hook set --pull 'git pull' --push 'git add %p' --push 'git commit --message "automated pasejo commit"' --push 'git push'
+pasejo hook set --store my-git-store --pull 'git pull' --push 'git add %p' --push 'git commit --message "automated pasejo commit"' --push 'git push'
 ```
 
-This command will register a new store named `my-git-store` at the specified path. Make sure that the path points inside a valid Git repository. The filename `pasejo.store` can be any name you choose, and it's safe to pick any path within your Git repository.
+The first command registers a new store named `my-git-store` at the specified path, and the second attaches the Git hooks to it. The hooks are set with `--store my-git-store` because pasejo otherwise picks the default store, or the first registered one, which is a different store if you already have one. Make sure that the path points inside a valid Git repository. The filename `pasejo.store` can be any name you choose, and it's safe to pick any path within your Git repository.
 
 pasejo serializes operations on a store through a lock file next to it, named after the store file with `.lock` appended (`pasejo.store.lock` here). The file carries no data and must not be committed, so exclude it from the repository:
 
@@ -36,8 +36,8 @@ echo 'pasejo.store.lock' >> /path/to/your/repo/.gitignore
 Once initialized, you can use the `pasejo` commands to manage your secrets as usual. For example, you can add secrets, show them, and so on:
 
 ```shell
-pasejo secret add some-secret
-pasejo secret show some-secret
+pasejo secret add --store my-git-store some-secret
+pasejo secret show --store my-git-store some-secret
 ```
 
 When you make changes to your secrets, `pasejo` will automatically track these changes in the Git repository and push changes to the remote repository if configured. Likewise, it will pull changes from the remote repository before running any command that would interact with a store, like `pasejo secret show ...`.

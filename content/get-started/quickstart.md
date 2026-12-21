@@ -92,7 +92,7 @@ later for a post-quantum key.
 
    ```shell
    # create folders for your identities and stores
-   mkdir --parents ~/.local/share/pasejo/identities ~/.local/share/pasejo/stores
+   mkdir -p ~/.local/share/pasejo/identities ~/.local/share/pasejo/stores
 
    # create a post-quantum age identity and write its public key next to it
    age-keygen -pq --output ~/.local/share/pasejo/identities/my-identity.age
