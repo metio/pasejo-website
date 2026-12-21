@@ -53,6 +53,8 @@ jobs:
           registries: github:metio/toolchains
       - name: Check required statements on pages
         run: breto run claims
+      - name: Check shell commands on pages
+        run: breto run page-commands
       - name: Build the site
         run: breto run website
       - name: Lint rendered HTML (htmltest)

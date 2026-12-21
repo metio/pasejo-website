@@ -8,5 +8,7 @@
                        :description "Build the site into public"}
             "claims" {:run ["bash" "-euo" "pipefail" "scripts/page-claims.sh"]
                       :description "Check that pages keep the statements their security depends on"}
+            "page-commands" {:run ["bash" "-euo" "pipefail" "scripts/page-commands.sh"]
+                             :description "Check that shell commands on pages run as written"}
             "serve" {:run ["bash" "-euo" "pipefail" "scripts/serve.sh"]
                      :description "Serve the site with live reload"}}}
