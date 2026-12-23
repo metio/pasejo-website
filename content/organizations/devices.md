@@ -10,7 +10,7 @@ Every device in an organization holds two keys: a signing key that authenticates
 
 | Client | Signing key | Agreement key |
 |---|---|---|
-| CLI | composite ML-DSA-87 and ECDSA P-384, in a file of mode `0600` in the data directory | the age recipient given to `server login --recipient`, or derived from the first global identity: post-quantum (`age1pq1…`, `age1tagpq1…`), X25519, SSH or an age plugin such as age-plugin-yubikey; [`server keys`](post-quantum.md#changing-a-devices-key) changes it |
+| CLI | composite ML-DSA-87 and ECDSA P-384, in a file of mode `0600` in the data directory | the age recipient given to `server login --recipient`, or derived from the first global identity: post-quantum (`age1pq1…`, `age1tagpq1…`), X25519, SSH or an age plugin such as age-plugin-yubikey, where a classic one (X25519, SSH, `age1yubikey1…` or another age plugin's recipient) is accepted only with [`--allow-classic`](post-quantum.md); [`server keys`](post-quantum.md#changing-a-devices-key) changes it |
 | Android app, hardware tier | composite ML-DSA-87 and ECDSA P-384: the P-384 half in KeyMint's trusted execution environment, the ML-DSA-87 half a seed sealed under a key of the phone's key store | X-Wing (ML-KEM-768 + X25519), recipient `age1pq1…`: the X25519 half generated in the trusted execution environment, where the app receives only the shared secret, and the ML-KEM-768 half sealed under a key that opens for 15 seconds after an authentication |
 | Android app, sealed tier | composite ML-DSA-87 and ECDSA P-384: both halves sealed under keys of the phone's key store | X-Wing, recipient `age1pq1…`, sealed under a key of the phone's secure hardware that needs an authentication for every use |
 | Browser console | composite ML-DSA-87 and ECDSA P-384: P-384 as a non-extractable WebCrypto key, ML-DSA-87 as a seed sealed by one | an X-Wing key (ML-KEM-768 + X25519) for HPKE, which only ever receives names-only wrappings |
@@ -152,8 +152,10 @@ Record the attestation with [ykman](https://developers.yubico.com/yubikey-manage
 ykman piv keys attest 82 slot.pem
 ykman piv certificates export f9 f9.pem
 cat slot.pem f9.pem > attestation.pem
-pasejo server login https://pasejo.example.com --recipient age1yubikey1... --attestation attestation.pem
+pasejo server login https://pasejo.example.com --recipient age1yubikey1... --attestation attestation.pem --allow-classic
 ```
+
+An `age1yubikey1…` recipient is classic, so `server login` accepts it only with `--allow-classic`.
 
 pasejo checks the chain against Yubico's PIV anchors and refuses a file that attests another key than the recipient. The attestation is kept with the server registration and goes with every later `org create` and `org join`. A pasejo built with the `yubikey` feature records the same chain directly with `--attestation-from-yubikey`, which needs `pcscd` running; the release archives are built without that feature. See [YubiKeys](../clients/cli/how-to-use-yubikeys.md) for creating the identity.
 

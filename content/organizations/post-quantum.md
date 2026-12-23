@@ -18,7 +18,7 @@ The server keeps one wrapping of a store's keys per device and key epoch, encryp
 | Browser console | an X-Wing key (ML-KEM-768 + X25519), which the console creates for every browser device | none |
 | Paper device | the hybrid age identity `org paper-device create` writes | none |
 
-`pasejo server login` takes the device's recipient from `--recipient`, or else from the first global identity it can derive one from, a post-quantum identity included. [Move a store to post-quantum recipients](../clients/cli/how-to-move-to-post-quantum.md) shows how to create a post-quantum age identity.
+`pasejo server login` takes the device's recipient from `--recipient`, or else from the first global identity it can derive one from, a post-quantum identity included. It and `pasejo server keys` take a classic recipient only with `--allow-classic`, and an organization requiring post-quantum wrappings refuses such a device. [Move a store to post-quantum recipients](../clients/cli/how-to-move-to-post-quantum.md) shows how to create a post-quantum age identity.
 
 ## Changing a device's key
 
