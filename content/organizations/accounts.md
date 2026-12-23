@@ -34,13 +34,16 @@ The same screen offers **Add a passkey** for a second passkey, such as a securit
 
 ## Account page
 
-`<public_url>/auth/account` shows your account after you sign in with a passkey. It lists your passkeys, each with the date it was added and when it was last used, and the number of unused recovery codes.
+`<public_url>/auth/account` shows your account after you sign in with a passkey. It lists your passkeys, each with the date it was added, when it was last used and its kind, and the number of unused recovery codes. The passkey you signed in with is marked "signed in with this one".
+
+A passkey whose key is ML-DSA-87 or ML-DSA-65 is marked "post-quantum", and every other passkey, such as an ES256 or EdDSA one, "classic, not post-quantum". The mark changes nothing about signing in: the server still accepts classic passkeys. Your authenticator picks the key type when it creates a passkey. The server lists ML-DSA-87 and ML-DSA-65 first, so an authenticator that supports them creates a post-quantum passkey and any other creates a classic one. To move to post-quantum passkeys, add one with **Add a passkey** and sign in with it before you remove a classic passkey, since an authenticator without ML-DSA creates only classic ones.
 
 - **Add a passkey** registers another passkey for the account. A passkey the account already holds is refused with "This passkey is registered already."
+- **Remove** deletes a passkey from the account at once, without asking. The page offers it on every passkey except the one you signed in with, and only while the account holds two or more, so the account always keeps a passkey. To remove the one you signed in with, sign in again with another. After a sign-in with a recovery code, nothing is removed until you registered the new passkey the page asks for; that passkey then counts as the one you signed in with, and the lost ones can be removed. Removing deletes only the server's record: the passkey stays in your password manager, phone or security key, where you delete it yourself, and it no longer signs you in to this server.
 - **Replace the recovery codes** creates ten new codes, shows them once and makes the earlier codes unusable.
 
 The page keeps its sign-in for five minutes. After that, sign in on it again.
 
 ## Account events
 
-The server records every account creation, passkey sign-in, recovery-code sign-in, added passkey and replacement of the recovery codes in a hash chain of the account's own events, and also as `auth.passkey` events in its [audit trail](../self-hosting/audit.md), including refused passkey sign-ins and refused recovery codes.
+The server records every account creation, passkey sign-in, recovery-code sign-in, added passkey, removed passkey and replacement of the recovery codes in a hash chain of the account's own events, and also as `auth.passkey` events in its [audit trail](../self-hosting/audit.md), including refused passkey sign-ins and refused recovery codes. A refused removal is recorded in neither.

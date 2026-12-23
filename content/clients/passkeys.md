@@ -16,10 +16,10 @@ ones.
 
 A stored passkey is a WebAuthn credential: the relying party identifier (the
 website's domain, such as `example.com`), a credential identifier, the user
-handle and user name the website sent, the key's algorithm, ES256 or EdDSA, the
-private key and the time it was created. It sits in the store under a name,
-usually the name of the login it belongs to, and is encrypted with the rest of
-the store.
+handle and user name the website sent, the key's algorithm (ML-DSA-87,
+ML-DSA-65, ES256 or EdDSA), the private key and the time it was created. It
+sits in the store under a name, usually the name of the login it belongs to,
+and is encrypted with the rest of the store.
 
 pasejo's passkeys are synced passkeys. Every registration and every sign-in
 marks the credential as backup eligible and backed up, the signature counter
@@ -37,9 +37,11 @@ needs a pasejo that knows them.
 
 - **Registration on a website.** With passkeys turned on in the browser
   extension, a website's registration opens a pasejo window in which you pick
-  the store and the name. The host creates an ES256 passkey and writes it to the
-  store before the website receives the registration, so the website never
-  holds a passkey the store lacks.
+  the store and the name. The host creates a passkey of the first algorithm in
+  the website's list among ML-DSA-87, ML-DSA-65 and ES256, so a website that
+  lists ML-DSA first gets a post-quantum passkey, and writes it to the store
+  before the website receives the registration, so the website never holds a
+  passkey the store lacks.
 - **Import from Bitwarden.** `pasejo import bitwarden` keeps a login's passkey
   under the login's name when it is a single ES256 passkey; see
   [Migrate from Bitwarden](../migrations/migrate-from-bitwarden.md#passkeys).
@@ -61,8 +63,9 @@ Warning: the export holds the private keys of 1 passkeys. Anybody holding it can
 Wrote the export to 'bitwarden.json'
 ```
 
-Bitwarden takes only ES256 passkeys, so an EdDSA passkey stays out of the
-export with a warning. The Google CSV export has no passkeys at all.
+Bitwarden stores only ES256 passkeys, so `--passkeys` leaves every other
+passkey, ML-DSA and EdDSA alike, out of the export and names it in a warning. The Google CSV export has no
+passkeys at all.
 
 ## Passkey list and removal
 
@@ -196,8 +199,10 @@ a new passkey replaces it at its relying party".
 
 ## Limits
 
-- pasejo creates ES256 passkeys only. A registration that does not offer ES256
-  goes to the browser's own authenticator.
+- pasejo creates ML-DSA-87, ML-DSA-65 and ES256 passkeys. The browser extension
+  takes a registration only when the website's list includes ES256, even when it
+  lists ML-DSA as well, and leaves any other registration to the browser's own
+  authenticator.
 - The host cannot verify the person at the computer, so a sign-in never reports
   user verification. Websites that require it get the browser's own
   authenticator instead.

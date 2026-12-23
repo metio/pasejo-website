@@ -24,4 +24,10 @@ require "${page}" "one bridge per team" \
 require "${page}" "kind: NetworkPolicy" \
   "the bridge listens on plaintext HTTP and has to be reachable only by ESO"
 
+page=content/organizations/accounts.md
+require "${page}" "the server still accepts classic passkeys" \
+  "the classic mark is informational; advising removal of classic passkeys can lock a person out"
+require "${page}" "the passkey stays in your password manager, phone or security key" \
+  "removing a passkey on the account page deletes only the server's record"
+
 exit "${status}"
