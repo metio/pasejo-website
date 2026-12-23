@@ -140,7 +140,9 @@ A lock drops changes to store files that were not written, including a change
 that collided with another device's (see
 [Secrets in store files](#secrets-in-store-files)). After a lock, the app shows
 "Locked" again, with the device's approval state when the phone has a server,
-and **Unlock** opens all stores with one authentication.
+and **Unlock** opens all stores with one authentication. On the sealed tier it
+asks once more once the phone has a
+[store-file key](_index.md#store-file-key) of its own.
 
 ## Store files
 
@@ -247,11 +249,19 @@ The computer can read the store once its public key is among the recipients.
 "This phone" opens from the smartphone button in the top bar of the stores
 screen. It shows:
 
-- the phone's recipient, which lets computers add the phone to a store:
-  `age1pq1…`, or the classic `age1…` on a phone set up before post-quantum keys
-  until they [move](_index.md#move-to-post-quantum-keys), with a
-  short fingerprint to compare, the full key behind **Show full key**, and
+- the recipient of the phone's [store-file key](_index.md#store-file-key),
+  which lets computers add the phone to a store and changes at each replacement
+  of that key: `age1pq1…`, or the classic `age1…` on a phone set up before
+  post-quantum keys until they [move](_index.md#move-to-post-quantum-keys), with
+  a short fingerprint to compare, the full key behind **Show full key**, and
   **Copy**, **Share** and **Show QR**;
+- **Replace key** on that key card, which asks "Replace this phone's key?":
+  "pasejo makes a new key, adds it to every store file, checks that it opens
+  each of them, then removes the old key from them and deletes it. Stores that
+  cannot change now finish at a later unlock." Confirming shows "Replacing this
+  phone's key…" and asks for an authentication, which starts the replacement and
+  opens the stores first when they are locked. The app also replaces the key on
+  its own once a year;
 - the phone's name among a store's recipients, which is its model name;
 - whether pasejo is the phone's autofill service, and for Chrome whether it
   hands its forms to that service, with buttons to the settings that change
@@ -262,6 +272,12 @@ screen. It shows:
 
 A phone without keys says so; the app creates them when you add or create a
 store file or connect to a server.
+
+"This phone", below the key card, and the stores screen say how far the last
+replacement got: "This phone's key is being replaced. These stores finish at a
+later unlock: *stores*" while store files wait, "This phone has a new key for
+its store files. Computers that add this phone to a store need the new key."
+once it finished, or what went wrong. A lock clears the notice.
 
 ### Read-only store files
 
@@ -394,7 +410,7 @@ be opened. It asks for confirmation first ("Forget this server?").
 **Remove this device** resets the app. It appears on the sign-in screen, on the
 "Locked" screens and on error screens, and asks for confirmation first. It:
 
-- deletes the device keys and the sign-in, so signing in again creates a new
+- deletes the device keys, the store-file keys and the sign-in, so signing in again creates a new
   device that an admin has to approve;
 - forgets the store files you added, including stores in git repositories with
   their local copies and deploy keys;

@@ -99,7 +99,8 @@ pasejo recipient add --public-key <recipient of the phone> --name '<phone model>
 The app then opens the file through the system's file picker and keeps access to
 it. The ["This phone" screen](everyday-use.md#this-phone-screen), reached from
 the top bar of the stores screen, shows the recipient with a short fingerprint, a
-QR code and the command above.
+QR code and the command above. Take the recipient it shows now, since a
+[replacement of the store-file key](#store-file-key) changes it.
 
 The phone's recipient is post-quantum (`age1pq1…`). A phone set up before
 post-quantum keys shows its classic recipient (`age1…`) until its next unlock in
@@ -179,6 +180,8 @@ it and in the trusted execution environment otherwise.
 | ML-DSA-87 half of the signing key | A seed sealed under a key-store key of its own that needs no authentication. | The same. |
 | X25519 half of the age identity | Generated and used inside KeyMint; the app receives only the shared secret. It opens for 15 seconds after a biometric or the screen lock. | Part of the X-Wing seed below. |
 | ML-KEM-768 half of the age identity | Sealed under a key-store key that opens for the same 15 seconds. | The X-Wing seed, both halves, is sealed under a key-store key that needs a biometric or the screen lock for every use. |
+| X25519 half of the [store-file key](#store-file-key), from its first replacement on | Generated and used inside KeyMint; it opens for the same 15 seconds as the age identity. | Part of the store-file key's X-Wing seed below. |
+| ML-KEM-768 half of the store-file key, from its first replacement on | Sealed under a key-store key that opens for the same 15 seconds. | The X-Wing seed, both halves, is sealed under an AES-256-GCM key of its own that needs a biometric or the screen lock for every use, sealing included. |
 
 ### Key creation
 
@@ -192,9 +195,73 @@ as well. While it creates them for a store file it opens or creates, the app
 shows "Creating this phone's keys…". A phone without a secure lock screen gets no
 keys at all.
 
-Every later unlock asks once: the hardware tier's prompt opens the
-X25519 key and the ML-KEM seed for 15 seconds, and the sealed tier's prompt
-opens the X-Wing seed for that one use.
+Every later unlock asks once for the age identity: the hardware tier's prompt
+opens the X25519 key and the ML-KEM seed for 15 seconds, and the sealed tier's
+prompt opens the X-Wing seed for that one use. Once the
+[store-file key](#store-file-key) is a key of its own, the sealed tier asks once
+more to open it.
+
+### Store-file key
+
+Store files are encrypted to a store-file key, which the app keeps apart from
+the age identity so that it can replace it without new device keys. Until the
+first replacement finishes, the store-file key is the age identity itself. From
+then on it is a key of its own, an X-Wing key with an `age1pq1…` recipient like
+the age identity. The ["This phone" screen](everyday-use.md#this-phone-screen)
+and "Add a store file" show the store-file key's recipient, and new store files
+are encrypted to it. A server device keeps the age identity's recipient, so the
+server and its admins see no change when the store-file key is replaced.
+
+The app replaces the store-file key 365 days after the last replacement
+finished, or before the first one, 365 days after the phone's keys were created,
+and whenever you press [**Replace key**](everyday-use.md#this-phone-screen).
+A replacement that is due starts at the next unlock on the app's own screens and
+only on post-quantum keys; a phone still on classic keys starts it in the unlock
+that [moves](#move-to-post-quantum-keys) them. Unlocks from autofill, the save
+screen, passkey requests and the Google Password Manager import and export
+never start or advance a replacement.
+
+A replacement goes through every store file the phone lists:
+
+1. A store file that lists the old key gets the new key under the same
+   recipient name and is saved.
+2. The file as written, read again or fetched again from its branch, must open
+   with the new key.
+3. Once every store file passed both steps, each drops the old key and is saved
+   again.
+4. The new key becomes the store-file key, the old one is deleted unless it is
+   the age identity, and the 365 days start again.
+
+A store file in a git repository commits and pushes each of these saves like any
+other change. A store file that does not open, has changes that are not saved
+yet, cannot be written or waits for a push holds the replacement, which goes on
+at a later unlock. The app records each step before the next one, so a
+replacement that a crash, a cancelled prompt or an unreachable host stopped
+resumes where it stopped. A store file that lists neither key, such as one still
+on the classic key, is left as it is. With no store file and no server device,
+**Replace key** still makes the new key; the replacement finishes at the first
+unlock that opens a store.
+
+The phone keeps its name among a store's recipients, and a computer that reads
+the store file sees the new key. A recipient copied from the phone before the
+replacement is stale: a computer that adds the phone to a store afterwards
+needs the new one from "This phone". Only the store files the phone lists move
+to the new key. Once an old store-file key is deleted, the phone no longer
+opens copies encrypted to that key alone, such as earlier versions in git
+history or backups and store files it does not list.
+
+The store-file key changes the prompts of the sealed tier only:
+
+- On the hardware tier, the one authentication of an unlock opens the
+  store-file key as well.
+- On the sealed tier, every unlock, autofill, saves and passkeys included, asks
+  once more, with the line "Open the key of this phone's store files", once the
+  store-file key is a key of its own. The unlock that starts a replacement asks
+  once more, with the line "Seal this phone's new store-file key with your
+  screen lock", and while a replacement is unfinished an unlock asks once more
+  for the new key. Cancelling a prompt that opens a key fails the unlock and
+  leaves the replacement as it was; cancelling the prompt that seals the new
+  key leaves the replacement for the next unlock, and the unlock goes on.
 
 ### Installations from before composite signatures
 
@@ -232,7 +299,7 @@ AES-256-GCM key that needs an authentication for every use, and then deletes
 the RSA-3072 key. When the move fails, for example because you cancel the
 second prompt, the keys stay classic, the stores open as before, and the next
 unlock tries again. Unlocks from the fill and save screens never move anything,
-so autofill asks for no extra authentication; they open the stores with both
+so the move adds no prompt to autofill; they open the stores with both
 identities.
 
 The classic X25519 identity stays as the phone's previous identity while
@@ -267,10 +334,11 @@ rest:
   phone's old classic key until an admin of the organization opens pasejo,
   which gives them new keys."
 
-Store files the phone creates are always encrypted to its current recipient,
-which is `age1pq1…` once the keys moved, and the
-["This phone" screen](everyday-use.md#this-phone-screen) shows that recipient
-from then on.
+Store files the phone creates are always encrypted to the recipient of its
+[store-file key](#store-file-key), which is the age identity's `age1pq1…`
+recipient once the keys moved and until the first replacement, and a key of its
+own afterwards. The ["This phone" screen](everyday-use.md#this-phone-screen)
+shows that recipient.
 
 The classic identity goes once nothing needs it: every listed store file opens,
 none is still encrypted to the classic recipient, the unlock is a later one than
@@ -292,9 +360,11 @@ enrolls a post-quantum device:
   sealed tier asks once when the phone holds no store file, and drops the X25519
   identity; with store files it asks twice, once to open the X25519 secret,
   which stays for the store files, and once to seal the new key.
-- The app keeps the signing key while the phone's recipient is the one its last
-  device enrolled with or moved to. An active device of yours that holds the
-  phone's signing key and recipient is then taken over, so no admin approves it
+- The app keeps the signing key while the device's recipient, the age identity's, is the
+  one its last device enrolled with or moved to. A replacement of the
+  [store-file key](#store-file-key) does not change it, so it does not make the
+  app create a new signing key. An active device of yours that holds the
+  phone's signing key and the device's recipient is then taken over, so no admin approves it
   again. When the recipient changed since, as after a move while no server was
   set up, the app creates a new signing key first. The set-up then enrolls a
   new device that an admin approves, and the earlier device stays in the
@@ -305,12 +375,13 @@ enrolls a post-quantum device:
 A phone whose device an admin revoked keeps its keys, and the server refuses
 to enroll a signing key that any device of the organization held. A set-up
 after [Forget server](everyday-use.md#forget-server) keeps the signing key
-unless the phone's recipient changed since its last device enrolled or moved,
+unless the device's recipient changed since its last device enrolled or moved,
 so the join after the next sign-in fails with "The server refused: the server
 answered 409: this signing key belonged to a revoked device; create new device
 keys".
 
-[Remove this device](everyday-use.md#remove-this-device) deletes the keys, and
+[Remove this device](everyday-use.md#remove-this-device) deletes the keys,
+the store-file keys included, and
 the next server set-up creates new ones and enrolls a new device that an admin
 approves. It also forgets the phone's store files, so add another device as a
 [recipient](everyday-use.md#recipients) first to a store file whose only
