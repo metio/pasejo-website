@@ -1,6 +1,6 @@
 ---
 title: "Everyday use"
-description: "The tabs of an organization in the browser console: members, teams, devices, stores and rotation lists, policies, pending actions, access reviews and the audit log."
+description: "The tabs of an organization in the browser console: members, teams, devices, stores and rotation lists, settings, policies, pending actions, access reviews and the audit log."
 weight: 1
 ---
 
@@ -16,6 +16,7 @@ An open organization shows its name, a warning when it approves devices automati
 | Teams | Every team and its members |
 | Devices | Every device with label, user, kind (`age` for CLI and app devices, "Browser" for consoles), state (active or revoked) and device fingerprint |
 | Stores | One card per store with its key epoch, the number of secrets and one-time passwords, and its grants, including team grants and their expiry dates |
+| Settings | The organization's settings, and what each one does |
 | Policies | The organization's [policies](../../organizations/policies.md) in force, who set each one, and the history of policy changes |
 | Pending actions | Changes the server found necessary, and changes waiting for a second admin's signature |
 | Access reviews | Open and completed access reviews, with a decision per grant |
@@ -39,11 +40,19 @@ A device the console approves therefore gets no store keys from the browser. Whe
 
 When the organization requires attested device keys through the [`attestation_required`](../../organizations/devices.md#hardware-attestation) policy, the console verifies the attestation in a device's record before it signs the approval, and refuses a device whose attestation is missing, does not verify, names other keys, keeps its keys outside secure hardware or reports an operating system the organization does not accept.
 
-When a change needs a second admin, running it creates a proposal. Proposals appear under "Changes awaiting a second admin", where another admin signs them with **Co-sign**.
+When a change needs a second admin, running it creates a proposal. Proposals appear under "Changes awaiting a second admin", with the old and the new value of each setting and policy they change, and another admin signs them with **Co-sign**.
+
+### Settings
+
+The **Settings** tab lists the settings `pasejo org settings` changes: device approval, the second admin, auto-join, offline reads and post-quantum keys. Where the server's operator holds a stricter value, the tab names it. Admins change the values with **Review changes**; everybody else reads them.
+
+Nothing is sent before a review. It lists the old and the new value of everything that changes, says whether a second admin has to co-sign, and warns about consequences: devices approved without a comparison, values kept in offline copies, devices with classic keys or weaker key protection that receive no store keys of new epochs, and a second admin being required while the organization has only one admin. **Confirm** signs the change with the browser's key. When the membership log changed what the review showed in the meantime, the console shows the review again instead of sending the change.
 
 ### Policies
 
 The **Policies** tab lists every policy key with its value and source: the default, a log entry with its sequence number, author and date, or the server's operator. Server-wide settings the server enforces alone are listed as such. When the log holds a policy the console does not know, a warning says that pasejo clients release no values until they are updated or the policy is removed.
+
+Admins find the organization's own values below that table, with the operator's value beside each. **Review changes** sets every field that differs, through the same review as a setting, and **Remove** takes back one policy, including one the console does not know. The console refuses a `min_client_version` newer than the server, because every client, the console included, would then refuse to change the organization and nobody could take the policy back.
 
 ### Access reviews
 

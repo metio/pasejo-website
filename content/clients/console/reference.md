@@ -20,6 +20,11 @@ When the server or the console's own checks refuse something, the console shows 
 | "Verification failed, so nothing is shown: …" | The membership log, a store index or the audit trail did not verify. |
 | "This organization uses a newer pasejo than this copy of the console. Reload the page to load the current console." | The membership log holds an entry of a kind this copy of the console does not know, which a newer pasejo wrote. |
 | "The organization's policy {policy} forbids this." | The server refused the request under one of the organization's [policies](../../organizations/policies.md#policies-the-server-enforces), for example `allowed_networks` for a request from an address outside the allowed networks; `{policy}` is the policy key. |
+| "The server's operator requires a stricter value of {key}." | An admin set a setting or policy looser than the server's [operator layer](../../organizations/policies.md#policy-layers) allows. |
+| "The list has to contain the address this browser connects from. Otherwise you would lock yourself out." | The new `allowed_networks` leave out the address the change comes from. |
+| "The server does not accept the value of {keys}." | A policy the server enforces has a value it cannot read, such as an address range that is none. |
+| "{key} does not accept this value." | A policy's value is outside its range or not of its kind. |
+| "The oldest accepted client cannot be newer than this server, …" | `min_client_version` names a release newer than the server's. |
 | "The organization's plan allows no more of this. An admin can change the plan." | The organization's [plan](../../self-hosting/plans.md) limit is reached. |
 | "The organization's subscription lapsed. It is read-only until it is paid again." | The organization's subscription lapsed. |
 | "The organization's subscription lapsed, and today's updates of existing entries are used up. More are possible tomorrow, or as soon as it is paid again." | A lapsed organization used up the updates of existing entries the server allows per day. |

@@ -22,7 +22,7 @@ Each key has a default that restricts nothing. A key an organization leaves unse
 | `unlock_max_seconds` | 10 to 86400 | The Android app locks its stores once they have been open this long. The CLI opens stores for one command at a time. |
 | `approval_compare` | `true` or `false` | With manual [device approval](devices.md#fingerprints-and-approval), an approver has to compare the fingerprint the new device shows before approving it. `org approve` always compares it. |
 
-Two organization settings take part in the policy as well: `offline_reads` and `device_approval`, set with `pasejo org settings --offline-reads` and `--device-approval`. The server's operator and a computer's device layer can tighten both, as they can every key above.
+Two organization settings take part in the policy as well: `offline_reads` and `device_approval`, set with `pasejo org settings --offline-reads` and `--device-approval` or on the browser console's [Settings tab](../clients/console/everyday-use.md#settings). The server's operator and a computer's device layer can tighten both, as they can every key above.
 
 ### Key protection
 
@@ -38,7 +38,7 @@ Browser console devices never receive a data key and meet every level. The serve
 
 ## Policies the server enforces
 
-Some policies concern requests no client can be trusted to refuse. Admins set them with `--server`, and the CLI passes them on without knowing them:
+Some policies concern requests no client can be trusted to refuse. Admins set them with `--server`, and the CLI passes them on without knowing them; the browser console has a field for each:
 
 - `allowed_networks` is a list of 1 to 64 CIDR ranges. The server refuses every request concerning the organization from an address outside them, refuses a sign-in when every organization of the person excludes the address, and refuses a change of the list that would exclude the address the change comes from.
 - `attestation_required`, `attestation_boot_keys` and `attestation_max_age_seconds` ask for [hardware attestations](devices.md#hardware-attestation) of device keys when devices enroll, and list devices enrolled longer ago than the maximum age [for replacement](devices.md#attestation-age-and-device-replacement).
@@ -51,7 +51,7 @@ Behind a reverse proxy, the server takes client addresses from the forwarded hea
 
 ## Changing policies
 
-Only organization admins change policies. Each change is an `org.policy` entry in the membership log, so every client verifies who set a policy and when. When the organization requires [two admins](members.md#role-changes-the-log-refuses) (`pasejo org settings --two-admin true`), the change becomes a proposal that a second admin signs, with `pasejo org cosign` or with **Co-sign** in the [browser console](../clients/console/everyday-use.md#pending-actions). Only the command line sets and removes policies and changes the organization's settings; the browser console shows the policies in force, and the Android app names the policy behind each refusal.
+Only organization admins change policies. Each change is an `org.policy` entry in the membership log, so every client verifies who set a policy and when. When the organization requires [two admins](members.md#role-changes-the-log-refuses) (`pasejo org settings --two-admin true`), the change becomes a proposal that a second admin signs, with `pasejo org cosign` or with **Co-sign** in the [browser console](../clients/console/everyday-use.md#pending-actions). The command line and the browser console's [Policies tab](../clients/console/everyday-use.md#policies) set and remove policies; the Android app names the policy behind each refusal.
 
 ```sh
 pasejo org policy set clipboard_allowed=false min_client_version=2026.12.7
@@ -79,7 +79,7 @@ The device layer never loosens the organization's policy. Keys it does not know 
 
 ## Reviewing policies
 
-`pasejo org policy show` prints the value of every key in force with its source: the log entry that set it, this computer, the server's operator, or the default. `pasejo org policy history` lists every change with its signers and whether it tightened or loosened each key. The [browser console](../clients/console/everyday-use.md#policies) shows the same table and changes for the organization it administers.
+`pasejo org policy show` prints the value of every key in force with its source: the log entry that set it, this computer, the server's operator, or the default. `pasejo org policy history` lists every change with its signers and whether it tightened or loosened each key. The [browser console](../clients/console/everyday-use.md#policies) shows the same table and changes, and gives admins the organization's own values to edit.
 
 A refusal names the policy that forbids the action and who set it. The browser extension names the policy behind a refused request.
 

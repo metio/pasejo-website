@@ -43,6 +43,8 @@ An admin turns the requirement on for one organization:
 pasejo org settings --pq-wrappings true
 ```
 
+The browser console has the same setting, **Post-quantum keys only**, on its [Settings tab](../clients/console/everyday-use.md#settings).
+
 While it is on:
 
 - devices with classic keys, and a classic recovery recipient, receive no store keys;
