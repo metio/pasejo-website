@@ -40,6 +40,9 @@ jobs:
     # checks the rendered HTML with htmltest: dead internal links, missing alt
     # text, broken anchors. A command page linking to a page this site lacks
     # fails here.
+    # Runs only in the merge group, so the site is built once per change; a
+    # skipped job counts as passed in Verify.
+    if: github.event_name == 'merge_group'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
