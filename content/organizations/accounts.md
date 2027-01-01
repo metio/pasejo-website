@@ -46,4 +46,4 @@ The page keeps its sign-in for five minutes. After that, sign in on it again.
 
 ## Account events
 
-The server records every account creation, passkey sign-in, recovery-code sign-in, added passkey, removed passkey and replacement of the recovery codes in a hash chain of the account's own events, and also as `auth.passkey` events in its [audit trail](../self-hosting/audit.md), including refused passkey sign-ins and refused recovery codes. A refused removal is recorded in neither.
+The server records every account creation, passkey sign-in, recovery-code sign-in, added passkey, removed passkey and replacement of the recovery codes in a hash chain of the account's own events, and also as `auth.passkey` events in its [audit trail](../self-hosting/audit.md), including refused passkey sign-ins and refused recovery codes. A refused removal is not in the account's chain; the audit trail records it as `request.refused`.
