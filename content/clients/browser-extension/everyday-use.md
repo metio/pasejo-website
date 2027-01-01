@@ -228,7 +228,7 @@ When the host refuses, the window shows why and lets you pick again:
 |---|---|
 | "The store refuses passkeys: more than one person reads it, or its passkey setting forbids them. Pick another store." | The store does not accept new passkeys. |
 | "The store already holds a passkey under this name. Pick another name." | The name is taken in that store. |
-| "The website accepts no key type pasejo creates (ES256)." | The registration offers no ES256. |
+| "The website accepts no key type pasejo creates (ML-DSA-87, ML-DSA-65, ES256)." | The registration offers none of these. |
 | "pasejo does not use passkeys of this website on this page." | The page may not use the relying party's passkeys. |
 
 When the website's exclusion list names a passkey the chosen store already holds,
@@ -237,8 +237,8 @@ window closes. The extension leaves to the browser, without a window, requests
 from frames, passkey suggestions in the browser's autofill, silent requests,
 requests that require user verification, registrations that ask for a
 cross-platform authenticator such as a security key, and registrations that offer
-no ES256. Each sign-in is recorded in the [release log](reference.md#release-log) with the
-kind `passkey`.
+no [key type your pasejo creates](../passkeys.md#limits). Each sign-in is recorded
+in the [release log](reference.md#release-log) with the kind `passkey`.
 
 ## Stores on a pasejo server
 

@@ -64,8 +64,8 @@ Wrote the export to 'bitwarden.json'
 ```
 
 Bitwarden stores only ES256 passkeys, so `--passkeys` leaves every other
-passkey, ML-DSA and EdDSA alike, out of the export and names it in a warning. The Google CSV export has no
-passkeys at all.
+passkey, ML-DSA and EdDSA alike, out of the export and names it in a warning.
+The Google CSV export has no passkeys at all.
 
 ## Passkey list and removal
 
@@ -199,10 +199,9 @@ a new passkey replaces it at its relying party".
 
 ## Limits
 
-- pasejo creates ML-DSA-87, ML-DSA-65 and ES256 passkeys. The browser extension
-  takes a registration only when the website's list includes ES256, even when it
-  lists ML-DSA as well, and leaves any other registration to the browser's own
-  authenticator.
+- pasejo creates ML-DSA-87, ML-DSA-65 and ES256 passkeys, and before 2026.12.31
+  ES256 ones only. A registration that offers none of the key types your pasejo
+  creates goes to the browser's own authenticator.
 - The host cannot verify the person at the computer, so a sign-in never reports
   user verification. Websites that require it get the browser's own
   authenticator instead.
