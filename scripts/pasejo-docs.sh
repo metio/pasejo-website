@@ -12,7 +12,7 @@
 
 # renovate: datasource=git-refs depName=https://github.com/metio/pasejo
 pasejo_branch="main"
-pasejo_commit="8d911ce6912da3f29722605ed62ecc3bf9fd6221"
+pasejo_commit="c3796497b478949baf06192d464ff7ca71748d65"
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 target="${repo_root}/content/commands"
